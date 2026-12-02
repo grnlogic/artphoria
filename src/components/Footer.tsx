@@ -3,8 +3,13 @@ import Image from 'next/image';
 
 export const Footer = () => {
   return (
-    <footer className="border-t border-[#E2E0EC] bg-[#F6F5FA] text-[#0F1533]">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <footer className="relative overflow-hidden border-t border-[#E2E0EC] bg-[#F6F5FA] text-[#0F1533]">
+      {/* Garis aksen spektrum tipis di tepi atas footer */}
+      <div className="h-[2px] w-full artphoria-spectrum-bar opacity-75" aria-hidden="true" />
+      <div className="pointer-events-none absolute -bottom-24 -right-20 h-60 w-60 rounded-full bg-[#3B9E9C]/10 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -top-16 -left-20 h-56 w-56 rounded-full bg-[#E5477A]/8 blur-3xl" aria-hidden="true" />
+
+      <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           {/* Kolom 1: Identitas */}
           <div className="md:col-span-2">
@@ -12,18 +17,27 @@ export const Footer = () => {
               <Image
                 src="/logo-artphoria.jpg"
                 alt="Logo Artphoria"
-                width={36}
-                height={36}
-                className="h-9 w-9 object-contain"
+                width={38}
+                height={38}
+                className="h-9 w-9 rounded-md object-contain"
               />
-              <span className="text-lg font-semibold tracking-tight text-[#0F1533]">Artphoria</span>
+              <span className="text-lg font-semibold tracking-tight text-[#543B8A]">Artphoria</span>
             </div>
-            <p className="mt-3 text-xs italic text-[#504E72] max-w-sm">
+            <p className="mt-3 text-xs italic text-[#58428B] max-w-sm">
               &ldquo;Every Mind Has a Story. Every Echo Deserves to Be Heard.&rdquo;
             </p>
             <p className="mt-3 text-xs text-[#504E72] max-w-md leading-relaxed">
               Sebuah festival psikologi yang memadukan edukasi, seni, hiburan, dan interaksi. Kolaborasi antara KemapsiBaraya (Fakultas Psikologi Unisba) dan Kabaretungu Unisba (KBU).
             </p>
+            {/* Aksen titik palet warna logo */}
+            <div className="mt-4 flex items-center gap-1.5" aria-hidden="true">
+              <span className="h-2 w-2 rounded-full bg-[#543B8A]" />
+              <span className="h-2 w-2 rounded-full bg-[#E5477A]" />
+              <span className="h-2 w-2 rounded-full bg-[#3B9E9C]" />
+              <span className="h-2 w-2 rounded-full bg-[#F6D43C]" />
+              <span className="h-2 w-2 rounded-full bg-[#F2811D]" />
+              <span className="h-2 w-2 rounded-full bg-[#4C9B63]" />
+            </div>
           </div>
 
           {/* Kolom 2: Halaman Navigasi */}
@@ -37,19 +51,25 @@ export const Footer = () => {
                 <Link href="/tentang" className="hover:text-[#58428B] transition-colors">Tentang Artphoria</Link>
               </li>
               <li>
-                <Link href="/kegiatan" className="hover:text-[#58428B] transition-colors">Kegiatan & Main Event</Link>
+                <Link href="/kegiatan" className="hover:text-[#58428B] transition-colors">Kegiatan &amp; Main Event</Link>
               </li>
               <li>
-                <Link href="/timeline" className="hover:text-[#58428B] transition-colors">Peta & Timeline</Link>
+                <Link href="/timeline" className="hover:text-[#58428B] transition-colors">Peta &amp; Timeline</Link>
               </li>
               <li>
                 <Link href="/partnership" className="hover:text-[#58428B] transition-colors">Partnership</Link>
               </li>
-              <li>
-                <Link href="/galeri" className="hover:text-[#58428B] transition-colors">Galeri & Dokumentasi</Link>
+              <li className="pl-3">
+                <Link href="/partnership/sponsorship" className="hover:text-[#E5477A] transition-colors">↳ Laman Sponsorship</Link>
+              </li>
+              <li className="pl-3">
+                <Link href="/partnership/media-partner" className="hover:text-[#3B9E9C] transition-colors">↳ Laman Media Partner</Link>
               </li>
               <li>
-                <Link href="/kontak" className="hover:text-[#58428B] transition-colors">Kontak & FAQ</Link>
+                <Link href="/galeri" className="hover:text-[#58428B] transition-colors">Galeri &amp; Dokumentasi</Link>
+              </li>
+              <li>
+                <Link href="/kontak" className="hover:text-[#58428B] transition-colors">Kontak &amp; FAQ</Link>
               </li>
             </ul>
           </div>
@@ -65,7 +85,7 @@ export const Footer = () => {
                 href="https://instagram.com"
                 target="_blank"
                 rel="noreferrer"
-                className="hover:underline underline-offset-4"
+                className="hover:text-[#E5477A] hover:underline underline-offset-4 transition-colors"
               >
                 Instagram Resmi ↗
               </a>
@@ -73,7 +93,7 @@ export const Footer = () => {
                 href="https://tiktok.com"
                 target="_blank"
                 rel="noreferrer"
-                className="hover:underline underline-offset-4"
+                className="hover:text-[#3B9E9C] hover:underline underline-offset-4 transition-colors"
               >
                 TikTok Resmi ↗
               </a>
@@ -82,7 +102,7 @@ export const Footer = () => {
         </div>
 
         <div className="mt-10 border-t border-[#E2E0EC] pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#504E72]">
-          <p>© 2026 Artphoria · Festival Psikologi & Seni.</p>
+          <p>© 2026 Artphoria · Festival Psikologi &amp; Seni.</p>
           <p>Tema: Echoes of the Mind</p>
         </div>
       </div>
@@ -91,4 +111,3 @@ export const Footer = () => {
 };
 
 export default Footer;
-
