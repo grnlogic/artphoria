@@ -5,6 +5,7 @@ import Aurora from '@/components/Aurora/Aurora';
 import { FadeContent } from '@/components/FadeContent/FadeContent';
 import MagicBento, { type MagicBentoItem } from '@/components/MagicBento/MagicBento';
 import { ArtphoriaSparkle } from '@/components/ArtphoriaAura';
+import { LandingPreloader } from '@/components/LandingPreloader/LandingPreloader';
 
 const timelineStages = [
   {
@@ -270,6 +271,7 @@ const lightBentoStyle = {
 export default function HomePage() {
   return (
     <div className="flex flex-col gap-14 sm:gap-20">
+      <LandingPreloader />
       {/* 1. Hero Editorial Split + Aurora (Inside Out palette) */}
       <section className="relative overflow-hidden bg-[#FBFBFE] pt-10 pb-12 sm:pt-16 sm:pb-16">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
