@@ -34,6 +34,7 @@ export function LandingRedesign() {
     chips.forEach((chip) => {
       const onClick = () => {
         const filter = chip.dataset.f;
+        const previous = new Map(cards.map((card) => [card, card.getBoundingClientRect()]));
         chips.forEach((item) => item.classList.toggle('on', item === chip));
         const visible = cards.filter((card) => filter === 'all' || card.dataset.cat === filter);
         cards.forEach((card) => {
@@ -41,6 +42,20 @@ export function LandingRedesign() {
           card.classList.toggle('big', filter === 'all' ? card.dataset.cat === 'show' : card === visible[0]);
         });
         one('#cards')?.classList.toggle('one', visible.length === 1);
+        if (!reduced) visible.forEach((card) => {
+          const before = previous.get(card);
+          const after = card.getBoundingClientRect();
+          if (!before || !after.width || !after.height) return;
+          card.animate([
+            {
+              transform: before.width
+                ? `translate(${before.left - after.left}px, ${before.top - after.top}px) scale(${before.width / after.width}, ${before.height / after.height})`
+                : 'translateY(24px) scale(.96)',
+              opacity: before.width ? 1 : 0,
+            },
+            { transform: 'none', opacity: 1 },
+          ], { duration: 800, easing: 'cubic-bezier(.2,.9,.1,1)' });
+        });
       };
       chip.addEventListener('click', onClick);
       cleanup.push(() => chip.removeEventListener('click', onClick));
