@@ -18,13 +18,14 @@
 .about-redesign .body p,.about-redesign .scrub p{font-size:clamp(21px,2.3vw,32px);line-height:1.4;font-weight:500;letter-spacing:-.01em}
 .about-redesign .scrub .w{opacity:.14;display:inline-block;white-space:pre}
 .about-redesign .collab{position:relative;height:clamp(300px,34vw,470px);margin:48px 0 10px;border-radius:36px;background:var(--card);border:1px solid var(--line);overflow:hidden;isolation:isolate}
-.about-redesign .ci{position:absolute;top:50%;width:min(52%,300px);aspect-ratio:1;margin-top:calc(min(52%,300px)/-2);display:grid;place-content:center;text-align:center;color:#fff;font-weight:700;mix-blend-mode:multiply;animation:morph 9s ease-in-out infinite;will-change:transform}
-.about-redesign [data-theme="dark"] .ci{mix-blend-mode:screen}
+.about-redesign .ci{position:absolute;top:50%;width:min(52%,300px);aspect-ratio:1;margin-top:calc(min(52%,300px)/-2);text-align:center;color:#fff;font-weight:700;mix-blend-mode:multiply;animation:morph 9s ease-in-out infinite;will-change:transform}
+html[data-theme="dark"] .about-redesign .ci{mix-blend-mode:screen}
 .about-redesign .ci.a{background:radial-gradient(circle at 35% 30%,#8a6fc4,var(--purple));left:50%}
 .about-redesign .ci.b{background:radial-gradient(circle at 60% 35%,#f27aa0,var(--magenta));left:50%;animation-delay:-4s;animation-direction:reverse}
-.about-redesign .ci span{font-size:clamp(17px,2vw,26px);line-height:1.1}
-.about-redesign .ci.a{padding-right:30%}.about-redesign .ci.b{padding-left:30%}
-.about-redesign .ci small{font-weight:400;font-size:12px;opacity:.85;max-width:16ch;margin:6px auto 0}
+.about-redesign .ci-copy{position:absolute;top:50%;width:48%;transform:translateY(-50%)}
+.about-redesign .ci.a .ci-copy{left:12%}.about-redesign .ci.b .ci-copy{right:12%}
+.about-redesign .ci span{display:block;font-size:clamp(17px,2vw,26px);line-height:1.1;overflow-wrap:anywhere}
+.about-redesign .ci small{display:block;font-weight:400;font-size:12px;line-height:1.35;opacity:.85;margin:6px auto 0;overflow-wrap:break-word}
 @keyframes morph{0%,100%{border-radius:50% 50% 50% 50%/50% 50% 50% 50%}25%{border-radius:58% 42% 46% 54%/48% 56% 44% 52%}50%{border-radius:44% 56% 58% 42%/56% 44% 56% 44%}75%{border-radius:52% 48% 40% 60%/42% 58% 42% 58%}}
 .about-redesign .core{position:absolute;left:50%;top:50%;width:min(24%,150px);transform:translate(-50%,-50%) scale(var(--cs,0));opacity:var(--co,0);z-index:3;background:#fbfaf7;border-radius:50%;padding:12px;box-shadow:0 10px 50px rgba(216,81,127,.4)}
 .about-redesign .orb{position:absolute;left:50%;top:50%;width:min(8%,54px);z-index:4;will-change:transform}

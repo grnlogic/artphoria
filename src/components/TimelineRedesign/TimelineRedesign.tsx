@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { timelineMarkup } from './markup';
+import { mountThemeToggle } from '@/lib/public-theme';
 import '../LandingRedesign/LandingRedesign.css';
 import './TimelineRedesign.css';
 
@@ -27,18 +28,10 @@ export function TimelineRedesign() {
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) { entry.target.classList.add('in'); observer.unobserve(entry.target); }
     }), { threshold: .12 });
-    all<HTMLElement>('.reveal, .ft .big').forEach(el => observer.observe(el));
+    all<HTMLElement>('.reveal').forEach(el => observer.observe(el));
     cleanups.push(() => observer.disconnect());
 
-    const theme = one<HTMLButtonElement>('#theme');
-    on(theme, 'click', () => {
-      const dark = root.dataset.theme !== 'dark';
-      root.dataset.theme = dark ? 'dark' : 'light';
-      one<SVGCircleElement>('#sun')?.setAttribute('r', dark ? '7' : '4.2');
-      const rays = one<SVGPathElement>('#rays');
-      if (rays) rays.style.opacity = dark ? '0' : '1';
-      theme?.setAttribute('aria-label', dark ? 'Gunakan tema terang' : 'Gunakan tema gelap');
-    });
+    cleanups.push(mountThemeToggle(root));
     const menu = one<HTMLButtonElement>('#menu-toggle'), links = one<HTMLElement>('#links');
     on(menu, 'click', () => {
       const open = links?.classList.toggle('open') ?? false;
@@ -58,7 +51,6 @@ export function TimelineRedesign() {
 
     let mx = innerWidth / 2, my = innerHeight / 2, sx = mx, sy = my;
     on(window, 'mousemove', event => { mx = (event as MouseEvent).clientX; my = (event as MouseEvent).clientY; });
-    const cursor = one<HTMLElement>('#cur');
     all<HTMLElement>('[data-mag]').forEach(button => {
       on(button, 'mousemove', event => {
         if (reduced) return;
@@ -137,7 +129,6 @@ export function TimelineRedesign() {
     const frame = (now: number) => {
       const y = scrollY, vh = innerHeight;
       sx = lerp(sx, mx, .14); sy = lerp(sy, my, .14);
-      if (cursor) cursor.style.transform = `translate(${sx}px,${sy}px)`;
       const progress = one<HTMLElement>('#prog');
       if (progress) progress.style.transform = `scaleX(${clamp(y / Math.max(1, document.documentElement.scrollHeight - vh))})`;
       one<HTMLElement>('#totop')?.classList.toggle('show', y > vh * 1.2);
@@ -184,5 +175,5 @@ export function TimelineRedesign() {
     return () => { cancelAnimationFrame(raf); cleanups.forEach(cleanup => cleanup()); };
   }, []);
 
-  return <div ref={rootRef} className="landing-redesign timeline-redesign" data-theme="light" dangerouslySetInnerHTML={{ __html: timelineMarkup }} />;
+  return <div ref={rootRef} className="landing-redesign timeline-redesign" dangerouslySetInnerHTML={{ __html: timelineMarkup }} />;
 }

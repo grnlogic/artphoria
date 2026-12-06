@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
+import Script from 'next/script';
 import './globals.css';
 
 const plusJakartaSans = localFont({
@@ -35,7 +36,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id" className={`${plusJakartaSans.variable} h-full`}>
+    <html lang="id" className={`${plusJakartaSans.variable} h-full`} suppressHydrationWarning>
+      <Script id="artphoria-theme" strategy="beforeInteractive">
+        {`try{document.documentElement.dataset.theme=localStorage.getItem('artphoria-theme')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}`}
+      </Script>
       <body className="min-h-full flex flex-col bg-[#FBFBFE] text-[#0F1533]">
         {children}
       </body>

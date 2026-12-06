@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { kegiatanMarkup } from './markup';
+import { mountThemeToggle } from '@/lib/public-theme';
 import '../LandingRedesign/LandingRedesign.css';
 import './KegiatanRedesign.css';
 
@@ -28,18 +29,10 @@ export function KegiatanRedesign() {
     const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) { entry.target.classList.add('in'); reveal.unobserve(entry.target); }
     }), { threshold: .12 });
-    all<HTMLElement>('.reveal, .ft .big').forEach(el => reveal.observe(el));
+    all<HTMLElement>('.reveal').forEach(el => reveal.observe(el));
     cleanups.push(() => reveal.disconnect());
 
-    const theme = one<HTMLButtonElement>('#theme');
-    on(theme, 'click', () => {
-      const dark = root.dataset.theme !== 'dark';
-      root.dataset.theme = dark ? 'dark' : 'light';
-      one<SVGCircleElement>('#sun')?.setAttribute('r', dark ? '7' : '4.2');
-      const rays = one<SVGPathElement>('#rays');
-      if (rays) rays.style.opacity = dark ? '0' : '1';
-      theme?.setAttribute('aria-label', dark ? 'Gunakan tema terang' : 'Gunakan tema gelap');
-    });
+    cleanups.push(mountThemeToggle(root));
     const menu = one<HTMLButtonElement>('#menu-toggle');
     const links = one<HTMLElement>('#links');
     on(menu, 'click', () => {
@@ -86,8 +79,6 @@ export function KegiatanRedesign() {
 
     let mx = innerWidth / 2, my = innerHeight / 2, sx = mx, sy = my;
     on(window, 'mousemove', event => { mx = (event as MouseEvent).clientX; my = (event as MouseEvent).clientY; });
-    const cursor = one<HTMLElement>('#cur');
-    on(root, 'mouseover', event => cursor?.classList.toggle('big', !!(event.target as Element).closest('.sc,.stage,.prow')));
     all<HTMLElement>('[data-mag]').forEach(button => {
       on(button, 'mousemove', event => {
         if (reduced) return;
@@ -130,7 +121,6 @@ export function KegiatanRedesign() {
     const frame = (now: number) => {
       const y = scrollY, vh = innerHeight;
       sx = lerp(sx, mx, .14); sy = lerp(sy, my, .14);
-      if (cursor) cursor.style.transform = `translate(${sx}px,${sy}px)`;
       const progress = one<HTMLElement>('#prog');
       if (progress) progress.style.transform = `scaleX(${clamp(y / Math.max(1, document.documentElement.scrollHeight - vh))})`;
       one<HTMLElement>('#totop')?.classList.toggle('show', y > vh * 1.2);
@@ -175,5 +165,5 @@ export function KegiatanRedesign() {
     return () => { cancelAnimationFrame(raf); cleanups.forEach(cleanup => cleanup()); };
   }, []);
 
-  return <div ref={rootRef} className="landing-redesign kegiatan-redesign" data-theme="light" dangerouslySetInnerHTML={{ __html: kegiatanMarkup }} />;
+  return <div ref={rootRef} className="landing-redesign kegiatan-redesign" dangerouslySetInnerHTML={{ __html: kegiatanMarkup }} />;
 }

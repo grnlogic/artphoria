@@ -1,5 +1,34 @@
 @import "tailwindcss";
 
+/* The public pages share the saved theme, including pages without a theme button. */
+html[data-theme="dark"] .theme-site {
+  color-scheme: dark;
+  --background: #120d1e;
+  --foreground: #f4effc;
+  --card: #21192f;
+  --card-foreground: #f4effc;
+  --popover: #21192f;
+  --popover-foreground: #f4effc;
+  --muted: #2b223b;
+  --muted-foreground: #c3bad2;
+  --border: #493f5c;
+  --input: #8d829f;
+  --ring: #b9a3f0;
+  background-color: #120d1e;
+  color: #f4effc;
+}
+
+html[data-theme="dark"] .theme-site :is([class~="bg-[#FBFBFE]"], [class~="bg-[#FBFBFE]/80"], [class~="bg-[#FBFBFE]/85"], [class~="bg-[#FBFBFE]/90"], [class~="bg-[#FBFBFE]/92"], [class~="bg-[#FBFBFE]/95"]) { background-color: #120d1e; }
+html[data-theme="dark"] .theme-site :is([class~="bg-[#F6F5FA]"], [class~="bg-[#F6F5FA]/90"], [class~="bg-[#F3E8FF]/20"], [class~="bg-[#F3E8FF]/30"], [class~="bg-[#F3E8FF]/40"], [class~="bg-[#F3E8FF]/50"], [class~="bg-white"], [class~="bg-white/95"], [class~="bg-slate-100"]) { background-color: #21192f; }
+html[data-theme="dark"] .theme-site :is([class~="text-[#0F1533]"], [class~="text-[#483572]"]) { color: #f4effc; }
+html[data-theme="dark"] .theme-site :is([class~="text-[#504E72]"], [class~="text-[#717295]"]) { color: #c3bad2; }
+html[data-theme="dark"] .theme-site :is([class~="text-[#543B8A]"], [class~="text-[#58428B]"]) { color: #c7b4f4; }
+html[data-theme="dark"] .theme-site :is([class~="text-[#C93667]"], [class~="text-[#B82E5D]"], [class~="text-[#9E244D]"]) { color: #ff99b7; }
+html[data-theme="dark"] .theme-site :is([class~="text-[#257371]"], [class~="text-[#1F6361]"], [class~="text-[#2C8482]"]) { color: #8ddbd2; }
+html[data-theme="dark"] .theme-site :is([class~="text-[#B85B0A]"], [class~="text-[#C76510]"]) { color: #ffbd79; }
+html[data-theme="dark"] .theme-site :is([class~="text-[#2F7544]"], [class~="text-[#397D4D]"]) { color: #a4d7ae; }
+html[data-theme="dark"] .theme-site [class~="border-[#E2E0EC]"] { border-color: #493f5c; }
+
 @layer base {
   :root {
     --background: #FBFBFE;
