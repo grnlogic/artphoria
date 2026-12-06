@@ -21,8 +21,8 @@ A. HALAMAN PUBLIK (WEBSITE UTAMA ARTPHORIA)
 3. Kegiatan & Agenda Festival
    URL Path    : /kegiatan
    URL Lengkap : https://artphoria.applab.web.id/kegiatan
-   Deskripsi   : Detail 4 pilar program utama: Pameran Seni Interaktif, Talkshow Psikologi,
-                 Workshop Seni Terapi (Art Therapy), dan Malam Penganugerahan Karya.
+   Deskripsi   : Detail program utama (Musical Drama, Poster Competition, Booth Area)
+                 dan program pendukung (Podcast Artphoria, Psikoedukasi, Kelas Psikodrama).
 
 4. Timeline & Jadwal Pelaksanaan
    URL Path    : /timeline
@@ -34,7 +34,22 @@ A. HALAMAN PUBLIK (WEBSITE UTAMA ARTPHORIA)
    URL Path    : /partnership
    URL Lengkap : https://artphoria.applab.web.id/partnership
    Deskripsi   : Panduan kolaborasi bagi instansi, sponsor, media partner, serta tenant
-                 komunitas untuk berkolaborasi bersama Artphoria.
+                 komunitas untuk berkolaborasi bersama Artphoria, dilengkapi sub-navigasi
+                 menuju laman khusus Sponsorship dan Media Partner.
+
+   5a. Laman Sponsorship
+       URL Path    : /partnership/sponsorship
+       URL Lengkap : https://artphoria.applab.web.id/partnership/sponsorship
+       Deskripsi   : Laman khusus sponsorship berisi skema dukungan (finansial, barang/jasa,
+                     aktivasi & stan), hak eksposur, alur pengajuan proposal, dan formulir
+                     minat sponsorship.
+
+   5b. Laman Media Partner
+       URL Path    : /partnership/media-partner
+       URL Lengkap : https://artphoria.applab.web.id/partnership/media-partner
+       Deskripsi   : Laman khusus media partner berisi kategori media terbuka, skema
+                     kolaborasi publikasi & hak bersama, informasi media kit, dan formulir
+                     pendaftaran media partner.
 
 6. Galeri Dokumentasi & Karya
    URL Path    : /galeri

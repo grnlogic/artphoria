@@ -4,29 +4,39 @@
   :root {
     --background: #FBFBFE;
     --foreground: #0F1533;
-    
+
     --card: #F6F5FA;
     --card-foreground: #0F1533;
-    
+
     --popover: #F6F5FA;
     --popover-foreground: #0F1533;
-    
+
     --primary: #58428B;
     --primary-foreground: #FBFBFE;
-    
+
     --secondary: #F3E8FF;
     --secondary-foreground: #0F1533;
-    
+
     --muted: #F3E8FF;
     --muted-foreground: #504E72;
-    
+
     --accent: #58428B;
     --accent-foreground: #FBFBFE;
-    
+
     --border: #E2E0EC;
     --input: #717295;
     --ring: #58428B;
-    
+
+    /* Palet Aksen dari Logo Artphoria */
+    --artphoria-purple: #543B8A;
+    --artphoria-lavender: #8A6BB8;
+    --artphoria-rose: #E5477A;
+    --artphoria-teal: #3B9E9C;
+    --artphoria-gold: #F6D43C;
+    --artphoria-orange: #F2811D;
+    --artphoria-green: #4C9B63;
+    --artphoria-blue: #1F64B5;
+
     --radius: 0.375rem;
   }
 
@@ -36,6 +46,7 @@
     font-family: var(--font-sans), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    overflow-x: hidden;
   }
 
   /* Consistent link styling */
@@ -49,5 +60,111 @@
   :focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 2px;
+  }
+}
+
+/* Efek halus bertema kuas cat & kilau logo Artphoria */
+@keyframes artphoria-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.03);
+  }
+}
+
+@keyframes artphoria-float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(8px, 10px, 0) rotate(3deg);
+  }
+}
+
+@keyframes artphoria-sparkle {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.18) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+@keyframes artphoria-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.artphoria-spectrum-bar {
+  background: linear-gradient(
+    90deg,
+    #4C9B63 0%,
+    #3B9E9C 22%,
+    #58428B 45%,
+    #E5477A 68%,
+    #F2811D 86%,
+    #F6D43C 100%
+  );
+}
+
+.artphoria-text-gradient {
+  background: linear-gradient(105deg, #543B8A 0%, #7C4EA6 45%, #E5477A 82%, #3B9E9C 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.artphoria-card {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+}
+
+.artphoria-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px -12px rgba(84, 59, 138, 0.16), 0 4px 10px -6px rgba(59, 158, 156, 0.1);
+  border-color: rgba(88, 66, 139, 0.35);
+}
+
+.animate-artphoria-float {
+  animation: artphoria-float 9s ease-in-out infinite;
+}
+
+.animate-artphoria-float-slow {
+  animation: artphoria-float-slow 13s ease-in-out infinite;
+}
+
+.animate-artphoria-sparkle {
+  animation: artphoria-sparkle 4.2s ease-in-out infinite;
+}
+
+.artphoria-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: artphoria-marquee 26s linear infinite;
+  will-change: transform;
+}
+
+.artphoria-marquee-container:hover .artphoria-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-artphoria-float,
+  .animate-artphoria-float-slow,
+  .animate-artphoria-sparkle,
+  .artphoria-marquee-track {
+    animation: none;
+  }
+
+  .artphoria-card:hover {
+    transform: none;
   }
 }

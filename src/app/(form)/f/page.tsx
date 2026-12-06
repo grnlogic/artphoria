@@ -6,7 +6,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { ArrowRight, KeyRound, ArrowLeft, BookOpen, Sparkles } from 'lucide-react';
+import { ArtphoriaAura, ArtphoriaSparkle } from '@/components/ArtphoriaAura';
+import { ArrowRight, KeyRound, ArrowLeft, BookOpen } from 'lucide-react';
 
 export default function FormCodeLookupPage() {
   const router = useRouter();
@@ -43,13 +44,16 @@ export default function FormCodeLookupPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-[#FBFBFE]">
+    <div className="relative overflow-hidden min-h-screen flex flex-col justify-between bg-[#FBFBFE]">
+      <ArtphoriaAura variant="hero" />
+
       {/* Top Bar Navigasi Kembali */}
-      <header className="border-b border-[#E2E0EC] bg-[#FBFBFE]/80 backdrop-blur-xs py-3.5 px-4 sm:px-6">
-        <div className="mx-auto max-w-4xl flex items-center justify-between">
+      <header className="relative z-10 border-b border-[#E2E0EC] bg-[#FBFBFE]/90 backdrop-blur-md">
+        <div className="h-[3px] w-full artphoria-spectrum-bar" aria-hidden="true" />
+        <div className="mx-auto max-w-4xl py-3.5 px-4 sm:px-6 flex items-center justify-between">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-medium text-[#504E72] hover:text-[#0F1533] transition-colors"
+            className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium text-[#504E72] hover:bg-[#543B8A]/10 hover:text-[#543B8A] transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Kembali ke Website Artphoria</span>
@@ -59,21 +63,22 @@ export default function FormCodeLookupPage() {
             <Image
               src="/logo-artphoria.jpg"
               alt="Logo Artphoria"
-              width={26}
-              height={26}
-              className="h-6.5 w-6.5 object-contain rounded"
+              width={28}
+              height={28}
+              className="h-7 w-7 object-contain rounded"
             />
-            <span className="text-xs font-bold tracking-tight text-[#0F1533]">Artphoria</span>
+            <span className="text-xs font-bold tracking-tight text-[#543B8A]">Artphoria</span>
           </Link>
         </div>
       </header>
 
       {/* Main Card Input Kode Form */}
-      <main className="flex-1 flex items-center justify-center p-4 sm:p-6">
+      <main className="relative z-10 flex-1 flex items-center justify-center p-4 sm:p-6">
         <div className="w-full max-w-md">
-          <div className="rounded-2xl border border-[#E2E0EC] bg-white p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="relative overflow-hidden rounded-2xl border border-[#E2E0EC] bg-white/95 backdrop-blur-sm p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="h-[3px] w-full artphoria-spectrum-bar absolute top-0 left-0" aria-hidden="true" />
             <div className="text-center space-y-2">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F3E8FF] text-[#58428B] mb-3">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#543B8A]/12 via-[#E5477A]/12 to-[#3B9E9C]/12 text-[#58428B] mb-3 ring-1 ring-[#543B8A]/15">
                 <KeyRound className="h-6 w-6" />
               </div>
               <h1 className="text-xl font-bold tracking-tight text-[#0F1533]">
@@ -104,7 +109,7 @@ export default function FormCodeLookupPage() {
                   />
                 </div>
                 {error && (
-                  <p className="text-[11px] text-red-500 font-medium text-center animate-in fade-in">
+                  <p className="text-[11px] text-[#C93667] font-medium text-center animate-in fade-in">
                     {error}
                   </p>
                 )}
@@ -112,7 +117,7 @@ export default function FormCodeLookupPage() {
 
               <Button
                 type="submit"
-                className="w-full h-11 bg-[#58428B] hover:bg-[#483572] text-[#FBFBFE] text-xs sm:text-sm font-semibold rounded-xl shadow-xs transition-colors cursor-pointer"
+                className="w-full h-11 bg-[#58428B] hover:bg-[#483572] text-[#FBFBFE] text-xs sm:text-sm font-semibold rounded-xl shadow-xs transition-all hover:shadow-md cursor-pointer"
               >
                 <span>Masuk ke Lembar Formulir</span>
                 <ArrowRight className="h-4 w-4 ml-1.5" />
@@ -120,9 +125,9 @@ export default function FormCodeLookupPage() {
             </form>
 
             {/* Quick Demo Hint */}
-            <div className="rounded-xl border border-dashed border-[#E2E0EC] bg-[#F6F5FA] p-3.5 text-xs text-[#504E72] space-y-1.5 text-center">
+            <div className="rounded-xl border border-dashed border-[#3B9E9C]/40 bg-[#F6F5FA] p-3.5 text-xs text-[#504E72] space-y-1.5 text-center">
               <div className="flex items-center justify-center gap-1.5 font-semibold text-[#0F1533]">
-                <Sparkles className="h-3.5 w-3.5 text-[#58428B]" />
+                <ArtphoriaSparkle className="h-3.5 w-3.5" />
                 <span>Kode Uji Coba:</span>
               </div>
               <p className="text-[11px] text-[#504E72] leading-relaxed">
@@ -132,7 +137,7 @@ export default function FormCodeLookupPage() {
                 <button
                   type="button"
                   onClick={() => setCode('2026')}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#58428B] hover:text-[#483572] bg-white border border-[#E2E0EC] px-3 py-1 rounded-lg shadow-2xs hover:border-[#58428B] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#58428B] hover:text-[#483572] bg-white border border-[#E2E0EC] px-3 py-1 rounded-lg shadow-2xs hover:border-[#3B9E9C] transition-colors cursor-pointer"
                 >
                   <span>Gunakan Kode: 2026</span>
                 </button>
@@ -141,9 +146,9 @@ export default function FormCodeLookupPage() {
 
             {/* Ajakan membaca materi website terlebih dahulu */}
             <div className="pt-3 border-t border-[#E2E0EC] flex items-center justify-center gap-1.5 text-xs text-[#504E72]">
-              <BookOpen className="h-3.5 w-3.5 text-[#58428B]" />
+              <BookOpen className="h-3.5 w-3.5 text-[#3B9E9C]" />
               <span>Belum membaca materi festival?</span>
-              <Link href="/kegiatan" className="font-semibold text-[#58428B] hover:underline">
+              <Link href="/kegiatan" className="font-semibold text-[#58428B] hover:underline decoration-[#E5477A]">
                 Pelajari di sini
               </Link>
             </div>
@@ -152,10 +157,9 @@ export default function FormCodeLookupPage() {
       </main>
 
       {/* Footer */}
-      <footer className="py-4 text-center text-[11px] text-[#717295] border-t border-[#E2E0EC]">
+      <footer className="relative z-10 py-4 text-center text-[11px] text-[#717295] border-t border-[#E2E0EC] bg-[#FBFBFE]/80">
         Artphoria Festival &middot; Echoes of the Mind
       </footer>
     </div>
   );
 }
-
