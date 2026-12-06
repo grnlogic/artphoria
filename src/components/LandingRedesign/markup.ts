@@ -2,11 +2,11 @@ export const landingMarkup = `
 <div id="cur"><div class="r"></div><div class="d"></div></div>
 <div class="progress" id="prog"></div>
 
-<nav class="top" id="nav" aria-label="Navigasi beranda">
-  <a class="brand" href="#top" data-cursor><img data-i="mark" src="/landing-redesign/mark.webp" alt=""><span>Artphoria<small>Echoes of the Mind</small></span></a>
+<nav class="top" id="nav" aria-label="Navigasi utama">
+  <a class="brand" href="/" data-cursor><img data-i="mark" src="/landing-redesign/mark.webp" alt=""><span>Artphoria<small>Echoes of the Mind</small></span></a>
   <button class="menu-toggle" id="menu-toggle" aria-label="Buka menu" aria-controls="links" aria-expanded="false"><span></span><span></span><span></span></button>
   <div class="links" id="links">
-    <a href="#top" class="on">Beranda</a><a href="#tentang">Tentang</a><a href="#kegiatan">Kegiatan</a><a href="#timeline">Timeline</a><a href="/f">Form &amp; Ujian</a><a href="#kemitraan">Partnership ▾</a><a href="/galeri">Galeri</a><a href="/kontak">Kontak &amp; FAQ</a>
+    <a href="/" class="on" aria-current="page">Beranda</a><a href="/tentang">Tentang</a><a href="/kegiatan">Kegiatan</a><a href="/timeline">Timeline</a><a href="/f">Form &amp; Ujian</a><a href="/partnership">Partnership</a><a href="/galeri">Galeri</a><a href="/kontak">Kontak &amp; FAQ</a>
   </div>
   <button class="tg" id="theme" aria-label="Ganti tema">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" id="sun"/><path id="rays" d="M12 2v2.4M12 19.6V22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2 12h2.4M19.6 12H22M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg>
