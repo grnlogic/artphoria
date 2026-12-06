@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { LandingPreloader } from '@/components/LandingPreloader/LandingPreloader';
+import { mountThemeToggle } from '@/lib/public-theme';
 import { landingMarkup } from './markup';
 import './LandingRedesign.css';
 
@@ -26,7 +27,7 @@ export function LandingRedesign() {
         revealObserver.unobserve(entry.target);
       });
     }, { threshold: 0.12 });
-    all<HTMLElement>('.reveal, .step, .ft .big').forEach((element) => revealObserver.observe(element));
+    all<HTMLElement>('.reveal, .step').forEach((element) => revealObserver.observe(element));
     cleanup.push(() => revealObserver.disconnect());
 
     const chips = all<HTMLButtonElement>('#chips .chip');
@@ -61,17 +62,7 @@ export function LandingRedesign() {
       cleanup.push(() => chip.removeEventListener('click', onClick));
     });
 
-    const theme = one<HTMLButtonElement>('#theme');
-    const toggleTheme = () => {
-      const dark = root.dataset.theme !== 'dark';
-      root.dataset.theme = dark ? 'dark' : 'light';
-      one<SVGCircleElement>('#sun')?.setAttribute('r', dark ? '7' : '4.2');
-      const rays = one<SVGPathElement>('#rays');
-      if (rays) rays.style.opacity = dark ? '0' : '1';
-      theme?.setAttribute('aria-label', dark ? 'Gunakan tema terang' : 'Gunakan tema gelap');
-    };
-    theme?.addEventListener('click', toggleTheme);
-    cleanup.push(() => theme?.removeEventListener('click', toggleTheme));
+    cleanup.push(mountThemeToggle(root));
 
     const menuButton = one<HTMLButtonElement>('#menu-toggle');
     const links = one<HTMLElement>('#links');
@@ -210,9 +201,7 @@ export function LandingRedesign() {
       timeline.style.strokeDasharray = String(lineLength);
     };
 
-    const cursor = one<HTMLElement>('#cur');
     const moveCursor = (event: PointerEvent) => {
-      if (cursor && event.pointerType === 'mouse') cursor.style.transform = `translate(${event.clientX}px, ${event.clientY}px)`;
       if (reduced || event.pointerType !== 'mouse' || window.scrollY > window.innerHeight * 1.3) return;
       const x = event.clientX / window.innerWidth - 0.5;
       const y = event.clientY / window.innerHeight - 0.5;
@@ -228,13 +217,6 @@ export function LandingRedesign() {
     };
     root.addEventListener('pointermove', moveCursor);
     cleanup.push(() => root.removeEventListener('pointermove', moveCursor));
-    const growCursor = (event: MouseEvent) => {
-      const target = event.target;
-      cursor?.classList.toggle('big', target instanceof Element && Boolean(target.closest('.pc, .stage, .step')));
-    };
-    root.addEventListener('mouseover', growCursor);
-    cleanup.push(() => root.removeEventListener('mouseover', growCursor));
-
     if (!reduced) {
       all<HTMLElement>('[data-mag]').forEach((button) => {
         const move = (event: PointerEvent) => {

@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Image from 'next/image';
 
 export const Footer = () => {
   return (
@@ -13,14 +12,7 @@ export const Footer = () => {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
           {/* Kolom 1: Identitas */}
           <div className="md:col-span-2">
-            <div className="flex items-center gap-3">
-              <Image
-                src="/logo-artphoria.jpg"
-                alt="Logo Artphoria"
-                width={38}
-                height={38}
-                className="h-9 w-9 rounded-md object-contain"
-              />
+            <div className="flex items-center">
               <span className="text-lg font-semibold tracking-tight text-[#543B8A]">Artphoria</span>
             </div>
             <p className="mt-3 text-xs italic text-[#58428B] max-w-sm">

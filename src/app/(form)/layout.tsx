@@ -13,7 +13,7 @@ export default function FormLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FBFBFE] text-[#0F1533]">
+    <div className="theme-site min-h-screen flex flex-col bg-[#FBFBFE] text-[#0F1533]">
       <main className="flex-1 flex flex-col">
         {children}
       </main>

@@ -1,7 +1,6 @@
 import { psychodramaIllustration } from './psychodramaIllustration';
 
 export const kegiatanMarkup = `
-<div id="cur"><div class="r"></div><div class="d"></div></div>
 <div class="progress" id="prog"></div>
 
 <nav class="top" id="nav" aria-label="Navigasi utama">
@@ -128,7 +127,7 @@ export const kegiatanMarkup = `
   <div class="wrap">
     <div class="cols">
       <div>
-        <div class="brand"><img data-i="mark" src="/landing-redesign/mark.webp" alt="">Artphoria</div>
+        <div class="brand">Artphoria</div>
         <p class="tagl">"Every Mind Has a Story. Every Echo Deserves to Be Heard."</p>
         <p class="desc">Sebuah festival psikologi yang memadukan edukasi, seni, hiburan, dan interaksi. Kolaborasi antara KemapsiBaraya (Fakultas Psikologi Unisba) dan Kabaretungu Unisba (KBU).</p>
         <div class="dots"><i style="--c:var(--purple)"></i><i style="--c:var(--magenta)"></i><i style="--c:var(--teal)"></i><i style="--c:var(--yellow)"></i><i style="--c:var(--orange)"></i><i style="--c:var(--green)"></i></div>
@@ -136,7 +135,6 @@ export const kegiatanMarkup = `
       <div><h4>Navigasi</h4><ul><li><a class="ulink" href="/">Beranda</a></li><li><a class="ulink" href="/tentang">Tentang Artphoria</a></li><li><a class="ulink" href="/kegiatan">Kegiatan &amp; Main Event</a></li><li><a class="ulink" href="/timeline">Peta &amp; Timeline</a></li><li><a class="ulink" href="/partnership">Partnership</a><ul><li>↳ <a href="/partnership/sponsorship">Laman Sponsorship</a></li><li>↳ <a href="/partnership/media-partner">Laman Media Partner</a></li></ul></li><li><a class="ulink" href="/galeri">Galeri &amp; Dokumentasi</a></li><li><a class="ulink" href="/kontak">Kontak &amp; FAQ</a></li></ul></div>
       <div><h4>Kanal Informasi</h4><p class="desc" style="margin-bottom:14px">Ikuti publikasi resmi untuk pembaruan jadwal, pendaftaran kompetisi, dan pengumuman acara.</p><ul><li><a class="ulink" href="https://instagram.com" target="_blank" rel="noopener noreferrer" data-cursor>Instagram Resmi ↗</a></li><li><a class="ulink" href="https://tiktok.com" target="_blank" rel="noopener noreferrer" data-cursor>TikTok Resmi ↗</a></li></ul></div>
     </div>
-    <div class="big" role="img" aria-label="Logo Artphoria dengan bintang dan percikan warna"><div class="footer-art"><img class="purple" src="/landing-redesign/purple.webp" alt="" style="left:63.80773%;top:-58.82353%;width:16.96513%"><img class="pink" src="/landing-redesign/pink.webp" alt="" style="left:75.49482%;top:-46.69118%;width:33.55325%"><img class="green" src="/landing-redesign/green.webp" alt="" style="left:-3.48728%;top:-38.97059%;width:18.28464%"><img class="pinkS" src="/landing-redesign/pinkS.webp" alt="" style="left:-6.69180%;top:23.52941%;width:5.84354%"><img class="greenS" src="/landing-redesign/greenS.webp" alt="" style="left:105.46654%;top:25.73529%;width:6.97455%"><img class="blue" src="/landing-redesign/blue.webp" alt="" style="left:100.28275%;top:41.17647%;width:14.98586%"><img class="blueS" src="/landing-redesign/blueS.webp" alt="" style="left:-6.22055%;top:48.16176%;width:6.31480%"><img class="orange" src="/landing-redesign/orange.webp" alt="" style="left:-8.85957%;top:78.30882%;width:12.81810%"><img class="pinkM" src="/landing-redesign/pinkM.webp" alt="" style="left:17.71913%;top:93.38235%;width:7.82281%"><img class="yellow" src="/landing-redesign/yellow.webp" alt="" style="left:4.71254%;top:103.30882%;width:22.24317%"><img class="teal" src="/landing-redesign/teal.webp" alt="" style="left:23.46843%;top:108.82353%;width:31.47974%"><img class="word" src="/landing-redesign/word.webp" alt="" style="left:0.00000%;top:0.00000%;width:100.00000%"><img class="star" src="/landing-redesign/star.webp" alt="" style="left:84.63713%;top:11.02941%;width:6.97455%"></div></div>
     <div class="base"><span>© 2026 Artphoria · Festival Psikologi &amp; Seni.</span><span>Tema: Echoes of the Mind</span></div>
   </div>
 </footer>
