@@ -290,7 +290,6 @@ export function LandingRedesign() {
     }
 
     let frame = 0;
-    let previousScroll = window.scrollY;
     const update = () => {
       frame = 0;
       const viewport = window.innerHeight;
@@ -298,10 +297,6 @@ export function LandingRedesign() {
       const distance = document.documentElement.scrollHeight - viewport;
       const progress = one<HTMLElement>('#prog');
       if (progress) progress.style.transform = `scaleX(${clamp(scroll / Math.max(1, distance))})`;
-      const nav = one<HTMLElement>('#nav');
-      if (scroll > 140 && scroll > previousScroll + 6) nav?.classList.add('hide');
-      else if (scroll < previousScroll - 6 || scroll < 140) nav?.classList.remove('hide');
-      previousScroll = scroll;
       toTop?.classList.toggle('show', scroll > viewport * 1.2);
       const partnership = one<HTMLElement>('#kemitraan');
       if (partnership) {
@@ -331,14 +326,6 @@ export function LandingRedesign() {
         const rect = list.getBoundingClientRect();
         timeline.style.strokeDashoffset = String(lineLength * (1 - clamp((viewport * 0.62 - rect.top) / rect.height)));
       }
-      const sections = ['top', 'tentang', 'kegiatan', 'identitas', 'timeline', 'kemitraan', 'kontak'];
-      let current = 0;
-      sections.forEach((id, index) => {
-        const element = one<HTMLElement>(`#${id}`);
-        if (element && element.getBoundingClientRect().top < viewport * 0.4) current = index;
-      });
-      const navIndex = [0, 1, 2, 2, 3, 5, 7][current];
-      all<HTMLAnchorElement>('#links a').forEach((link, index) => link.classList.toggle('on', index === navIndex));
     };
     const schedule = () => { if (!frame) frame = window.requestAnimationFrame(update); };
     const resize = () => { buildTimeline(); schedule(); };
