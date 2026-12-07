@@ -37,10 +37,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="id" className={`${plusJakartaSans.variable} h-full`} suppressHydrationWarning>
-      <Script id="artphoria-theme" strategy="beforeInteractive">
-        {`try{document.documentElement.dataset.theme=localStorage.getItem('artphoria-theme')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}`}
-      </Script>
       <body className="min-h-full flex flex-col bg-[#FBFBFE] text-[#0F1533]">
+        <Script id="artphoria-theme" strategy="beforeInteractive">
+          {`try{document.documentElement.dataset.theme=localStorage.getItem('artphoria-theme')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}`}
+        </Script>
         {children}
       </body>
     </html>

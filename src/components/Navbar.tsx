@@ -100,6 +100,9 @@ export const Navbar = () => {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
+  // These pages render their own floating navigation.
+  if (['/', '/tentang', '/kegiatan', '/timeline', '/galeri'].includes(pathname)) return null;
+
   const isPathActive = (href: string) =>
     href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
 
