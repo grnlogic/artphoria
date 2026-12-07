@@ -33,7 +33,6 @@ export const aboutMarkup = `
     </h1>
     <p class="quote reveal" data-delay="800">“Every Mind Has a Story. Every Echo Deserves to Be Heard.”</p>
   </div>
-  <div class="scrollcue"><i></i>Gulir</div>
 </section>
 
 <!-- 1 PENGERTIAN -->

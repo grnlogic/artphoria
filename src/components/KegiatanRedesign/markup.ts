@@ -38,7 +38,6 @@ export const kegiatanMarkup = `
       <a href="#p1" style="--c:var(--teal)" data-cursor><b>04</b>Podcast Artphoria</a><a href="#p2" style="--c:var(--green)" data-cursor><b>05</b>Psikoedukasi</a><a href="#p3" style="--c:var(--blue)" data-cursor><b>06</b>Kelas Psikodrama</a>
     </div>
   </div>
-  <div class="scrollcue"><i></i>Gulir</div>
 </section>
 
 <section class="part1" id="bagian1">

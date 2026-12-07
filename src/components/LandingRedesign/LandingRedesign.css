@@ -90,10 +90,6 @@ html[data-theme="dark"] .landing-redesign .aurora{opacity:.32}
 .landing-redesign .hb img{animation:float var(--t,9s) ease-in-out infinite;animation-delay:var(--d,0s);}
 @keyframes float{0%,100%{transform:translateY(0) rotate(var(--r0,-4deg))}50%{transform:translateY(-22px) rotate(var(--r1,5deg))}}
 @keyframes wob{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}
-.landing-redesign .scrollcue{position:absolute;left:var(--pad);bottom:28px;display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
-.landing-redesign .scrollcue i{width:1px;height:46px;background:linear-gradient(var(--ink),transparent);position:relative;overflow:hidden}
-.landing-redesign .scrollcue i::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--magenta);animation:drip 1.8s infinite}
-@keyframes drip{to{top:110%}}
 .landing-redesign .splat{position:fixed;z-index:80;pointer-events:none;border-radius:42% 58% 55% 45%/48% 42% 58% 52%;mix-blend-mode:multiply}
 html[data-theme="dark"] .landing-redesign .splat{mix-blend-mode:screen}
 /* ===== marquee ===== */
