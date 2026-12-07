@@ -53,7 +53,6 @@ export const landingMarkup = `
       </div>
     </div>
   </div>
-  <div class="scrollcue"><i></i>Gulir</div>
 </section>
 
 <!-- MARQUEE -->

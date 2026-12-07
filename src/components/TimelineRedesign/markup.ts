@@ -32,7 +32,6 @@ export const timelineMarkup = `
       <a href="#alur" style="--c:var(--purple)" data-cursor><b>1</b>Alur Tahapan</a><a href="#rundown" style="--c:var(--magenta)" data-cursor><b>2</b>Rundown Hari-H</a><a href="#tata" style="--c:var(--teal)" data-cursor><b>3</b>Tata Letak Area</a>
     </div>
   </div>
-  <div class="scrollcue"><i></i>Gulir</div>
 </section>
 
 <!-- 1 ALUR (pinned journey) -->

@@ -32,7 +32,6 @@ export const galeriMarkup = `
       <a href="#identitas" style="--c:var(--purple)"><b>1</b>Identitas Visual</a><a href="#behind" style="--c:var(--magenta)"><b>2</b>Di Balik Layar</a><a href="#arsip" style="--c:var(--orange)"><b>3</b>Dokumentasi Pementasan</a>
     </div>
   </div>
-  <div class="scrollcue"><i></i>Gulir</div>
 </section>
 
 <section class="idv" id="identitas">
