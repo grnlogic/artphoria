@@ -80,9 +80,7 @@ export const timelineMarkup = `
           <g class="z" data-z="booth" style="--c:#ee8f2a"><rect x="40" y="215" width="470" height="200" rx="22" fill="var(--c)" fill-opacity=".16" stroke="var(--c)" stroke-width="3"/>
             <g fill="var(--c)"><rect x="70" y="245" width="90" height="56" rx="10"/><rect x="185" y="245" width="90" height="56" rx="10"/><rect x="300" y="245" width="90" height="56" rx="10"/><rect x="415" y="245" width="70" height="56" rx="10"/><rect x="70" y="330" width="90" height="56" rx="10"/><rect x="185" y="330" width="90" height="56" rx="10"/><rect x="300" y="330" width="90" height="56" rx="10"/></g><text x="275" y="212" text-anchor="middle" class="o">BOOTH &amp; KOMUNITAS</text></g>
           <g class="z" data-z="info" style="--c:#3fa39b"><rect x="560" y="300" width="200" height="120" rx="22" fill="var(--c)"/><rect x="590" y="345" width="140" height="28" rx="8" fill="#fff" fill-opacity=".3"/><text x="660" y="332" text-anchor="middle">INFO &amp; REGISTRASI</text></g>
-          <path d="M380,510 V470" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><text x="380" y="500" text-anchor="middle" class="o" style="font-size:12px">PINTU MASUK</text>
-          <path id="vp" d="M380,470 C380,430 600,470 650,430 C650,390 600,440 480,425 C300,440 120,440 120,425 C120,400 300,400 400,200" fill="none" stroke="var(--ink)" stroke-opacity=".22" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round"/>
-          <circle class="vd" r="7" fill="#d8517f"/><circle class="vd" r="7" fill="#57438a"/><circle class="vd" r="7" fill="#f4d54e"/><circle class="vd" r="7" fill="#2a68b0"/>
+          <text x="380" y="500" text-anchor="middle" class="o" style="font-size:12px">PINTU MASUK</text>
         </svg>
       </div>
       <div class="zl" id="zl">
@@ -113,7 +111,7 @@ export const timelineMarkup = `
         <div class="dots"><i style="--c:var(--purple)"></i><i style="--c:var(--magenta)"></i><i style="--c:var(--teal)"></i><i style="--c:var(--yellow)"></i><i style="--c:var(--orange)"></i><i style="--c:var(--green)"></i></div>
       </div>
       <div><h4>Navigasi</h4><ul><li><a class="ulink" href="/">Beranda</a></li><li><a class="ulink" href="/tentang">Tentang Artphoria</a></li><li><a class="ulink" href="/kegiatan">Kegiatan &amp; Main Event</a></li><li><a class="ulink" href="/timeline">Peta &amp; Timeline</a></li><li><a class="ulink" href="/partnership">Partnership</a><ul><li>↳ <a href="/partnership/sponsorship">Laman Sponsorship</a></li><li>↳ <a href="/partnership/media-partner">Laman Media Partner</a></li></ul></li><li><a class="ulink" href="/galeri">Galeri &amp; Dokumentasi</a></li><li><a class="ulink" href="/kontak">Kontak &amp; FAQ</a></li></ul></div>
-      <div><h4>Kanal Informasi</h4><p class="desc" style="margin-bottom:14px">Ikuti publikasi resmi untuk pembaruan jadwal, pendaftaran kompetisi, dan pengumuman acara.</p><ul><li><a class="ulink" href="https://instagram.com" target="_blank" rel="noopener noreferrer" data-cursor>Instagram Resmi ↗</a></li><li><a class="ulink" href="https://tiktok.com" target="_blank" rel="noopener noreferrer" data-cursor>TikTok Resmi ↗</a></li></ul></div>
+      <div><h4>Kanal Informasi</h4><p class="desc" style="margin-bottom:14px">Ikuti publikasi resmi untuk pembaruan jadwal, pendaftaran kompetisi, dan pengumuman acara.</p><ul><li><a class="ulink" href="https://www.instagram.com/artphoria_vol.01/" target="_blank" rel="noopener noreferrer" data-cursor>Instagram Resmi ↗</a></li><li><a class="ulink" href="https://www.tiktok.com/@artphoria_vol01?_r=1&amp;_t=ZS-9C0UgX4E23F" target="_blank" rel="noopener noreferrer" data-cursor>TikTok Resmi ↗</a></li></ul></div>
     </div>
     <div class="base"><span>© 2026 Artphoria · Festival Psikologi &amp; Seni.</span><span>Tema: Echoes of the Mind</span></div>
   </div>

@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { kegiatanMarkup } from './markup';
 import { mountThemeToggle } from '@/lib/public-theme';
+import { mountPartnershipDropdown } from '@/lib/partnership-dropdown';
 import '../LandingRedesign/LandingRedesign.css';
 import './KegiatanRedesign.css';
 
@@ -33,6 +34,7 @@ export function KegiatanRedesign() {
     cleanups.push(() => reveal.disconnect());
 
     cleanups.push(mountThemeToggle(root));
+    cleanups.push(mountPartnershipDropdown(root));
     const menu = one<HTMLButtonElement>('#menu-toggle');
     const links = one<HTMLElement>('#links');
     on(menu, 'click', () => {
@@ -113,8 +115,7 @@ export function KegiatanRedesign() {
     });
     on(stage, 'mouseleave', () => { targetX = .5; targetY = .45; });
     const cards = all<HTMLElement>('.sc'), posters = one<HTMLElement>('#posters'), booths = one<HTMLElement>('#booths');
-    const boothTiles = all<HTMLElement>('.bt'), visitors = all<HTMLElement>('.vis');
-    const walk = one<SVGPathElement>('#walk'), walkLength = walk?.getTotalLength() ?? 0;
+    const boothTiles = all<HTMLElement>('.bt');
     const hero = one<HTMLElement>('#hero'), heading = one<HTMLElement>('#h1');
     const blobs = all<HTMLElement>('.hero .hb'), aurora = all<HTMLElement>('#aurora i');
     let raf = 0;
@@ -149,13 +150,6 @@ export function KegiatanRedesign() {
         const r = booths.getBoundingClientRect();
         const height = reduced ? 16 : ease(clamp((vh * .82 - r.top) / (vh * .4))) * 16;
         boothTiles.forEach(tile => tile.style.setProperty('--h', `${height}px`));
-        if (walk && walkLength && r.bottom > 0 && r.top < vh && !reduced) {
-          visitors.forEach((visitor, i) => {
-            const point = walk.getPointAtLength(((now / 5200 + i * .25) % 1) * walkLength);
-            visitor.style.transform = `translate(${point.x * r.width / 400 - 6}px,${point.y * r.height / 300 - 6}px)`;
-            visitor.style.background = paint[[4, 1, 2, 0][i]];
-          });
-        }
       }
       if (spot) { spotX = lerp(spotX, targetX, .14); spotY = lerp(spotY, targetY, .14); spot.style.setProperty('--sx', `${spotX * 100}%`); spot.style.setProperty('--sy', `${spotY * 100}%`); }
       if (!reduced && !rowHover && now - rowTime > 3400 && rows.length) { rowTime = now; setRow((rowIndex + 1) % rows.length); }

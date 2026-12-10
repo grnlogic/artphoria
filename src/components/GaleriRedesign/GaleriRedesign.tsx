@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { mountThemeToggle } from '@/lib/public-theme';
+import { mountPartnershipDropdown } from '@/lib/partnership-dropdown';
 import { mountWordReveal } from '@/lib/reveal-words';
 import { galeriMarkup } from './markup';
 import '../LandingRedesign/LandingRedesign.css';
@@ -31,6 +32,7 @@ export function GaleriRedesign() {
     };
 
     cleanup.push(mountThemeToggle(root));
+    cleanup.push(mountPartnershipDropdown(root));
     all<HTMLElement>('.hero .ln').forEach(line => line.classList.add('in'));
     const reveal = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.isIntersecting) { entry.target.classList.add('in'); reveal.unobserve(entry.target); }

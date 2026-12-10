@@ -74,7 +74,7 @@ export const Footer = () => {
             </p>
             <div className="mt-4 flex flex-col gap-2 text-xs font-medium text-[#58428B]">
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/artphoria_vol.01/"
                 target="_blank"
                 rel="noreferrer"
                 className="hover:text-[#E5477A] hover:underline underline-offset-4 transition-colors"
@@ -82,7 +82,7 @@ export const Footer = () => {
                 Instagram Resmi ↗
               </a>
               <a
-                href="https://tiktok.com"
+                href="https://www.tiktok.com/@artphoria_vol01?_r=1&_t=ZS-9C0UgX4E23F"
                 target="_blank"
                 rel="noreferrer"
                 className="hover:text-[#3B9E9C] hover:underline underline-offset-4 transition-colors"

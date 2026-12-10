@@ -114,11 +114,11 @@ export default function KontakPage() {
               <div>
                 <dt className="font-semibold text-[#0F1533]">Media Sosial Resmi:</dt>
                 <dd className="text-[#58428B] font-medium space-x-3">
-                  <a href="https://instagram.com" target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-[#E5477A]">
+                  <a href="https://www.instagram.com/artphoria_vol.01/" target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-[#E5477A]">
                     Instagram
                   </a>
                   <span>•</span>
-                  <a href="https://tiktok.com" target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-[#3B9E9C]">
+                  <a href="https://www.tiktok.com/@artphoria_vol01?_r=1&_t=ZS-9C0UgX4E23F" target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-[#3B9E9C]">
                     TikTok
                   </a>
                 </dd>

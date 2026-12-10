@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { mountThemeToggle } from '@/lib/public-theme';
+import { mountPartnershipDropdown } from '@/lib/partnership-dropdown';
 import { mediaPartnerMarkup } from './markup';
 import '../LandingRedesign/LandingRedesign.css';
 import './MediaPartnerRedesign.css';
@@ -37,7 +38,7 @@ export function MediaPartnerRedesign() {
     const one = <T extends Element>(selector: string) => root.querySelector<T>(selector);
     const all = <T extends Element>(selector: string) => [...root.querySelectorAll<T>(selector)];
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const cleanup: Array<() => void> = [mountThemeToggle(root)];
+    const cleanup: Array<() => void> = [mountThemeToggle(root), mountPartnershipDropdown(root)];
     const on = (target: EventTarget | null, type: string, listener: EventListener) => {
       target?.addEventListener(type, listener);
       cleanup.push(() => target?.removeEventListener(type, listener));
@@ -75,11 +76,11 @@ export function MediaPartnerRedesign() {
     on(one('#totop'), 'click', () => scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' }));
 
     const sphere = one<HTMLElement>('#sphere'), dome = one<HTMLElement>('#dome'), domeWrap = one<HTMLElement>('#domewrap');
-    const chipList = one<HTMLElement>('#dchips'), count = one<HTMLElement>('#dcount');
+    const count = one<HTMLElement>('#dcount');
     const viewer = one<HTMLElement>('#viewer'), card = one<HTMLElement>('#vcard');
     const viewerLogo = one<HTMLElement>('#vmono'), viewerName = one<HTMLElement>('#vname');
     const closeButton = one<HTMLButtonElement>('#vx');
-    if (!sphere || !dome || !domeWrap || !chipList || !viewer || !card || !viewerLogo || !viewerName || !closeButton) {
+    if (!sphere || !dome || !domeWrap || !viewer || !card || !viewerLogo || !viewerName || !closeButton) {
       cleanup.forEach(remove => remove());
       return;
     }
@@ -124,12 +125,11 @@ export function MediaPartnerRedesign() {
     });
 
     let rotationY = -8, rotationX = -4, velocityX = 0, velocityY = 0;
-    let targetY: number | null = null, targetX: number | null = null;
     let dragging = false, moved = 0, lastX = 0, lastY = 0, idleTime = 0;
     on(domeWrap, 'pointerdown', event => {
       const pointer = event as PointerEvent;
       dragging = true; moved = 0; lastX = pointer.clientX; lastY = pointer.clientY;
-      targetY = targetX = null; domeWrap.classList.add('drag');
+      domeWrap.classList.add('drag');
       domeWrap.setPointerCapture(pointer.pointerId);
     });
     on(domeWrap, 'pointermove', event => {
@@ -148,25 +148,6 @@ export function MediaPartnerRedesign() {
       if (selected) openViewer(selected.partner, selected.element);
     });
     on(domeWrap, 'pointercancel', () => { dragging = false; domeWrap.classList.remove('drag'); });
-
-    partners.forEach((partner, index) => {
-      const chip = document.createElement('button'); chip.type = 'button'; chip.textContent = partner[0];
-      chip.style.setProperty('--c', partner[1]);
-      const dot = document.createElement('i'); chip.prepend(dot); chipList.append(chip);
-      const focus = () => {
-        const best = tiles.filter(tile => tile.partner === index).map(tile => {
-          const angle = -tile.longitude + Math.round((rotationY + tile.longitude) / 360) * 360;
-          return { tile, angle, distance: Math.abs(angle - rotationY) + Math.abs(-tile.latitude - rotationX) };
-        }).sort((left, right) => left.distance - right.distance)[0];
-        targetY = best.angle; targetX = -best.tile.latitude;
-        best.tile.element.classList.add('hl');
-      };
-      const clear = () => { tiles.forEach(tile => tile.element.classList.remove('hl')); targetY = targetX = null; };
-      on(chip, 'pointerenter', focus); on(chip, 'pointerleave', clear);
-      on(chip, 'focus', focus); on(chip, 'blur', clear);
-      on(chip, 'click', () => openViewer(index, chip));
-    });
-    cleanup.push(() => chipList.replaceChildren());
 
     const panel = one<HTMLElement>('#kp'), tabs = all<HTMLButtonElement>('#kt button');
     const setCategory = (index: number) => {
@@ -256,10 +237,7 @@ export function MediaPartnerRedesign() {
       }
       const domeBox = dome.getBoundingClientRect();
       if (domeBox.bottom > 0 && domeBox.top < vh) {
-        if (targetY !== null && targetX !== null) {
-          rotationY = lerp(rotationY, targetY, .07); rotationX = lerp(rotationX, targetX, .07);
-          velocityX = velocityY = 0;
-        } else if (!dragging && !reduced) {
+        if (!dragging && !reduced) {
           rotationY += velocityX; rotationX += velocityY;
           velocityX *= .94; velocityY *= .9;
           if (Math.abs(velocityX) < .02 && Math.abs(velocityY) < .02) {

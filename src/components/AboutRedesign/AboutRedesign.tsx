@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { aboutMarkup } from './markup';
 import { mountThemeToggle } from '@/lib/public-theme';
+import { mountPartnershipDropdown } from '@/lib/partnership-dropdown';
 import { mountWordReveal } from '@/lib/reveal-words';
 import '../LandingRedesign/LandingRedesign.css';
 import './AboutRedesign.css';
@@ -33,6 +34,7 @@ export function AboutRedesign() {
     cleanup.push(() => observer.disconnect());
 
     cleanup.push(mountThemeToggle(root));
+    cleanup.push(mountPartnershipDropdown(root));
     const menu = one<HTMLButtonElement>('#menu-toggle');
     const links = one<HTMLElement>('#links');
     on(menu, 'click', () => {
@@ -120,6 +122,16 @@ export function AboutRedesign() {
     const hero = one<HTMLElement>('#hero'), heading = one<HTMLElement>('#h1');
     const heroBlobs = all<HTMLElement>('.hero .hb'), aurora = all<HTMLElement>('#aurora i');
     const collab = one<HTMLElement>('#collab'), a = one<HTMLElement>('.ci.a'), b = one<HTMLElement>('.ci.b'), core = one<HTMLElement>('.core'), orbs = all<HTMLElement>('.orb');
+    let collabStart: number | null = reduced ? 0 : null;
+    if (collab && !reduced) {
+      const collabObserver = new IntersectionObserver(entries => {
+        if (collabStart !== null || !entries.some(entry => entry.isIntersecting)) return;
+        collabStart = performance.now();
+        collabObserver.disconnect();
+      }, { threshold: .2 });
+      collabObserver.observe(collab);
+      cleanup.push(() => collabObserver.disconnect());
+    }
     const latar = one<HTMLElement>('#latar'), left = one<HTMLElement>('.world.l'), right = one<HTMLElement>('.world.r'), merge = one<HTMLElement>('#merge'), statement = one<HTMLElement>('#statement');
     if (latar && left && right && merge && statement) {
       const setLatar = (p: number) => {
@@ -172,7 +184,8 @@ export function AboutRedesign() {
       if (collab && a && b && core) {
         const r = collab.getBoundingClientRect();
         if (r.bottom > 0 && r.top < vh) {
-          const p = clamp((vh * .86 - r.top) / (r.height + vh * .3)), e = reduced ? 1 : ease(clamp(p * 1.5));
+          const p = reduced ? 1 : collabStart === null ? 0 : clamp((now - collabStart) / 1200);
+          const e = reduced ? 1 : ease(clamp(p * 1.5));
           const offset = lerp(r.width * .27, a.offsetWidth * .26, e);
           a.style.transform = `translateX(${-a.offsetWidth / 2 - offset}px)`;
           b.style.transform = `translateX(${-b.offsetWidth / 2 + offset}px)`;

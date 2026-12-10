@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { mountThemeToggle } from '@/lib/public-theme';
+import { mountPartnershipDropdown } from '@/lib/partnership-dropdown';
 import { mountWordReveal } from '@/lib/reveal-words';
 import { partnershipMarkup } from './markup';
 import '../LandingRedesign/LandingRedesign.css';
@@ -19,7 +20,7 @@ export function PartnershipRedesign() {
     const one = <T extends Element>(selector: string) => root.querySelector<T>(selector);
     const all = <T extends Element>(selector: string) => [...root.querySelectorAll<T>(selector)];
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const cleanup: Array<() => void> = [mountThemeToggle(root)];
+    const cleanup: Array<() => void> = [mountThemeToggle(root), mountPartnershipDropdown(root)];
     const on = (target: EventTarget | null, type: string, listener: EventListener) => {
       target?.addEventListener(type, listener);
       cleanup.push(() => target?.removeEventListener(type, listener));

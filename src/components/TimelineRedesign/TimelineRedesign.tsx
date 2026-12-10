@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { timelineMarkup } from './markup';
 import { mountThemeToggle } from '@/lib/public-theme';
+import { mountPartnershipDropdown } from '@/lib/partnership-dropdown';
 import '../LandingRedesign/LandingRedesign.css';
 import './TimelineRedesign.css';
 
@@ -32,6 +33,7 @@ export function TimelineRedesign() {
     cleanups.push(() => observer.disconnect());
 
     cleanups.push(mountThemeToggle(root));
+    cleanups.push(mountPartnershipDropdown(root));
     const menu = one<HTMLButtonElement>('#menu-toggle'), links = one<HTMLElement>('#links');
     on(menu, 'click', () => {
       const open = links?.classList.toggle('open') ?? false;
@@ -100,8 +102,8 @@ export function TimelineRedesign() {
     }
     cleanups.push(() => ticks?.replaceChildren());
 
-    const venue = one<HTMLElement>('#vmap'), venuePath = one<SVGPathElement>('#vp');
-    const visitors = all<SVGCircleElement>('.vd'), zones = all<HTMLElement>('.zc'), venueLength = venuePath?.getTotalLength() ?? 0;
+    const venue = one<HTMLElement>('#vmap');
+    const zones = all<HTMLElement>('.zc');
     let zoneIndex = 0, zoneHover = false, zoneTime = performance.now();
     const setZone = (index: number) => {
       if (!venue || !zones[index]) return;
@@ -160,13 +162,6 @@ export function TimelineRedesign() {
       if (!reduced) {
         minute?.setAttribute('transform', `rotate(${now / 1000 * 60} 60 60)`);
         hour?.setAttribute('transform', `rotate(${now / 1000 * 5} 60 60)`);
-        if (venue && venuePath && venueLength) {
-          const rect = venue.getBoundingClientRect();
-          if (rect.bottom > 0 && rect.top < vh) visitors.forEach((visitor, i) => {
-            const point = venuePath.getPointAtLength(((now / 6800 + i * .25) % 1) * venueLength);
-            visitor.setAttribute('cx', String(point.x)); visitor.setAttribute('cy', String(point.y));
-          });
-        }
         if (!zoneHover && now - zoneTime > 3400 && zones.length) { zoneTime = now; setZone((zoneIndex + 1) % zones.length); }
       }
       raf = requestAnimationFrame(frame);

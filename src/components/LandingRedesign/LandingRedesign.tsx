@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { LandingPreloader } from '@/components/LandingPreloader/LandingPreloader';
 import { mountThemeToggle } from '@/lib/public-theme';
+import { mountPartnershipDropdown } from '@/lib/partnership-dropdown';
 import { mountWordReveal } from '@/lib/reveal-words';
 import { landingMarkup } from './markup';
 import './LandingRedesign.css';
@@ -64,6 +65,7 @@ export function LandingRedesign() {
     });
 
     cleanup.push(mountThemeToggle(root));
+    cleanup.push(mountPartnershipDropdown(root));
 
     const menuButton = one<HTMLButtonElement>('#menu-toggle');
     const links = one<HTMLElement>('#links');
