@@ -1,6 +1,14 @@
+'use client';
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { REDESIGN_ROUTES } from './Navbar';
 
 export const Footer = () => {
+  const pathname = usePathname();
+
+  if (REDESIGN_ROUTES.includes(pathname)) return null;
+
   return (
     <footer className="relative overflow-hidden border-t border-[#E2E0EC] bg-[#F6F5FA] text-[#0F1533]">
       {/* Garis aksen spektrum tipis di tepi atas footer */}

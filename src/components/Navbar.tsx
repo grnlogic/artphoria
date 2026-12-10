@@ -96,12 +96,22 @@ const navItems: NavItem[] = [
   },
 ];
 
+export const REDESIGN_ROUTES = [
+  '/',
+  '/tentang',
+  '/kegiatan',
+  '/timeline',
+  '/galeri',
+  '/partnership',
+  '/partnership/media-partner',
+];
+
 export const Navbar = () => {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
 
-  // These pages render their own floating navigation.
-  if (['/', '/tentang', '/kegiatan', '/timeline', '/galeri', '/partnership', '/partnership/media-partner'].includes(pathname)) return null;
+  // These pages render their own floating navigation and footer.
+  if (REDESIGN_ROUTES.includes(pathname)) return null;
 
   const isPathActive = (href: string) =>
     href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
