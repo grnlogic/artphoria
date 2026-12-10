@@ -81,11 +81,9 @@ export const kegiatanMarkup = `
           <dl><div><dt>Fokus Area</dt><dd>Stan informasi psikologi, pameran karya, dan tenant komunitas</dd></div><div><dt>Status</dt><dd>Dalam tahap pematangan konsep &amp; penjaringan tenant</dd></div></dl>
         </div>
         <div class="scr"><div class="booths" id="booths">
-          <svg class="path" viewBox="0 0 400 300" preserveAspectRatio="none"><path id="walk" d="M20,150 C80,40 140,40 200,150 S320,260 380,150" fill="none" stroke="rgba(29,21,48,.25)" stroke-width="2" stroke-dasharray="3 8" stroke-linecap="round"/></svg>
           <div class="bt" style="--c:var(--orange);left:6%;top:8%;width:38%;height:34%"><span>Stan Informasi<br>Psikologi</span></div>
           <div class="bt" style="--c:var(--magenta);left:56%;top:18%;width:38%;height:30%"><span>Pameran<br>Karya</span></div>
           <div class="bt" style="--c:var(--teal);left:20%;top:58%;width:56%;height:30%"><span>Tenant Komunitas</span></div>
-          <i class="vis" data-v="0"></i><i class="vis" data-v="1"></i><i class="vis" data-v="2"></i><i class="vis" data-v="3"></i>
         </div></div>
       </article>
     </div>
@@ -132,7 +130,7 @@ export const kegiatanMarkup = `
         <div class="dots"><i style="--c:var(--purple)"></i><i style="--c:var(--magenta)"></i><i style="--c:var(--teal)"></i><i style="--c:var(--yellow)"></i><i style="--c:var(--orange)"></i><i style="--c:var(--green)"></i></div>
       </div>
       <div><h4>Navigasi</h4><ul><li><a class="ulink" href="/">Beranda</a></li><li><a class="ulink" href="/tentang">Tentang Artphoria</a></li><li><a class="ulink" href="/kegiatan">Kegiatan &amp; Main Event</a></li><li><a class="ulink" href="/timeline">Peta &amp; Timeline</a></li><li><a class="ulink" href="/partnership">Partnership</a><ul><li>↳ <a href="/partnership/sponsorship">Laman Sponsorship</a></li><li>↳ <a href="/partnership/media-partner">Laman Media Partner</a></li></ul></li><li><a class="ulink" href="/galeri">Galeri &amp; Dokumentasi</a></li><li><a class="ulink" href="/kontak">Kontak &amp; FAQ</a></li></ul></div>
-      <div><h4>Kanal Informasi</h4><p class="desc" style="margin-bottom:14px">Ikuti publikasi resmi untuk pembaruan jadwal, pendaftaran kompetisi, dan pengumuman acara.</p><ul><li><a class="ulink" href="https://instagram.com" target="_blank" rel="noopener noreferrer" data-cursor>Instagram Resmi ↗</a></li><li><a class="ulink" href="https://tiktok.com" target="_blank" rel="noopener noreferrer" data-cursor>TikTok Resmi ↗</a></li></ul></div>
+      <div><h4>Kanal Informasi</h4><p class="desc" style="margin-bottom:14px">Ikuti publikasi resmi untuk pembaruan jadwal, pendaftaran kompetisi, dan pengumuman acara.</p><ul><li><a class="ulink" href="https://www.instagram.com/artphoria_vol.01/" target="_blank" rel="noopener noreferrer" data-cursor>Instagram Resmi ↗</a></li><li><a class="ulink" href="https://www.tiktok.com/@artphoria_vol01?_r=1&amp;_t=ZS-9C0UgX4E23F" target="_blank" rel="noopener noreferrer" data-cursor>TikTok Resmi ↗</a></li></ul></div>
     </div>
     <div class="base"><span>© 2026 Artphoria · Festival Psikologi &amp; Seni.</span><span>Tema: Echoes of the Mind</span></div>
   </div>

@@ -1,6 +1,14 @@
+'use client';
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { REDESIGN_ROUTES } from './Navbar';
 
 export const Footer = () => {
+  const pathname = usePathname();
+
+  if (REDESIGN_ROUTES.includes(pathname)) return null;
+
   return (
     <footer className="relative overflow-hidden border-t border-[#E2E0EC] bg-[#F6F5FA] text-[#0F1533]">
       {/* Garis aksen spektrum tipis di tepi atas footer */}
@@ -74,7 +82,7 @@ export const Footer = () => {
             </p>
             <div className="mt-4 flex flex-col gap-2 text-xs font-medium text-[#58428B]">
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/artphoria_vol.01/"
                 target="_blank"
                 rel="noreferrer"
                 className="hover:text-[#E5477A] hover:underline underline-offset-4 transition-colors"
@@ -82,7 +90,7 @@ export const Footer = () => {
                 Instagram Resmi ↗
               </a>
               <a
-                href="https://tiktok.com"
+                href="https://www.tiktok.com/@artphoria_vol01?_r=1&_t=ZS-9C0UgX4E23F"
                 target="_blank"
                 rel="noreferrer"
                 className="hover:text-[#3B9E9C] hover:underline underline-offset-4 transition-colors"

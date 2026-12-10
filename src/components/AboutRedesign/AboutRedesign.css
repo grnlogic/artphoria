@@ -29,8 +29,8 @@ html[data-theme="dark"] .about-redesign .ci{mix-blend-mode:screen}
 @keyframes morph{0%,100%{border-radius:50% 50% 50% 50%/50% 50% 50% 50%}25%{border-radius:58% 42% 46% 54%/48% 56% 44% 52%}50%{border-radius:44% 56% 58% 42%/56% 44% 56% 44%}75%{border-radius:52% 48% 40% 60%/42% 58% 42% 58%}}
 .about-redesign .core{position:absolute;left:50%;top:50%;width:min(24%,150px);transform:translate(-50%,-50%) scale(var(--cs,0));opacity:var(--co,0);z-index:3;background:#fbfaf7;border-radius:50%;padding:12px;box-shadow:0 10px 50px rgba(216,81,127,.4)}
 .about-redesign .orb{position:absolute;left:50%;top:50%;width:min(8%,54px);z-index:4;will-change:transform}
-.about-redesign .lat{height:310vh;position:relative;background:var(--bg2);transition:background .7s}
-.about-redesign .lat .pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
+.about-redesign .lat{padding:120px 0;position:relative;background:var(--bg2);transition:background .7s;overflow-x:clip}
+.about-redesign .lat .pin{display:flex;align-items:center}
 .about-redesign .lat-h{display:flex;align-items:center;gap:28px;margin-bottom:34px}
 .about-redesign .lat-h .no{margin:0}.about-redesign .lat-h h2{font-size:clamp(40px,4.6vw,74px);margin-left:auto}
 .about-redesign .worlds{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:26px}
@@ -93,7 +93,7 @@ html[data-theme="dark"] .about-redesign .ci{mix-blend-mode:screen}
 .about-redesign .cta2 .btn{padding:20px 34px;font-size:17px}
 @media (max-width:980px){
   .about-redesign .g2,.about-redesign .cols3,.about-redesign .worlds{grid-template-columns:1fr}.about-redesign .lab{position:static}
-  .about-redesign .lat{height:auto}.about-redesign .lat .pin{position:relative;height:auto;padding:90px 0}
+  .about-redesign .lat{padding:90px 0}.about-redesign .lat .pin{position:relative;height:auto}
   .about-redesign .misi .pin{position:relative;height:auto;padding:80px 0}.about-redesign .track{flex-direction:column;width:auto}.about-redesign .mc{width:100%}
   .about-redesign .pils{flex-direction:column;height:auto}.about-redesign .pil,.about-redesign .pil.on{flex:none;min-height:130px}.about-redesign .pil.on{min-height:260px}.about-redesign .pil:not(.on) h3{position:static;transform:none}
 }

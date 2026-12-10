@@ -3,6 +3,8 @@
 import { useEffect, useRef } from 'react';
 import { LandingPreloader } from '@/components/LandingPreloader/LandingPreloader';
 import { mountThemeToggle } from '@/lib/public-theme';
+import { mountPartnershipDropdown } from '@/lib/partnership-dropdown';
+import { mountWordReveal } from '@/lib/reveal-words';
 import { landingMarkup } from './markup';
 import './LandingRedesign.css';
 
@@ -63,6 +65,7 @@ export function LandingRedesign() {
     });
 
     cleanup.push(mountThemeToggle(root));
+    cleanup.push(mountPartnershipDropdown(root));
 
     const menuButton = one<HTMLButtonElement>('#menu-toggle');
     const links = one<HTMLElement>('#links');
@@ -131,6 +134,36 @@ export function LandingRedesign() {
       });
     };
 
+    const identity = one<HTMLElement>('#identitas');
+    if (identity && assembly) {
+      if (reduced) {
+        setAssembly(1);
+      } else {
+        setAssembly(0);
+        let played = false;
+        let assemblyRaf = 0;
+        const identityObserver = new IntersectionObserver((entries) => {
+          if (played || !entries.some((entry) => entry.isIntersecting)) return;
+          played = true;
+          identityObserver.disconnect();
+          const start = performance.now();
+          const duration = 1600;
+          const step = (now: number) => {
+            const progress = clamp((now - start) / duration);
+            setAssembly(progress);
+            if (progress < 1) assemblyRaf = window.requestAnimationFrame(step);
+            else assemblyRaf = 0;
+          };
+          assemblyRaf = window.requestAnimationFrame(step);
+        }, { threshold: 0.2 });
+        identityObserver.observe(identity);
+        cleanup.push(() => {
+          identityObserver.disconnect();
+          if (assemblyRaf) window.cancelAnimationFrame(assemblyRaf);
+        });
+      }
+    }
+
     all<HTMLButtonElement>('#sw button').forEach((swatch) => {
       const names = swatch.dataset.b?.split(',') ?? [];
       const highlight = () => {
@@ -175,6 +208,7 @@ export function LandingRedesign() {
       return words;
     });
     const words = wordGroups.flat();
+    cleanup.push(mountWordReveal([{ element: one<HTMLElement>('#txt'), words }], reduced));
     const timeline = one<SVGPathElement>('#tlpath');
     const timelineBase = one<SVGPathElement>('#tlbase');
     const list = one<HTMLElement>('#list');
@@ -288,21 +322,6 @@ export function LandingRedesign() {
             blob.style.translate = `0 ${(rect.top - viewport / 2) * Number(blob.dataset.d ?? 0) * -1}px`;
           });
         }
-      }
-      const identity = one<HTMLElement>('#identitas');
-      if (identity && assembly) {
-        const rect = identity.getBoundingClientRect();
-        if (rect.bottom > 0 && rect.top < viewport) {
-          setAssembly(reduced || window.innerWidth <= 980 ? 1 : clamp((-rect.top / Math.max(1, rect.height - viewport)) / 0.62));
-        }
-      }
-      const text = one<HTMLElement>('#txt');
-      if (text && words.length) {
-        const rect = text.getBoundingClientRect();
-        const amount = clamp((viewport * 0.82 - rect.top) / (rect.height + viewport * 0.54));
-        words.forEach((word, index) => {
-          word.style.opacity = String(0.14 + 0.86 * clamp((amount * 1.25 - index / words.length) * 7));
-        });
       }
       if (timeline && list && lineLength) {
         const rect = list.getBoundingClientRect();
