@@ -55,9 +55,6 @@
 .media-partner-redesign .tc b{font-size:10.5px;letter-spacing:.07em;line-height:1.25;font-weight:700;text-transform:uppercase;color:#3a2d58;max-width:15ch}
 .media-partner-redesign .tile:hover .tc,.media-partner-redesign .tile.hl .tc{transform:scale(1.1);box-shadow:0 0 58px 12px color-mix(in srgb,var(--c) 38%,transparent),0 30px 60px -16px rgba(0,0,0,.55)}
 .media-partner-redesign .dvig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 62% 66% at 50% 50%,transparent 52%,var(--domebg) 100%),linear-gradient(var(--domebg),transparent 14%,transparent 86%,var(--domebg))}
-.media-partner-redesign .dhint{display:flex;align-items:center;justify-content:center;gap:14px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#a79fbd;margin-top:6px;position:relative;z-index:5}
-.media-partner-redesign .dhint i{width:36px;height:2px;background:linear-gradient(90deg,transparent,var(--yellow));animation:dragh 2s ease-in-out infinite}
-@keyframes dragh{0%,100%{transform:translateX(-8px)}50%{transform:translateX(8px)}}
 .media-partner-redesign .dnote{text-align:center;color:#8d84a6;font-size:13px;margin-top:22px;position:relative;z-index:5}
 .media-partner-redesign .dnote code{background:rgba(255,255,255,.08);padding:2px 7px;border-radius:6px;color:#d9d1ee}
 .media-partner-redesign .viewer{position:fixed;inset:0;z-index:95;display:grid;place-items:center;pointer-events:none}

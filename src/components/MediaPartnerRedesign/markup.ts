@@ -37,7 +37,6 @@ export const mediaPartnerMarkup = `
     <div class="sphere" id="sphere" aria-hidden="true"></div>
     <div class="dvig"></div>
   </div>
-  <div class="dhint"><i></i>Seret untuk memutar &nbsp;·&nbsp; Klik logo untuk memperbesar</div>
 
   <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Logo media partner" aria-hidden="true"><div class="vback"></div><div class="vcard" id="vcard"><button class="vx" id="vx" aria-label="Tutup">✕</button><div class="vmono" id="vmono"></div><h3 id="vname"></h3></div></div>
 </section>
