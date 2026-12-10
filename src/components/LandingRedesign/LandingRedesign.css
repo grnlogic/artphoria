@@ -140,8 +140,8 @@ html[data-theme="dark"] .landing-redesign .splat{mix-blend-mode:screen}
 .landing-redesign .cards.one{grid-template-columns:1fr}
 .landing-redesign .cards.one .pc.big{grid-row:auto;min-height:420px}
 /* ===== identity ===== */
-.landing-redesign .id{height:340vh;position:relative}
-.landing-redesign .id .pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
+.landing-redesign .id{padding:120px 0;position:relative}
+.landing-redesign .id .pin{display:flex;align-items:center}
 .landing-redesign .id .g{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:center;width:100%}
 .landing-redesign .id .stage{background:var(--card);border:1px solid var(--line);border-radius:34px;padding:3.5% 3%;position:relative;box-shadow:0 40px 90px -50px rgba(80,40,140,.5)}
 .landing-redesign .id .stage .asm img.dim{opacity:.16!important;filter:grayscale(.6)}
@@ -209,7 +209,7 @@ html[data-theme="dark"] .landing-redesign .asm img.word{filter:brightness(2.1) s
   .landing-redesign .hero .grid,.landing-redesign .cur .g,.landing-redesign .id .g,.landing-redesign .part .g,.landing-redesign .ft .cols{grid-template-columns:1fr}
   .landing-redesign .cards{grid-template-columns:1fr}.landing-redesign .pc.big{grid-row:auto;min-height:480px}
   .landing-redesign .step{grid-template-columns:1fr;gap:10px}.landing-redesign .step .no{font-size:70px}
-  .landing-redesign .id{height:auto}.landing-redesign .id .pin{position:relative;height:auto;padding:90px 0}
+  .landing-redesign .id{padding:90px 0}.landing-redesign .id .pin{position:relative;height:auto}
   .landing-redesign .cur h2{position:static}
   .landing-redesign .hb.hide-m{display:none}
 }

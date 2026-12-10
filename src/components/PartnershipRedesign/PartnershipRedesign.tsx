@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { mountThemeToggle } from '@/lib/public-theme';
+import { mountWordReveal } from '@/lib/reveal-words';
 import { partnershipMarkup } from './markup';
 import '../LandingRedesign/LandingRedesign.css';
 import './PartnershipRedesign.css';
@@ -62,7 +63,7 @@ export function PartnershipRedesign() {
 
     const scrubGroups = all<HTMLElement>('.scrub').map(group => {
       const paragraph = group.querySelector('p');
-      if (!paragraph) return { group, words: [] as HTMLElement[] };
+      if (!paragraph) return { element: group, words: [] as HTMLElement[] };
       const parts = paragraph.textContent?.split(/(\s+)/) ?? [];
       paragraph.replaceChildren(...parts.map(part => {
         if (/^\s+$/.test(part)) return document.createTextNode(part);
@@ -71,9 +72,9 @@ export function PartnershipRedesign() {
         span.textContent = part;
         return span;
       }));
-      return { group, words: [...paragraph.querySelectorAll<HTMLElement>('.w')] };
+      return { element: group, words: [...paragraph.querySelectorAll<HTMLElement>('.w')] };
     });
-    if (reduced) scrubGroups.forEach(({ words }) => words.forEach(word => { word.style.opacity = '1'; }));
+    cleanup.push(mountWordReveal(scrubGroups, reduced));
 
     all<HTMLElement>('.cc').forEach(card => {
       on(card, 'pointermove', event => {
@@ -141,15 +142,6 @@ export function PartnershipRedesign() {
         });
         if (heading) heading.style.transform = 'translate(' + (nx * -14) + 'px,' + (y * -.06) + 'px)';
       }
-      if (!reduced) scrubGroups.forEach(({ group, words }) => {
-        const box = group.getBoundingClientRect();
-        if (box.bottom < -50 || box.top > vh + 50) return;
-        const start = vh * .86, end = vh * .3;
-        const amount = clamp((start - box.top) / (box.height + start - end));
-        words.forEach((word, index) => {
-          word.style.opacity = String(.14 + .86 * clamp((amount * 1.25 - index / words.length) * 7));
-        });
-      });
       if (docs && docSection) {
         const box = docSection.getBoundingClientRect();
         if (box.bottom > 0 && box.top < vh && !docs.matches(':hover')) {

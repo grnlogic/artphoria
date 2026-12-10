@@ -15,6 +15,8 @@ const partners = [
   ['HIMA PSIKOLOGI INABA', '#d4a52b', 'hima-psikologi-inaba.jpg'],
   ['HIMA PSIKOLOGI UMB', '#c07aab', 'hima-psikologi-umb.jpg'],
   ['DEMA UIN SGD BANDUNG', '#b7ac3a', 'dema-uin-sgd-bandung.jpg'],
+  ['BEM UMBANDUNG', '#1d66b0', 'bem-umbandung.jpg'],
+  ['HIMA PSIKOLOGI UNIVERSITAS BHAKTI KENCANA', '#5c2d91', 'hima-psikologi-universitas-bhakti-kencana.jpg'],
 ] as const;
 
 const categories = [

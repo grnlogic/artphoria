@@ -56,7 +56,7 @@ export const aboutMarkup = `
   </div>
 </section>
 
-<!-- 2 LATAR BELAKANG (pinned, two worlds meet) -->
+<!-- 2 LATAR BELAKANG (two worlds meet) -->
 <section class="lat" id="latar">
   <div class="pin">
     <div class="wrap">

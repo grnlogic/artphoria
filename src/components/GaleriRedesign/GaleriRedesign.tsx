@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { mountThemeToggle } from '@/lib/public-theme';
+import { mountWordReveal } from '@/lib/reveal-words';
 import { galeriMarkup } from './markup';
 import '../LandingRedesign/LandingRedesign.css';
 import './GaleriRedesign.css';
@@ -72,6 +73,7 @@ export function GaleriRedesign() {
       }
       return { element, words };
     });
+    cleanup.push(mountWordReveal(scrubs, reduced));
 
     const stage = one<HTMLElement>('#lgstage'), logo = one<HTMLElement>('#lg'), tip = one<HTMLElement>('#tip');
     const parts = all<HTMLImageElement>('#lg img[data-part]').map(image => ({
@@ -202,12 +204,6 @@ export function GaleriRedesign() {
         aurora.forEach((glow, index) => { glow.style.transform = `translate(${nx * (80 + index * 30)}px,${ny * (60 + index * 20) + Math.sin(now / 2600 + index) * 30}px)`; });
         if (heading) heading.style.transform = `translate(${nx * -14}px,${y * -.06}px)`;
       }
-      scrubs.forEach(({ element, words }) => {
-        const box = element.getBoundingClientRect();
-        if (box.bottom < -50 || box.top > vh + 50) return;
-        const amount = reduced ? 1 : clamp((vh * .86 - box.top) / (box.height + vh * .56));
-        words.forEach((word, index) => { word.style.opacity = String(.14 + .86 * clamp((amount * 1.25 - index / words.length) * 7)); });
-      });
       if (!reduced) parts.forEach(part => {
         let forceX = 0, forceY = 0;
         if (overLogo) {

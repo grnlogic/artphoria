@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { aboutMarkup } from './markup';
 import { mountThemeToggle } from '@/lib/public-theme';
+import { mountWordReveal } from '@/lib/reveal-words';
 import '../LandingRedesign/LandingRedesign.css';
 import './AboutRedesign.css';
 
@@ -55,8 +56,9 @@ export function AboutRedesign() {
           else if (part) { const span = document.createElement('span'); span.className = 'w'; span.textContent = part; target.append(span); words.push(span); }
         });
       });
-      return { el, words };
+      return { element: el, words };
     });
+    cleanup.push(mountWordReveal(scrubs, reduced));
 
     const pillars = all<HTMLButtonElement>('.pil');
     let pillarIndex = 0, pillarHover = false, pillarTime = performance.now();
@@ -119,6 +121,39 @@ export function AboutRedesign() {
     const heroBlobs = all<HTMLElement>('.hero .hb'), aurora = all<HTMLElement>('#aurora i');
     const collab = one<HTMLElement>('#collab'), a = one<HTMLElement>('.ci.a'), b = one<HTMLElement>('.ci.b'), core = one<HTMLElement>('.core'), orbs = all<HTMLElement>('.orb');
     const latar = one<HTMLElement>('#latar'), left = one<HTMLElement>('.world.l'), right = one<HTMLElement>('.world.r'), merge = one<HTMLElement>('#merge'), statement = one<HTMLElement>('#statement');
+    if (latar && left && right && merge && statement) {
+      const setLatar = (p: number) => {
+        const off = 1 - ease(clamp(p / .4));
+        if (innerWidth > 980) { left.style.transform = `translateX(${-off * 48}vw) rotate(${-off * 8}deg)`; right.style.transform = `translateX(${off * 48}vw) rotate(${off * 8}deg)`; }
+        else { left.style.transform = ''; right.style.transform = ''; }
+        const mp = clamp((p - .36) / .15), sp = clamp((p - .5) / .2);
+        merge.style.opacity = String(mp); merge.style.transform = `scale(${.5 + .5 * mp})`;
+        statement.style.opacity = String(sp); statement.style.transform = `translateY(${(1 - sp) * 24}px)`;
+      };
+      if (reduced) {
+        setLatar(1);
+      } else {
+        setLatar(0);
+        let played = false;
+        let latarRaf = 0;
+        const latarObserver = new IntersectionObserver(entries => {
+          if (played || !entries.some(entry => entry.isIntersecting)) return;
+          played = true;
+          latarObserver.disconnect();
+          const start = performance.now();
+          const duration = 1400;
+          const step = (now: number) => {
+            const p = clamp((now - start) / duration);
+            setLatar(p);
+            if (p < 1) latarRaf = requestAnimationFrame(step);
+            else latarRaf = 0;
+          };
+          latarRaf = requestAnimationFrame(step);
+        }, { threshold: .2 });
+        latarObserver.observe(latar);
+        cleanup.push(() => { latarObserver.disconnect(); if (latarRaf) cancelAnimationFrame(latarRaf); });
+      }
+    }
     const tema = one<HTMLElement>('#tema'), echoes = all<HTMLElement>('.echo .e'), echoLag = echoes.map(() => [sx, sy]);
     const visi = one<HTMLElement>('#visi'), visionBlob = one<HTMLElement>('#vb');
     let raf = 0;
@@ -134,12 +169,6 @@ export function AboutRedesign() {
         aurora.forEach((blob, i) => { blob.style.transform = `translate(${nx * (80 + i * 30)}px,${ny * (60 + i * 20) + Math.sin(now / 2600 + i) * 30}px)`; });
         if (heading) heading.style.transform = `translate(${nx * -14}px,${y * -.06}px)`;
       }
-      scrubs.forEach(({ el, words }) => {
-        const r = el.getBoundingClientRect();
-        if (r.bottom < -50 || r.top > vh + 50) return;
-        const p = reduced ? 1 : clamp((vh * .86 - r.top) / (r.height + vh * .56));
-        words.forEach((word, i) => { word.style.opacity = String(.14 + .86 * clamp((p * 1.25 - i / words.length) * 7)); });
-      });
       if (collab && a && b && core) {
         const r = collab.getBoundingClientRect();
         if (r.bottom > 0 && r.top < vh) {
@@ -150,17 +179,6 @@ export function AboutRedesign() {
           const k = reduced ? 1 : clamp((p - .5) / .25);
           core.style.setProperty('--cs', String(k)); core.style.setProperty('--co', String(k));
           orbs.forEach((orb, i) => { const angle = now / 1300 + i * 2.094 + p * 3, radius = Math.min(r.width * .2, r.height * .42); orb.style.transform = `translate(${Math.cos(angle) * radius * 1.35 - 27}px,${Math.sin(angle) * radius - 27}px) rotate(${angle * 57}deg)`; orb.style.opacity = String(k); });
-        }
-      }
-      if (latar && left && right && merge && statement) {
-        const r = latar.getBoundingClientRect();
-        if (r.bottom > 0 && r.top < vh) {
-          const p = reduced ? 1 : clamp(-r.top / Math.max(1, r.height - vh)), off = 1 - ease(clamp(p / .4));
-          if (innerWidth > 980) { left.style.transform = `translateX(${-off * 48}vw) rotate(${-off * 8}deg)`; right.style.transform = `translateX(${off * 48}vw) rotate(${off * 8}deg)`; }
-          else { left.style.transform = ''; right.style.transform = ''; }
-          const mp = clamp((p - .36) / .15), sp = clamp((p - .5) / .2);
-          merge.style.opacity = String(mp); merge.style.transform = `scale(${.5 + .5 * mp})`;
-          statement.style.opacity = String(sp); statement.style.transform = `translateY(${(1 - sp) * 24}px)`;
         }
       }
       if (tema && !reduced) {

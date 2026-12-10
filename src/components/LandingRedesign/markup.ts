@@ -115,7 +115,7 @@ export const landingMarkup = `
   </div>
 </section>
 
-<!-- IDENTITY (pinned, scroll-scrubbed) -->
+<!-- IDENTITY -->
 <section class="id" id="identitas">
   <div class="pin">
     <div class="wrap g">
