@@ -91,20 +91,32 @@ async function DashboardContent({
   const publishedForms = forms.filter((f) => f.status === 'PUBLISHED').length;
   const totalResponses = forms.reduce((acc, f) => acc + f.responseCount, 0);
 
-  // Respons 7 hari terakhir
+  // Respons 7 hari terakhir & ringkasan pesan kontak (/kontak)
   const sevenDaysAgo = getSevenDaysAgoCutoff();
   let responsesLast7Days = 0;
+  let totalContactMessages = 0;
+  let unreadContactMessages = 0;
 
   try {
-    responsesLast7Days = await db.response.count({
-      where: {
-        submittedAt: {
-          gte: sevenDaysAgo,
+    [responsesLast7Days, totalContactMessages, unreadContactMessages] = await Promise.all([
+      db.response.count({
+        where: {
+          submittedAt: {
+            gte: sevenDaysAgo,
+          },
         },
-      },
-    });
+      }),
+      db.contactMessage.count(),
+      db.contactMessage.count({
+        where: {
+          status: 'UNREAD',
+        },
+      }),
+    ]);
   } catch {
     responsesLast7Days = 0;
+    totalContactMessages = 0;
+    unreadContactMessages = 0;
   }
 
   const avgResponsesPerForm =
@@ -112,7 +124,12 @@ async function DashboardContent({
 
   return (
     <>
-      <AdminHeader adminSlug={adminSlug} user={user} />
+      <AdminHeader
+        adminSlug={adminSlug}
+        user={user}
+        activeNav="forms"
+        unreadContactCount={unreadContactMessages}
+      />
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 w-full">
         {/* Banner Sapaan */}
         <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[#E2E0EC] pb-5">
@@ -134,6 +151,8 @@ async function DashboardContent({
           totalResponses={totalResponses}
           responsesLast7Days={responsesLast7Days}
           avgResponsesPerForm={avgResponsesPerForm}
+          totalContactMessages={totalContactMessages}
+          unreadContactMessages={unreadContactMessages}
         />
       </main>
     </>

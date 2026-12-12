@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import Magnet from '@/components/Magnet/Magnet';
 import { FadeContent } from '@/components/FadeContent/FadeContent';
 import { ArtphoriaAura, ArtphoriaSparkle } from '@/components/ArtphoriaAura';
+import { ContactForm } from '@/components/ContactForm';
 
 export const metadata = {
   title: 'Kontak & FAQ — Artphoria',
@@ -148,10 +148,10 @@ export default function KontakPage() {
           </div>
         </section>
 
-        {/* 3. Formulir Pertanyaan (Tampilan Frontend) */}
+        {/* 3. Formulir Pertanyaan Pengunjung */}
         <section className="mt-12">
           <div className="border-b border-[#E2E0EC] pb-3 mb-6">
-            <h2 className="text-lg font-semibold text-[#0F1533]">
+            <h2 id="contact-form-heading" className="text-lg font-semibold text-[#0F1533]">
               2. Formulir Pertanyaan Pengunjung
             </h2>
             <p className="text-xs text-[#504E72] mt-0.5">
@@ -159,73 +159,7 @@ export default function KontakPage() {
             </p>
           </div>
 
-          {/* Pemberitahuan Status Frontend */}
-          <div className="mb-6 rounded-r-md border border-[#E2E0EC] border-l-[3px] border-l-[#58428B] bg-[#F6F5FA] p-3 text-xs text-[#504E72]">
-            <strong className="text-[#0F1533]">Catatan Teknis:</strong> Formulir ini merupakan tampilan antarmuka frontend dan belum terhubung ke sistem pengiriman backend.
-          </div>
-
-          <form action="#" className="space-y-4 max-w-xl">
-            <div>
-              <label htmlFor="faq-name" className="block text-xs font-semibold text-[#0F1533]">
-                Nama Lengkap
-              </label>
-              <input
-                type="text"
-                id="faq-name"
-                placeholder="Masukkan nama lengkap Anda"
-                className="mt-1 block w-full rounded-md border border-[#717295]/60 bg-[#FBFBFE] px-3 py-2 text-xs text-[#0F1533] placeholder:text-[#504E72]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#58428B]"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="faq-email" className="block text-xs font-semibold text-[#0F1533]">
-                Alamat Email
-              </label>
-              <input
-                type="email"
-                id="faq-email"
-                placeholder="nama@email.com"
-                className="mt-1 block w-full rounded-md border border-[#717295]/60 bg-[#FBFBFE] px-3 py-2 text-xs text-[#0F1533] placeholder:text-[#504E72]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#58428B]"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="faq-category" className="block text-xs font-semibold text-[#0F1533]">
-                Kategori Pertanyaan
-              </label>
-              <select
-                id="faq-category"
-                className="mt-1 block w-full rounded-md border border-[#717295]/60 bg-[#FBFBFE] px-3 py-2 text-xs text-[#0F1533] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#58428B]"
-              >
-                <option value="general">Informasi Umum Acara</option>
-                <option value="competition">Poster Competition</option>
-                <option value="musical">Musical Drama &amp; Tiket</option>
-                <option value="partnership">Sponsorship &amp; Partnership</option>
-                <option value="other">Pertanyaan Lainnya</option>
-              </select>
-            </div>
-
-            <div>
-              <label htmlFor="faq-message" className="block text-xs font-semibold text-[#0F1533]">
-                Isi Pertanyaan
-              </label>
-              <textarea
-                id="faq-message"
-                rows={4}
-                placeholder="Tuliskan pertanyaan atau informasi yang ingin Anda tanyakan"
-                className="mt-1 block w-full rounded-md border border-[#717295]/60 bg-[#FBFBFE] px-3 py-2 text-xs text-[#0F1533] placeholder:text-[#504E72]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#58428B]"
-              />
-            </div>
-
-            <Magnet padding={30} magnetStrength={2}>
-              <button
-                type="submit"
-                className="inline-flex h-9 items-center justify-center rounded-md px-5 text-xs font-semibold text-[#FBFBFE] bg-[#58428B] hover:bg-[#483572] shadow-xs transition-all hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#58428B]"
-              >
-                Kirimkan Pertanyaan
-              </button>
-            </Magnet>
-          </form>
+          <ContactForm />
         </section>
 
         {/* Navigasi Bawah */}
