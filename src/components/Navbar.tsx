@@ -89,6 +89,12 @@ const navItems: NavItem[] = [
     activeClass: 'bg-[#F2811D]/14 text-[#B85B0A] font-semibold ring-1 ring-[#F2811D]/25',
   },
   {
+    href: '/rekap-2025',
+    label: 'Acara Sebelumnya',
+    hoverClass: 'hover:bg-[#4C9B63]/12 hover:text-[#2F7544]',
+    activeClass: 'bg-[#4C9B63]/14 text-[#2F7544] font-semibold ring-1 ring-[#4C9B63]/25',
+  },
+  {
     href: '/kontak',
     label: 'Kontak & FAQ',
     hoverClass: 'hover:bg-[#4C9B63]/12 hover:text-[#2F7544]',
@@ -102,8 +108,11 @@ export const REDESIGN_ROUTES = [
   '/kegiatan',
   '/timeline',
   '/galeri',
+  '/rekap-2025',
   '/partnership',
+  '/partnership/sponsorship',
   '/partnership/media-partner',
+  '/kontak',
 ];
 
 export const Navbar = () => {

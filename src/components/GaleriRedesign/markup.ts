@@ -4,7 +4,7 @@ export const galeriMarkup = `
   <a class="brand" href="/"><img data-i="mark" alt="" src="/landing-redesign/mark.webp"><span>Artphoria<small>Echoes of the Mind</small></span></a>
   <button class="menu-toggle" id="menu-toggle" aria-label="Buka menu" aria-controls="links" aria-expanded="false"><span></span><span></span><span></span></button>
   <div class="links" id="links">
-    <a href="/">Beranda</a><a href="/tentang">Tentang</a><a href="/kegiatan">Kegiatan</a><a href="/timeline">Timeline</a><a href="/f">Form &amp; Ujian</a><a href="/partnership">Partnership ▾</a><a href="/galeri" class="on" aria-current="page">Galeri</a><a href="/kontak">Kontak &amp; FAQ</a>
+    <a href="/">Beranda</a><a href="/tentang">Tentang</a><a href="/kegiatan">Kegiatan</a><a href="/timeline">Timeline</a><a href="/f">Form &amp; Ujian</a><a href="/partnership">Partnership ▾</a><a href="/galeri" class="on" aria-current="page">Galeri</a><a href="/rekap-2025">Acara Sebelumnya</a><a href="/kontak">Kontak &amp; FAQ</a>
   </div>
   <button class="tg" id="theme" aria-label="Ganti tema">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" id="sun"/><path id="rays" d="M12 2v2.4M12 19.6V22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2 12h2.4M19.6 12H22M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg>

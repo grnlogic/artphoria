@@ -1,0 +1,655 @@
+.kontak-redesign nav.top.hide { transform: translate(-50%,-140%); }
+.kontak-redesign #faq,
+.kontak-redesign #narahubung,
+.kontak-redesign #form { scroll-margin-top: 96px; }
+
+/* ===== Hero ===== */
+.kontak-redesign .hero.kc {
+  min-height: 0;
+  padding: 132px 0 88px;
+  border-bottom: 1px solid var(--line);
+}
+.kontak-redesign .kc-copy { max-width: 880px; }
+.kontak-redesign .crumb {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13.5px;
+  color: var(--mute);
+}
+.kontak-redesign .crumb b { color: var(--ink); font-weight: 600; }
+.kontak-redesign .kc-copy .eyebrow { margin: 22px 0 18px; }
+.kontak-redesign .hero h1.kh1 {
+  font-size: clamp(48px, 6.8vw, 114px);
+  line-height: .92;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+.kontak-redesign .kh1 .row { display: block; }
+.kontak-redesign .kh1 .row .ln { margin-right: .12em; }
+.kontak-redesign .kh1 .amp > span {
+  font-family: var(--serif);
+  font-style: italic;
+  text-transform: none;
+  color: var(--magenta);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.kontak-redesign .kc-copy .lead {
+  max-width: 50ch;
+  font-size: clamp(16px, 1.35vw, 18.5px);
+  line-height: 1.62;
+  color: var(--mute);
+  margin-top: 24px;
+  text-wrap: pretty;
+}
+.kontak-redesign .qlinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+}
+.kontak-redesign .qlinks a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px 9px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-weight: 600;
+  font-size: 14px;
+  background: var(--card);
+  transition: border-color .2s ease-out, background-color .2s ease-out, transform .2s ease-out;
+}
+.kontak-redesign .qlinks a b {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--c);
+  color: #fff;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  transition: transform .25s cubic-bezier(.2,.8,.2,1);
+}
+@media (hover: hover) {
+  .kontak-redesign .qlinks a:hover {
+    border-color: var(--c);
+    background: color-mix(in srgb, var(--c) 10%, var(--card));
+    transform: translateY(-2px);
+  }
+  .kontak-redesign .qlinks a:hover b { transform: scale(1.08); }
+}
+
+/* ===== Shared Section Primitives ===== */
+.kontak-redesign .no {
+  font-family: var(--disp);
+  font-size: clamp(58px, 6.2vw, 96px);
+  line-height: .88;
+  color: transparent;
+  -webkit-text-stroke: 1.3px var(--accent);
+  display: block;
+  margin-bottom: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.kontak-redesign .sub {
+  color: var(--mute);
+  font-size: 16px;
+  line-height: 1.6;
+  margin-top: 12px;
+  max-width: 44ch;
+  text-wrap: pretty;
+}
+.kontak-redesign .g2 {
+  display: grid;
+  grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+.kontak-redesign .lab { position: sticky; top: 108px; min-width: 0; }
+.kontak-redesign .lab h2 {
+  font-size: clamp(40px, 4.8vw, 72px);
+  line-height: .94;
+  margin-top: 14px;
+  text-wrap: balance;
+}
+.kontak-redesign .sec-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-bottom: 44px;
+}
+.kontak-redesign .sec-h h2 {
+  font-size: clamp(40px, 4.8vw, 76px);
+  line-height: .94;
+  margin-top: 14px;
+  text-wrap: balance;
+}
+
+/* ===== Section 01: FAQ (editorial hairline accordion + category filter) ===== */
+.kontak-redesign .faq-s { padding: 104px 0 112px; }
+.kontak-redesign .ftabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 26px;
+}
+.kontak-redesign .ftab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--mute);
+  transition: background-color .18s ease-out, border-color .18s ease-out, color .18s ease-out, transform .15s ease-out;
+}
+.kontak-redesign .ftab .fcount {
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  opacity: .72;
+}
+.kontak-redesign .ftab.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+.kontak-redesign .ftab:active { transform: scale(.96); }
+@media (hover: hover) {
+  .kontak-redesign .ftab:not(.on):hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+}
+
+.kontak-redesign .faq-list {
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+.kontak-redesign .fq {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  transition: opacity .26s ease-out, transform .26s cubic-bezier(.2,.8,.2,1);
+}
+.kontak-redesign .fq::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background: var(--c);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform .32s cubic-bezier(.2,.8,.2,1);
+  pointer-events: none;
+}
+.kontak-redesign .fq.on::after { transform: scaleX(1); }
+@media (hover: hover) {
+  .kontak-redesign .fq:hover::after { transform: scaleX(1); }
+}
+.kontak-redesign .fq.hid { display: none; }
+.kontak-redesign .fq.entering { opacity: 0; transform: translateY(10px); }
+.kontak-redesign .fq h3 { font-weight: inherit; font-size: inherit; }
+.kontak-redesign .fq-btn {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 36px;
+  gap: 16px;
+  align-items: center;
+  text-align: left;
+  padding: 22px 4px;
+  color: var(--ink);
+  transition: color .18s ease-out;
+}
+.kontak-redesign .fq-num {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: var(--c);
+  font-variant-numeric: tabular-nums;
+  transition: transform .2s ease-out;
+}
+.kontak-redesign .fq-title {
+  font-size: clamp(16.5px, 1.45vw, 19.5px);
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.kontak-redesign .fq-ico {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  transition: background-color .22s ease-out, border-color .22s ease-out, transform .28s cubic-bezier(.2,.8,.2,1);
+}
+.kontak-redesign .fq-ico::before,
+.kontak-redesign .fq-ico::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: currentColor;
+  border-radius: 1px;
+  transition: transform .28s cubic-bezier(.2,.8,.2,1), opacity .2s ease-out;
+}
+.kontak-redesign .fq-ico::before { width: 12px; height: 1.5px; transform: translate(-50%, -50%); }
+.kontak-redesign .fq-ico::after { width: 1.5px; height: 12px; transform: translate(-50%, -50%); }
+.kontak-redesign .fq.on .fq-ico {
+  background: var(--c);
+  border-color: var(--c);
+  color: #fff;
+}
+.kontak-redesign .fq.on .fq-ico::after { transform: translate(-50%, -50%) rotate(90deg); opacity: 0; }
+@media (hover: hover) {
+  .kontak-redesign .fq-btn:hover .fq-num { transform: translateX(3px); }
+  .kontak-redesign .fq:not(.on) .fq-btn:hover .fq-ico { border-color: var(--c); color: var(--c); }
+}
+
+.kontak-redesign .fq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .32s cubic-bezier(.2,.8,.2,1);
+}
+.kontak-redesign .fq.on .fq-panel { grid-template-rows: 1fr; }
+.kontak-redesign .fq-inner { overflow: hidden; }
+.kontak-redesign .fq-inner p {
+  padding: 0 40px 24px 50px;
+  color: var(--mute);
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: 66ch;
+  text-wrap: pretty;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity .24s ease-out .06s, transform .24s ease-out .06s;
+}
+.kontak-redesign .fq.on .fq-inner p { opacity: 1; transform: none; }
+.kontak-redesign .fq-inner a { color: var(--ink); font-weight: 600; }
+
+/* ===== Section 02: Narahubung & Venue (clean balanced editorial cards) ===== */
+.kontak-redesign .nh {
+  padding: 104px 0 112px;
+  background: var(--bg2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transition: background .7s;
+}
+.kontak-redesign .ig {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+.kontak-redesign .ic {
+  padding: 34px 32px;
+  border-radius: 26px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+  transition: border-color .22s ease-out, box-shadow .28s ease-out;
+}
+@media (hover: hover) {
+  .kontak-redesign .ic:hover {
+    border-color: color-mix(in srgb, var(--c) 45%, var(--line));
+    box-shadow: 0 24px 56px -36px color-mix(in srgb, var(--c) 40%, transparent);
+  }
+}
+.kontak-redesign .ic-head { display: flex; align-items: center; gap: 10px; }
+.kontak-redesign .ic-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c);
+  flex: none;
+}
+.kontak-redesign .ic-head small {
+  font-size: 12px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--c);
+}
+.kontak-redesign .ic h3 {
+  font-size: clamp(22px, 2.1vw, 30px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.015em;
+  margin-top: -8px;
+}
+.kontak-redesign .ic > p {
+  color: var(--mute);
+  font-size: 15.5px;
+  line-height: 1.6;
+  margin-top: -10px;
+  max-width: 48ch;
+  text-wrap: pretty;
+}
+.kontak-redesign .ic-dl {
+  display: grid;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.kontak-redesign .ic-dl dt {
+  font-size: 11.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--mute);
+}
+.kontak-redesign .ic-dl dd {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+/* Interactive social rows (Jomor hairline + Anime crisp copy button) */
+.kontak-redesign .soc-list {
+  margin-top: auto;
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+.kontak-redesign .soc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.kontak-redesign .soc-link {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.kontak-redesign .soc-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+}
+.kontak-redesign .soc-handle { font-size: 13.5px; color: var(--mute); }
+.kontak-redesign .soc-arr {
+  display: inline-block;
+  font-size: 14px;
+  color: var(--accent);
+  transition: transform .18s ease-out;
+}
+@media (hover: hover) {
+  .kontak-redesign .soc-link:hover .soc-name { color: var(--accent); }
+  .kontak-redesign .soc-link:hover .soc-arr { transform: translate(3px, -3px); }
+}
+.kontak-redesign .copy-btn {
+  flex: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--mute);
+  background: var(--bg);
+  transition: border-color .15s ease-out, color .15s ease-out, background-color .15s ease-out, transform .15s ease-out;
+}
+.kontak-redesign .copy-btn:active { transform: scale(.96); }
+.kontak-redesign .copy-btn.copied {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+@media (hover: hover) {
+  .kontak-redesign .copy-btn:not(.copied):hover {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+}
+
+/* Venue checklist rows */
+.kontak-redesign .venue-list {
+  list-style: none;
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+.kontak-redesign .venue-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14.5px;
+  flex-wrap: wrap;
+}
+.kontak-redesign .venue-list li > span:first-child { font-weight: 500; color: var(--ink); }
+.kontak-redesign .v-tag {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  color: var(--c);
+}
+.kontak-redesign .venue-list a { font-weight: 600; font-size: 14px; color: var(--accent); }
+
+.kontak-redesign .notice {
+  margin-top: auto;
+  padding: 15px 18px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--c, var(--purple)) 24%, var(--line));
+  background: color-mix(in srgb, var(--c, var(--purple)) 7%, var(--bg));
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--mute);
+  text-wrap: pretty;
+}
+.kontak-redesign .notice b { color: var(--ink); font-weight: 600; }
+.kontak-redesign .notice-soft { margin-top: 24px; --c: var(--purple); }
+
+/* ===== Section 03: Form (clean boxed fields, inline validation, copyable draft) ===== */
+.kontak-redesign .frm { padding: 108px 0 112px; }
+.kontak-redesign .fc {
+  display: grid;
+  gap: 24px;
+  padding: 34px 32px;
+  border-radius: 26px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+.kontak-redesign .f-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.kontak-redesign .field { display: grid; gap: 8px; min-width: 0; }
+.kontak-redesign .field-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.kontak-redesign .field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.kontak-redesign .char-count {
+  font-size: 12px;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+.kontak-redesign .field input,
+.kontak-redesign .field textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 15px;
+  transition: border-color .18s ease-out, box-shadow .18s ease-out;
+}
+.kontak-redesign .field textarea { resize: vertical; min-height: 132px; }
+.kontak-redesign .field input::placeholder,
+.kontak-redesign .field textarea::placeholder { color: color-mix(in srgb, var(--mute) 68%, transparent); }
+.kontak-redesign .field input:focus-visible,
+.kontak-redesign .field textarea:focus-visible {
+  outline: none;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--purple) 18%, transparent);
+}
+.kontak-redesign .field input[aria-invalid="true"],
+.kontak-redesign .field textarea[aria-invalid="true"] {
+  border-color: var(--magenta);
+}
+.kontak-redesign .ferr {
+  font-size: 13px;
+  color: var(--magenta);
+  font-weight: 500;
+  min-height: 0;
+}
+.kontak-redesign .ferr:empty { display: none; }
+
+.kontak-redesign .rc { border: 0; min-width: 0; }
+.kontak-redesign .rc legend {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.kontak-redesign .rc-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.kontak-redesign .rc label { cursor: pointer; position: relative; }
+.kontak-redesign .rc input { position: absolute; opacity: 0; pointer-events: none; }
+.kontak-redesign .rc span {
+  display: inline-block;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--mute);
+  transition: background-color .16s ease-out, border-color .16s ease-out, color .16s ease-out, transform .15s ease-out;
+}
+.kontak-redesign .rc input:checked + span {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.kontak-redesign .rc input:focus-visible + span {
+  outline: 2px solid var(--purple);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .kontak-redesign .rc label:hover span { border-color: var(--ink); color: var(--ink); }
+  .kontak-redesign .rc input:checked + span:hover { color: var(--bg); }
+}
+
+.kontak-redesign .f-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding-top: 4px;
+}
+.kontak-redesign .f-actions .btn { padding: 13px 22px; font-size: 14.5px; }
+.kontak-redesign .toast {
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--green) 14%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--green) 40%, transparent);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  padding-block: 0;
+  border-width: 0;
+  transition: opacity .25s ease-out, max-height .25s ease-out, padding .25s ease-out;
+}
+.kontak-redesign .toast.on {
+  opacity: 1;
+  max-height: 120px;
+  padding: 13px 16px;
+  border-width: 1px;
+}
+
+/* ===== End CTA (Jomor outline-to-fill display flair) ===== */
+.kontak-redesign .endcta {
+  padding: 96px 0 108px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+.kontak-redesign .end-eyebrow { justify-content: center; margin-bottom: 18px; }
+.kontak-redesign .end-title {
+  font-size: clamp(54px, 9vw, 146px);
+  line-height: .94;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+.kontak-redesign .end-stroke {
+  text-transform: none;
+  font-size: .88em;
+  color: transparent;
+  -webkit-text-stroke: 1.6px var(--magenta);
+  transition: color .28s ease-out, -webkit-text-stroke-color .28s ease-out;
+}
+@media (hover: hover) {
+  .kontak-redesign .end-title:hover .end-stroke {
+    color: var(--magenta);
+  }
+}
+.kontak-redesign .cta2 {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 38px;
+}
+.kontak-redesign .cta2 .btn { padding: 16px 28px; font-size: 15.5px; }
+
+/* ===== Responsive ===== */
+@media (max-width: 980px) {
+  .kontak-redesign .g2,
+  .kontak-redesign .ig { grid-template-columns: 1fr; }
+  .kontak-redesign .lab { position: static; }
+}
+@media (max-width: 680px) {
+  .kontak-redesign .hero.kc { padding: 116px 0 64px; }
+  .kontak-redesign .hero h1.kh1 { font-size: clamp(40px, 11vw, 66px); }
+  .kontak-redesign .faq-s,
+  .kontak-redesign .nh,
+  .kontak-redesign .frm,
+  .kontak-redesign .endcta { padding-block: 76px; }
+  .kontak-redesign .fq-btn { grid-template-columns: 28px minmax(0, 1fr) 32px; gap: 12px; padding: 18px 2px; }
+  .kontak-redesign .fq-inner p { padding: 0 4px 20px 40px; font-size: 15.5px; }
+  .kontak-redesign .ic,
+  .kontak-redesign .fc { padding: 24px 20px; border-radius: 22px; }
+  .kontak-redesign .f-row { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kontak-redesign .fq,
+  .kontak-redesign .fq-panel,
+  .kontak-redesign .fq-inner p,
+  .kontak-redesign .fq-ico,
+  .kontak-redesign .fq::after,
+  .kontak-redesign .end-stroke { transition: none; }
+}
