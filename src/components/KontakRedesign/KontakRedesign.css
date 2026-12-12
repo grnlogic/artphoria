@@ -561,6 +561,7 @@
   .kontak-redesign .rc input:checked + span:hover { color: var(--bg); }
 }
 
+.kontak-redesign .hp-field { display: none; }
 .kontak-redesign .f-actions {
   display: flex;
   flex-wrap: wrap;
@@ -569,6 +570,7 @@
   padding-top: 4px;
 }
 .kontak-redesign .f-actions .btn { padding: 13px 22px; font-size: 14.5px; }
+.kontak-redesign .f-actions .btn:disabled { opacity: .65; cursor: not-allowed; }
 .kontak-redesign .toast {
   padding: 13px 16px;
   border-radius: 14px;
@@ -586,9 +588,13 @@
 }
 .kontak-redesign .toast.on {
   opacity: 1;
-  max-height: 120px;
+  max-height: 140px;
   padding: 13px 16px;
   border-width: 1px;
+}
+.kontak-redesign .toast.err {
+  background: color-mix(in srgb, var(--magenta) 12%, var(--bg));
+  border-color: color-mix(in srgb, var(--magenta) 45%, transparent);
 }
 
 /* ===== End CTA (Jomor outline-to-fill display flair) ===== */

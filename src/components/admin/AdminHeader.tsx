@@ -2,13 +2,15 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { LogoutButton } from '@/app/(admin)/[adminSlug]/LogoutButton';
 import type { CurrentUser } from '@/lib/auth';
-import { FileText, ChevronRight } from 'lucide-react';
+import { FileText, ChevronRight, Mail } from 'lucide-react';
 
 interface AdminHeaderProps {
   adminSlug: string;
   user: CurrentUser;
   currentPageTitle?: string;
   backHref?: string;
+  activeNav?: 'forms' | 'pesan';
+  unreadContactCount?: number;
 }
 
 export function AdminHeader({
@@ -16,6 +18,8 @@ export function AdminHeader({
   user,
   currentPageTitle,
   backHref,
+  activeNav = 'forms',
+  unreadContactCount = 0,
 }: AdminHeaderProps) {
   return (
     <header className="border-b border-[#E2E0EC] bg-[#FBFBFE] sticky top-0 z-30 shadow-2xs">
@@ -62,16 +66,41 @@ export function AdminHeader({
           </div>
 
           {/* Sisi Kanan: Menu Cepat, Info Pengguna & Logout */}
-          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-            <Link
-              href={`/${adminSlug}`}
-              className="hidden lg:flex items-center gap-1.5 text-xs font-medium text-[#504E72] hover:text-[#58428B] transition-colors px-2 py-1 rounded"
-            >
-              <FileText className="h-3.5 w-3.5" />
-              <span>Semua Formulir</span>
-            </Link>
+          <div className="flex items-center gap-2 sm:gap-3.5 shrink-0">
+            <nav aria-label="Navigasi Panel Admin" className="flex items-center gap-1 sm:gap-1.5">
+              <Link
+                href={`/${adminSlug}`}
+                className={`flex items-center gap-1.5 text-xs font-medium transition-colors px-2.5 py-1.5 rounded-md ${
+                  activeNav === 'forms'
+                    ? 'bg-[#F3E8FF] text-[#58428B] font-semibold'
+                    : 'text-[#504E72] hover:text-[#58428B] hover:bg-[#F6F5FA]'
+                }`}
+              >
+                <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="hidden md:inline">Semua Formulir</span>
+                <span className="md:hidden">Formulir</span>
+              </Link>
 
-            <div className="hidden sm:flex flex-col text-right">
+              <Link
+                href={`/${adminSlug}/pesan`}
+                className={`flex items-center gap-1.5 text-xs font-medium transition-colors px-2.5 py-1.5 rounded-md ${
+                  activeNav === 'pesan'
+                    ? 'bg-[#F3E8FF] text-[#58428B] font-semibold'
+                    : 'text-[#504E72] hover:text-[#58428B] hover:bg-[#F6F5FA]'
+                }`}
+              >
+                <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="hidden md:inline">Pesan Kontak</span>
+                <span className="md:hidden">Pesan</span>
+                {unreadContactCount > 0 && (
+                  <span className="inline-flex min-w-[18px] h-[18px] items-center justify-center rounded-full bg-[#58428B] px-1 text-[10px] font-bold text-[#FBFBFE]">
+                    {unreadContactCount}
+                  </span>
+                )}
+              </Link>
+            </nav>
+
+            <div className="hidden sm:flex flex-col text-right border-l border-[#E2E0EC] pl-3">
               <span className="text-xs font-semibold text-[#0F1533] leading-tight">
                 {user.nama}
               </span>

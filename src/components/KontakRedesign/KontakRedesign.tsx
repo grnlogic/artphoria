@@ -3,6 +3,8 @@
 import { useEffect, useRef } from 'react';
 import { mountThemeToggle } from '@/lib/public-theme';
 import { mountPartnershipDropdown } from '@/lib/partnership-dropdown';
+import { submitContactMessageAction } from '@/lib/actions/contact';
+import { contactSubmissionSchema, type ContactCategoryValue } from '@/lib/validations/contact';
 import { kontakMarkup } from './markup';
 import '../LandingRedesign/LandingRedesign.css';
 import './KontakRedesign.css';
@@ -151,11 +153,13 @@ export function KontakRedesign() {
       });
     });
 
-    // Form validation, live character counter, and clipboard draft helper
+    // Form validation, live character counter, and backend submission via Server Action
     const form = one<HTMLFormElement>('#fc');
     const nameInput = one<HTMLInputElement>('#f1');
     const emailInput = one<HTMLInputElement>('#f2');
     const msgInput = one<HTMLTextAreaElement>('#f3');
+    const hpInput = one<HTMLInputElement>('#contact-hp');
+    const submitBtn = one<HTMLButtonElement>('#fsub');
     const charCount = one<HTMLElement>('#char-count');
     const toast = one<HTMLElement>('#toast');
     const setFieldError = (input: HTMLInputElement | HTMLTextAreaElement | null, errId: string, msg: string) => {
@@ -165,7 +169,7 @@ export function KontakRedesign() {
     };
 
     on(msgInput, 'input', () => {
-      if (charCount && msgInput) charCount.textContent = `${msgInput.value.length} / 500`;
+      if (charCount && msgInput) charCount.textContent = `${msgInput.value.length} / 3000`;
       if (msgInput?.value.trim()) setFieldError(msgInput, 'f3-err', '');
     });
     on(nameInput, 'input', () => {
@@ -176,57 +180,82 @@ export function KontakRedesign() {
     });
 
     let toastTimeout = 0;
+    let isSubmitting = false;
+    const showStatus = (text: string, isError = false) => {
+      if (!toast) return;
+      toast.textContent = text;
+      toast.classList.toggle('err', isError);
+      toast.classList.add('on');
+      clearTimeout(toastTimeout);
+      if (!isError) {
+        toastTimeout = window.setTimeout(() => toast.classList.remove('on'), 6000);
+      }
+    };
+
     on(form, 'submit', (event) => {
       event.preventDefault();
-      const name = nameInput?.value.trim() ?? '';
-      const email = emailInput?.value.trim() ?? '';
-      const message = msgInput?.value.trim() ?? '';
-      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (isSubmitting) return;
 
-      let firstInvalid: HTMLElement | null = null;
-      if (!name) {
-        setFieldError(nameInput, 'f1-err', 'Tuliskan nama lengkap Anda terlebih dahulu.');
-        firstInvalid ??= nameInput;
-      } else {
-        setFieldError(nameInput, 'f1-err', '');
-      }
-      if (!email || !emailValid) {
-        setFieldError(emailInput, 'f2-err', 'Masukkan alamat email yang valid (contoh: nama@email.com).');
-        firstInvalid ??= emailInput;
-      } else {
-        setFieldError(emailInput, 'f2-err', '');
-      }
-      if (!message) {
-        setFieldError(msgInput, 'f3-err', 'Tuliskan pertanyaan yang ingin Anda sampaikan.');
-        firstInvalid ??= msgInput;
-      } else {
-        setFieldError(msgInput, 'f3-err', '');
-      }
+      const kategori = (form?.querySelector<HTMLInputElement>('input[name="cat"]:checked')?.value ?? 'general') as ContactCategoryValue;
+      const parsed = contactSubmissionSchema.safeParse({
+        nama: nameInput?.value ?? '',
+        email: emailInput?.value ?? '',
+        kategori,
+        pesan: msgInput?.value ?? '',
+      });
 
-      if (firstInvalid) {
-        firstInvalid.focus();
+      if (!parsed.success) {
+        const flat = parsed.error.flatten().fieldErrors;
+        const namaErr = flat.nama?.[0] ?? '';
+        const emailErr = flat.email?.[0] ?? '';
+        const pesanErr = flat.pesan?.[0] ?? '';
+        setFieldError(nameInput, 'f1-err', namaErr);
+        setFieldError(emailInput, 'f2-err', emailErr);
+        setFieldError(msgInput, 'f3-err', pesanErr);
+        const firstInvalid = namaErr ? nameInput : emailErr ? emailInput : pesanErr ? msgInput : null;
+        firstInvalid?.focus();
         return;
       }
 
-      const category = form?.querySelector<HTMLInputElement>('input[name="cat"]:checked')?.value ?? 'Informasi Umum Acara';
-      const draft = `Halo Panitia Artphoria,\nNama: ${name}\nEmail: ${email}\nKategori: ${category}\nPertanyaan: ${message}`;
+      setFieldError(nameInput, 'f1-err', '');
+      setFieldError(emailInput, 'f2-err', '');
+      setFieldError(msgInput, 'f3-err', '');
+      toast?.classList.remove('on', 'err');
 
-      const showStatus = (text: string) => {
-        if (!toast) return;
-        toast.textContent = text;
-        toast.classList.add('on');
-        clearTimeout(toastTimeout);
-        toastTimeout = window.setTimeout(() => toast.classList.remove('on'), 4800);
-      };
-
-      if (navigator.clipboard?.writeText) {
-        navigator.clipboard
-          .writeText(draft)
-          .then(() => showStatus('Draf pertanyaan tersalin ke papan klip. Tempelkan ke DM Instagram @artphoria_vol.01.'))
-          .catch(() => showStatus('Draf siap dikirim — silakan salin teks Anda ke DM Instagram @artphoria_vol.01.'));
-      } else {
-        showStatus('Draf siap dikirim — silakan salin teks Anda ke DM Instagram @artphoria_vol.01.');
+      isSubmitting = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Mengirim...';
       }
+
+      submitContactMessageAction(parsed.data, hpInput?.value ?? '')
+        .then((res) => {
+          if (res.success) {
+            form?.reset();
+            if (charCount) charCount.textContent = '0 / 3000';
+            showStatus(
+              `Pertanyaan berhasil dikirim. Terima kasih, ${parsed.data.nama} — tanggapan panitia akan dikirim ke ${parsed.data.email}.`,
+              false,
+            );
+          } else {
+            if (res.fieldErrors) {
+              setFieldError(nameInput, 'f1-err', res.fieldErrors.nama ?? '');
+              setFieldError(emailInput, 'f2-err', res.fieldErrors.email ?? '');
+              setFieldError(msgInput, 'f3-err', res.fieldErrors.pesan ?? '');
+            }
+            showStatus(res.error || 'Gagal mengirim pertanyaan. Silakan periksa kembali isian Anda.', true);
+          }
+        })
+        .catch(() => {
+          showStatus('Terjadi kendala koneksi jaringan. Silakan coba sesaat lagi.', true);
+        })
+        .finally(() => {
+          isSubmitting = false;
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = 'Kirimkan Pertanyaan <span class="arrow">↗</span>';
+          }
+        });
     });
     cleanup.push(() => clearTimeout(toastTimeout));
 

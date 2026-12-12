@@ -227,22 +227,27 @@ export const kontakMarkup = `
       <span class="no">03</span>
       <div class="eyebrow"><i></i>Formulir Pesan</div>
       <h2 class="disp">Tulis<br>Pertanyaan</h2>
-      <p class="sub">Siapkan draf pesan terstruktur untuk langsung ditempelkan ke DM Instagram resmi panitia.</p>
+      <p class="sub">Sampaikan pertanyaan jika topik Anda belum terjawab di bagian FAQ. Pesan Anda diteruskan langsung ke panel panitia Artphoria.</p>
       <div class="notice notice-soft">
-        <b>Mode draf cepat:</b> Pengiriman otomatis ke server masih dalam penyiapan. Tombol di samping akan menyalin pesan Anda ke papan klip agar langsung siap dikirim.
+        <b>Tanggapan panitia:</b> Pastikan alamat email aktif agar tim panitia dapat mengirimkan jawaban ke kotak masuk Anda.
       </div>
     </div>
 
     <form class="fc" id="fc" novalidate>
+      <div class="hp-field" aria-hidden="true">
+        <label for="contact-hp">Jangan isi kolom ini</label>
+        <input id="contact-hp" name="_contact_hp" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
       <div class="f-row">
         <div class="field">
           <label for="f1">Nama Lengkap</label>
-          <input id="f1" name="name" type="text" autocomplete="name" placeholder="Contoh: Raka Pratama" aria-describedby="f1-err">
+          <input id="f1" name="nama" type="text" maxlength="120" autocomplete="name" placeholder="Contoh: Raka Pratama" aria-describedby="f1-err">
           <span class="ferr" id="f1-err" role="alert"></span>
         </div>
         <div class="field">
           <label for="f2">Alamat Email</label>
-          <input id="f2" name="email" type="email" autocomplete="email" placeholder="nama@email.com" aria-describedby="f2-err">
+          <input id="f2" name="email" type="email" maxlength="160" autocomplete="email" placeholder="nama@email.com" aria-describedby="f2-err">
           <span class="ferr" id="f2-err" role="alert"></span>
         </div>
       </div>
@@ -250,26 +255,26 @@ export const kontakMarkup = `
       <fieldset class="rc">
         <legend>Kategori Pertanyaan</legend>
         <div class="rc-grid">
-          <label><input type="radio" name="cat" value="Informasi Umum Acara" checked><span>Informasi Umum</span></label>
-          <label><input type="radio" name="cat" value="Poster Competition"><span>Poster Competition</span></label>
-          <label><input type="radio" name="cat" value="Musical Drama & Tiket"><span>Musical Drama</span></label>
-          <label><input type="radio" name="cat" value="Sponsorship & Partnership"><span>Sponsorship &amp; Mitra</span></label>
-          <label><input type="radio" name="cat" value="Pertanyaan Lainnya"><span>Lainnya</span></label>
+          <label><input type="radio" name="cat" value="general" checked><span>Informasi Umum</span></label>
+          <label><input type="radio" name="cat" value="competition"><span>Poster Competition</span></label>
+          <label><input type="radio" name="cat" value="musical"><span>Musical Drama</span></label>
+          <label><input type="radio" name="cat" value="partnership"><span>Sponsorship &amp; Mitra</span></label>
+          <label><input type="radio" name="cat" value="other"><span>Lainnya</span></label>
         </div>
       </fieldset>
 
       <div class="field">
         <div class="field-top">
           <label for="f3">Isi Pertanyaan</label>
-          <span class="char-count" id="char-count">0 / 500</span>
+          <span class="char-count" id="char-count">0 / 3000</span>
         </div>
-        <textarea id="f3" name="message" rows="5" maxlength="500" placeholder="Tuliskan pertanyaan atau kebutuhan informasi Anda secara singkat..." aria-describedby="f3-err"></textarea>
+        <textarea id="f3" name="pesan" rows="5" maxlength="3000" placeholder="Tuliskan pertanyaan atau kebutuhan informasi Anda secara singkat..." aria-describedby="f3-err"></textarea>
         <span class="ferr" id="f3-err" role="alert"></span>
       </div>
 
       <div class="f-actions">
-        <button type="submit" class="btn solid sub" id="fsub" data-mag>Salin Draf Pertanyaan <span class="arrow">↗</span></button>
-        <a class="btn out" href="https://www.instagram.com/artphoria_vol.01/" target="_blank" rel="noopener noreferrer">Buka DM Instagram ↗</a>
+        <button type="submit" class="btn solid sub" id="fsub" data-mag>Kirimkan Pertanyaan <span class="arrow">↗</span></button>
+        <a class="btn out" href="https://www.instagram.com/artphoria_vol.01/" target="_blank" rel="noopener noreferrer">DM Instagram Resmi ↗</a>
       </div>
 
       <div class="toast" id="toast" role="status" aria-live="polite"></div>

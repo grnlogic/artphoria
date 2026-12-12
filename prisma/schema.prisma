@@ -133,3 +133,28 @@ model Answer {
   @@map("answers")
 }
 
+// -------------------------------------------------------------
+// 4. PESAN KONTAK PENGUNJUNG (/kontak)
+// -------------------------------------------------------------
+
+enum ContactStatus {
+  UNREAD
+  READ
+  RESOLVED
+}
+
+model ContactMessage {
+  id        String        @id @default(cuid())
+  nama      String
+  email     String
+  kategori  String
+  pesan     String
+  status    ContactStatus @default(UNREAD)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status, createdAt])
+  @@index([createdAt])
+  @@map("contact_messages")
+}
+
