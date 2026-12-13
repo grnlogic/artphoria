@@ -48,6 +48,12 @@ const navItems: NavItem[] = [
     activeClass: 'bg-[#3B9E9C]/14 text-[#257371] font-semibold ring-1 ring-[#3B9E9C]/25',
   },
   {
+    href: '/pendaftaran',
+    label: 'Pendaftaran',
+    hoverClass: 'hover:bg-[#543B8A]/12 hover:text-[#543B8A]',
+    activeClass: 'bg-[#543B8A]/14 text-[#543B8A] font-semibold ring-1 ring-[#543B8A]/25',
+  },
+  {
     href: '/f',
     label: 'Form & Ujian',
     hoverClass: 'hover:bg-[#1F64B5]/12 hover:text-[#1F64B5]',
@@ -89,12 +95,6 @@ const navItems: NavItem[] = [
     activeClass: 'bg-[#F2811D]/14 text-[#B85B0A] font-semibold ring-1 ring-[#F2811D]/25',
   },
   {
-    href: '/rekap-2025',
-    label: 'Acara Sebelumnya',
-    hoverClass: 'hover:bg-[#4C9B63]/12 hover:text-[#2F7544]',
-    activeClass: 'bg-[#4C9B63]/14 text-[#2F7544] font-semibold ring-1 ring-[#4C9B63]/25',
-  },
-  {
     href: '/kontak',
     label: 'Kontak & FAQ',
     hoverClass: 'hover:bg-[#4C9B63]/12 hover:text-[#2F7544]',
@@ -107,8 +107,8 @@ export const REDESIGN_ROUTES = [
   '/tentang',
   '/kegiatan',
   '/timeline',
+  '/pendaftaran',
   '/galeri',
-  '/rekap-2025',
   '/partnership',
   '/partnership/sponsorship',
   '/partnership/media-partner',
@@ -156,11 +156,10 @@ export const Navbar = () => {
                 <div key={item.href} className="relative group py-2">
                   <Link
                     href={item.href}
-                    className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-medium transition-all duration-200 ${
-                      isActive
-                        ? item.activeClass
-                        : `text-[#504E72] ${item.hoverClass}`
-                    }`}
+                    className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-medium transition-all duration-200 ${isActive
+                      ? item.activeClass
+                      : `text-[#504E72] ${item.hoverClass}`
+                      }`}
                   >
                     <span>{item.label}</span>
                     <svg
@@ -183,11 +182,10 @@ export const Navbar = () => {
                           <Link
                             key={subItem.href}
                             href={subItem.href}
-                            className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs transition-all duration-150 ${
-                              isSubActive
-                                ? subItem.activeClass
-                                : `text-[#504E72] ${subItem.hoverClass}`
-                            }`}
+                            className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-xs transition-all duration-150 ${isSubActive
+                              ? subItem.activeClass
+                              : `text-[#504E72] ${subItem.hoverClass}`
+                              }`}
                           >
                             <span className={`h-2 w-2 rounded-full ${subItem.dotColor}`} aria-hidden="true" />
                             <span>{subItem.label}</span>
@@ -204,11 +202,10 @@ export const Navbar = () => {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-full px-3 py-1.5 text-sm font-medium transition-all duration-200 ${
-                  isActive
-                    ? item.activeClass
-                    : `text-[#504E72] ${item.hoverClass}`
-                }`}
+                className={`rounded-full px-3 py-1.5 text-sm font-medium transition-all duration-200 ${isActive
+                  ? item.activeClass
+                  : `text-[#504E72] ${item.hoverClass}`
+                  }`}
               >
                 {item.label}
               </Link>
@@ -267,11 +264,10 @@ export const Navbar = () => {
                   <Link
                     href={item.href}
                     onClick={() => setIsOpen(false)}
-                    className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
-                      isActive
-                        ? item.activeClass
-                        : `text-[#504E72] ${item.hoverClass}`
-                    }`}
+                    className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isActive
+                      ? item.activeClass
+                      : `text-[#504E72] ${item.hoverClass}`
+                      }`}
                   >
                     {item.label}
                   </Link>
@@ -286,11 +282,10 @@ export const Navbar = () => {
                               key={subItem.href}
                               href={subItem.href}
                               onClick={() => setIsOpen(false)}
-                              className={`flex items-center gap-2 rounded-md px-2.5 py-1.5 text-xs transition-colors ${
-                                isSubActive
-                                  ? subItem.activeClass
-                                  : `text-[#504E72] ${subItem.hoverClass}`
-                              }`}
+                              className={`flex items-center gap-2 rounded-md px-2.5 py-1.5 text-xs transition-colors ${isSubActive
+                                ? subItem.activeClass
+                                : `text-[#504E72] ${subItem.hoverClass}`
+                                }`}
                             >
                               <span className={`h-1.5 w-1.5 rounded-full ${subItem.dotColor}`} aria-hidden="true" />
                               <span>{subItem.label}</span>
