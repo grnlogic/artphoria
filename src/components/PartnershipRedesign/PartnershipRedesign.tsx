@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { mountThemeToggle } from '@/lib/public-theme';
 import { mountPartnershipDropdown } from '@/lib/partnership-dropdown';
+import { mountPartnershipForm } from '@/lib/partnership-form-mount';
 import { mountWordReveal } from '@/lib/reveal-words';
 import { partnershipMarkup } from './markup';
 import '../LandingRedesign/LandingRedesign.css';
@@ -100,16 +101,25 @@ export function PartnershipRedesign() {
       on(button, 'pointerleave', () => { button.style.transform = ''; });
     });
 
-    const form = one<HTMLFormElement>('#fc');
-    const toast = one<HTMLElement>('#toast');
-    let toastTimeout = 0;
-    on(form, 'submit', event => {
-      event.preventDefault();
-      toast?.classList.add('on');
-      clearTimeout(toastTimeout);
-      toastTimeout = window.setTimeout(() => toast?.classList.remove('on'), 3200);
-    });
-    cleanup.push(() => clearTimeout(toastTimeout));
+    cleanup.push(
+      mountPartnershipForm(root, {
+        source: 'PARTNERSHIP',
+        picSelector: '#f1',
+        orgSelector: '#f2',
+        contactSelector: '#f3',
+        categoryName: 'cat',
+        notesSelector: '#f4',
+        errorIds: {
+          namaPic: 'f1-err',
+          organisasi: 'f2-err',
+          kontak: 'f3-err',
+          pesan: 'f4-err',
+        },
+        defaultSubmitHtml: 'Kirimkan Pengajuan Minat <span class="arrow">↗</span>',
+        successMessage: (namaPic, organisasi) =>
+          `Pengajuan kemitraan dari ${namaPic} (${organisasi}) berhasil dikirim dan masuk ke panel panitia Artphoria.`,
+      })
+    );
 
     const nav = one<HTMLElement>('#nav'), progress = one<HTMLElement>('#prog');
     const top = one<HTMLElement>('#totop'), hero = one<HTMLElement>('#hero');

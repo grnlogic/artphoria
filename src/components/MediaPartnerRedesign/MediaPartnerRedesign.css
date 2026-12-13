@@ -121,8 +121,16 @@
 .media-partner-redesign .rc label:hover span{border-color:var(--ink)}
 .media-partner-redesign .rc input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink);transform:translateY(-2px)}
 .media-partner-redesign .fc .sub{justify-self:start;margin-top:6px}
-.media-partner-redesign .toast{position:absolute;left:0;bottom:-70px;padding:14px 20px;border-radius:16px;background:var(--ink);color:var(--bg);font-size:14.5px;opacity:0;transform:translateY(14px);transition:all .5s;pointer-events:none}
-.media-partner-redesign .toast.on{opacity:1;transform:none}
+.media-partner-redesign .fc .sub:disabled{opacity:.65;cursor:not-allowed}
+.media-partner-redesign .hp-field{display:none}
+.media-partner-redesign .fg{display:grid;gap:6px}
+.media-partner-redesign .ferr{font-size:13px;color:var(--magenta);font-weight:500}
+.media-partner-redesign .ferr:empty{display:none}
+.media-partner-redesign .fl input[aria-invalid="true"],.media-partner-redesign .fl textarea[aria-invalid="true"]{border-bottom-color:var(--magenta)}
+.media-partner-redesign .rc input:focus-visible+span{outline:2px solid var(--purple);outline-offset:3px}
+.media-partner-redesign .toast{padding:0 16px;border-radius:14px;background:color-mix(in srgb,var(--green) 14%,var(--bg));border:0 solid color-mix(in srgb,var(--green) 40%,transparent);color:var(--ink);font-size:14px;line-height:1.5;opacity:0;max-height:0;overflow:hidden;transition:opacity .25s ease-out,max-height .25s ease-out,padding .25s ease-out}
+.media-partner-redesign .toast.on{opacity:1;max-height:160px;padding:13px 16px;border-width:1px}
+.media-partner-redesign .toast.err{background:color-mix(in srgb,var(--magenta) 12%,var(--bg));border-color:color-mix(in srgb,var(--magenta) 45%,transparent)}
 @media (max-width:980px){.media-partner-redesign .katg,.media-partner-redesign .xg,.media-partner-redesign .kit{grid-template-columns:1fr}.media-partner-redesign .xmid{display:none}.media-partner-redesign .domewrap{height:520px}}
 .media-partner-redesign .viewer.on .vcard { opacity: 1; transition: opacity .35s; }
 .media-partner-redesign .pill.big { border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; color: #276147; }
