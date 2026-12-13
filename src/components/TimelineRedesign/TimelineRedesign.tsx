@@ -76,7 +76,7 @@ export function TimelineRedesign() {
 
     const journey = one<HTMLElement>('#alur'), map = one<HTMLElement>('#jmap'), path = one<SVGPathElement>('#jpath');
     const marker = one<HTMLElement>('#mk'), nodes = all<HTMLElement>('.nd2'), cards = all<HTMLElement>('.jc'), drops = all<HTMLElement>('.dr');
-    const counter = one<HTMLElement>('#ctr'), length = path?.getTotalLength() ?? 0, milestones = [.08, .36, .64, .92];
+    const counter = one<HTMLElement>('#ctr'), length = path?.getTotalLength() ?? 0, milestones = [.12, .5, .88];
     if (path) path.style.strokeDasharray = String(length);
     const layoutJourney = () => {
       if (!map || !path || innerWidth <= 980) return;

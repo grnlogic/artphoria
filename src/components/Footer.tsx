@@ -57,6 +57,9 @@ export const Footer = () => {
                 <Link href="/timeline" className="hover:text-[#58428B] transition-colors">Peta &amp; Timeline</Link>
               </li>
               <li>
+                <Link href="/pendaftaran" className="hover:text-[#58428B] transition-colors">Pendaftaran</Link>
+              </li>
+              <li>
                 <Link href="/partnership" className="hover:text-[#58428B] transition-colors">Partnership</Link>
               </li>
               <li className="pl-3">
