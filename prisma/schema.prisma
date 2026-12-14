@@ -158,6 +158,10 @@ model ContactMessage {
   @@map("contact_messages")
 }
 
+// -------------------------------------------------------------
+// 5. PENDAFTARAN & TIKET ACARA
+// -------------------------------------------------------------
+
 // One ticket and one private payment proof per participant and event.
 enum TicketEvent {
   ART
@@ -186,5 +190,39 @@ model EventTicket {
   @@unique([email, event])
   @@index([status, createdAt])
   @@map("event_tickets")
+}
+
+// -------------------------------------------------------------
+// 6. PENGAJUAN KEMITRAAN (/partnership, /sponsorship, /media-partner)
+// -------------------------------------------------------------
+
+enum PartnershipSource {
+  PARTNERSHIP
+  SPONSORSHIP
+  MEDIA_PARTNER
+}
+
+enum PartnershipStatus {
+  UNREAD
+  READ
+  RESOLVED
+}
+
+model PartnershipSubmission {
+  id         String            @id @default(cuid())
+  source     PartnershipSource
+  namaPic    String
+  organisasi String
+  kontak     String
+  kategori   String
+  pesan      String
+  status     PartnershipStatus @default(UNREAD)
+  createdAt  DateTime          @default(now())
+  updatedAt  DateTime          @updatedAt
+
+  @@index([source, status, createdAt])
+  @@index([status, createdAt])
+  @@index([createdAt])
+  @@map("partnership_submissions")
 }
 

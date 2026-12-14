@@ -73,16 +73,31 @@ export const partnershipMarkup = `
 
 <section class="frm" id="minat">
   <div class="wrap g2">
-    <div class="lab"><span class="no">4</span><div class="eyebrow">Formulir</div><h2 class="disp">Formulir<br>Pengajuan Minat<br>Kerja Sama</h2><p class="sub">Sampaikan ketertarikan instansi atau komunitas Anda untuk memulai komunikasi awal.</p></div>
-    <form class="fc" id="fc">
-      <div class="warn"><b>Catatan Teknis:</b> Formulir ini merupakan tampilan frontend antarmuka dan belum terhubung ke sistem pengiriman backend. Silakan gunakan narahubung resmi di halaman kontak untuk pengajuan langsung.</div>
-      <label class="fl"><input id="f1" type="text" placeholder=" " autocomplete="off"><span>Nama Lengkap Narahubung</span><em></em></label>
-      <label class="fl"><input id="f2" type="text" placeholder=" " autocomplete="off"><span>Nama Perusahaan / Komunitas / Instansi</span><em></em></label>
-      <label class="fl"><input id="f3" type="email" placeholder=" " autocomplete="email"><span>Alamat Email Resmi</span><em></em></label>
-      <fieldset class="rc"><legend>Bentuk Minat Kemitraan</legend><div><label><input type="radio" name="cat" checked><span>Sponsorship / Pendanaan</span></label><label><input type="radio" name="cat"><span>Media Partner / Publikasi</span></label><label><input type="radio" name="cat"><span>Komunitas / Stan Tenant</span></label><label><input type="radio" name="cat"><span>Bentuk Kolaborasi Lainnya</span></label></div></fieldset>
-      <label class="fl ta"><textarea id="f4" placeholder=" " rows="4"></textarea><span>Pesan atau Gambaran Kerja Sama</span><em></em></label>
+    <div class="lab"><span class="no">4</span><div class="eyebrow">Formulir</div><h2 class="disp">Formulir<br>Pengajuan Minat<br>Kerja Sama</h2><p class="sub">Sampaikan ketertarikan instansi atau komunitas Anda untuk memulai komunikasi awal bersama tim Artphoria.</p></div>
+    <form class="fc" id="fc" novalidate>
+      <div class="hp-field" aria-hidden="true">
+        <label for="partner-hp">Jangan isi kolom ini</label>
+        <input id="partner-hp" name="_partner_hp" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="fg">
+        <label class="fl"><input id="f1" name="namaPic" type="text" maxlength="120" placeholder=" " autocomplete="name" aria-describedby="f1-err"><span>Nama Lengkap Narahubung</span><em></em></label>
+        <span class="ferr" id="f1-err" role="alert"></span>
+      </div>
+      <div class="fg">
+        <label class="fl"><input id="f2" name="organisasi" type="text" maxlength="160" placeholder=" " autocomplete="organization" aria-describedby="f2-err"><span>Nama Perusahaan / Komunitas / Instansi</span><em></em></label>
+        <span class="ferr" id="f2-err" role="alert"></span>
+      </div>
+      <div class="fg">
+        <label class="fl"><input id="f3" name="kontak" type="email" maxlength="255" placeholder=" " autocomplete="email" aria-describedby="f3-err"><span>Alamat Email Resmi</span><em></em></label>
+        <span class="ferr" id="f3-err" role="alert"></span>
+      </div>
+      <fieldset class="rc"><legend>Bentuk Minat Kemitraan</legend><div><label><input type="radio" name="cat" value="Sponsorship / Pendanaan" checked><span>Sponsorship / Pendanaan</span></label><label><input type="radio" name="cat" value="Media Partner / Publikasi"><span>Media Partner / Publikasi</span></label><label><input type="radio" name="cat" value="Komunitas / Stan Tenant"><span>Komunitas / Stan Tenant</span></label><label><input type="radio" name="cat" value="Bentuk Kolaborasi Lainnya"><span>Bentuk Kolaborasi Lainnya</span></label></div></fieldset>
+      <div class="fg">
+        <label class="fl ta"><textarea id="f4" name="pesan" maxlength="3000" placeholder=" " rows="4" aria-describedby="f4-err"></textarea><span>Pesan atau Gambaran Kerja Sama</span><em></em></label>
+        <span class="ferr" id="f4-err" role="alert"></span>
+      </div>
       <button type="submit" class="btn solid sub" id="fsub" data-mag>Kirimkan Pengajuan Minat <span class="arrow">↗</span></button>
-      <div class="toast" id="toast">Tampilan antarmuka saja — formulir belum terhubung ke backend.</div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </form>
   </div>
 </section>

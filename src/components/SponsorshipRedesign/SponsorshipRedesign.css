@@ -648,8 +648,10 @@
   .sponsorship-redesign .rc label:hover span { border-color: var(--ink); color: var(--ink); }
   .sponsorship-redesign .rc input:checked + span:hover { color: var(--bg); }
 }
+.sponsorship-redesign .hp-field { display: none; }
 .sponsorship-redesign .f-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding-top: 4px; }
 .sponsorship-redesign .f-actions .btn { padding: 13px 22px; font-size: 14.5px; }
+.sponsorship-redesign .f-actions .btn:disabled { opacity: .65; cursor: not-allowed; }
 .sponsorship-redesign .toast {
   border-radius: 14px;
   background: color-mix(in srgb, var(--green) 14%, var(--bg));
@@ -663,7 +665,11 @@
   padding: 0 16px;
   transition: opacity .25s ease-out, max-height .25s ease-out, padding .25s ease-out;
 }
-.sponsorship-redesign .toast.on { opacity: 1; max-height: 120px; padding: 13px 16px; border-width: 1px; }
+.sponsorship-redesign .toast.on { opacity: 1; max-height: 160px; padding: 13px 16px; border-width: 1px; }
+.sponsorship-redesign .toast.err {
+  background: color-mix(in srgb, var(--magenta) 12%, var(--bg));
+  border-color: color-mix(in srgb, var(--magenta) 45%, transparent);
+}
 
 /* ===== End CTA ===== */
 .sponsorship-redesign .endcta { padding: 96px 0 108px; text-align: center; border-top: 1px solid var(--line); }

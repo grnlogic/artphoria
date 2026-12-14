@@ -91,14 +91,22 @@ async function DashboardContent({
   const publishedForms = forms.filter((f) => f.status === 'PUBLISHED').length;
   const totalResponses = forms.reduce((acc, f) => acc + f.responseCount, 0);
 
-  // Respons 7 hari terakhir & ringkasan pesan kontak (/kontak)
+  // Respons 7 hari terakhir & ringkasan pesan kontak (/kontak) + kemitraan (/partnership)
   const sevenDaysAgo = getSevenDaysAgoCutoff();
   let responsesLast7Days = 0;
   let totalContactMessages = 0;
   let unreadContactMessages = 0;
+  let totalPartnershipSubmissions = 0;
+  let unreadPartnershipSubmissions = 0;
 
   try {
-    [responsesLast7Days, totalContactMessages, unreadContactMessages] = await Promise.all([
+    [
+      responsesLast7Days,
+      totalContactMessages,
+      unreadContactMessages,
+      totalPartnershipSubmissions,
+      unreadPartnershipSubmissions,
+    ] = await Promise.all([
       db.response.count({
         where: {
           submittedAt: {
@@ -112,11 +120,19 @@ async function DashboardContent({
           status: 'UNREAD',
         },
       }),
+      db.partnershipSubmission.count(),
+      db.partnershipSubmission.count({
+        where: {
+          status: 'UNREAD',
+        },
+      }),
     ]);
   } catch {
     responsesLast7Days = 0;
     totalContactMessages = 0;
     unreadContactMessages = 0;
+    totalPartnershipSubmissions = 0;
+    unreadPartnershipSubmissions = 0;
   }
 
   const avgResponsesPerForm =
@@ -129,18 +145,26 @@ async function DashboardContent({
         user={user}
         activeNav="forms"
         unreadContactCount={unreadContactMessages}
+        unreadPartnershipCount={unreadPartnershipSubmissions}
       />
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 w-full">
         {/* Banner Sapaan */}
-        <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[#E2E0EC] pb-5">
+        <div className="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 border-b border-[#E2E0EC] pb-5">
           <div>
+            <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#58428B] mb-1.5">
+              <span className="h-2 w-2 rounded-full bg-[#F6D43C]" aria-hidden="true" />
+              <span>Panel Pengelola · Echoes of the Mind</span>
+            </div>
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F1533]">
-              Dasbor Manajemen Formulir
+              Dasbor Manajemen Artphoria
             </h1>
             <p className="text-xs text-[#504E72] mt-1">
               Selamat datang kembali, <strong className="text-[#0F1533]">{user.nama}</strong> ({user.email})
             </p>
           </div>
+          <span className="text-[11px] text-[#504E72] shrink-0">
+            Formulir Publik, Pesan Kontak &amp; Kemitraan
+          </span>
         </div>
 
         <AdminDashboardClient
@@ -153,6 +177,8 @@ async function DashboardContent({
           avgResponsesPerForm={avgResponsesPerForm}
           totalContactMessages={totalContactMessages}
           unreadContactMessages={unreadContactMessages}
+          totalPartnershipSubmissions={totalPartnershipSubmissions}
+          unreadPartnershipSubmissions={unreadPartnershipSubmissions}
         />
       </main>
     </>

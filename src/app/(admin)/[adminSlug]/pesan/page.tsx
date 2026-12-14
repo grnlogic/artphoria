@@ -28,13 +28,20 @@ async function ContactMessagesContent({
   const { user } = authSession;
 
   let messages: AdminContactMessageItem[] = [];
+  let unreadPartnershipCount = 0;
   try {
-    messages = await db.contactMessage.findMany({
-      orderBy: { createdAt: 'desc' },
-    });
+    [messages, unreadPartnershipCount] = await Promise.all([
+      db.contactMessage.findMany({
+        orderBy: { createdAt: 'desc' },
+      }),
+      db.partnershipSubmission.count({
+        where: { status: 'UNREAD' },
+      }),
+    ]);
   } catch (error) {
     console.error('Error saat membaca pesan kontak dari database:', error);
     messages = [];
+    unreadPartnershipCount = 0;
   }
 
   const unreadContactCount = messages.filter((m) => m.status === 'UNREAD').length;
@@ -48,12 +55,17 @@ async function ContactMessagesContent({
         backHref={`/${adminSlug}`}
         activeNav="pesan"
         unreadContactCount={unreadContactCount}
+        unreadPartnershipCount={unreadPartnershipCount}
       />
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 w-full">
-        <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[#E2E0EC] pb-5">
+        <div className="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 border-b border-[#E2E0EC] pb-5">
           <div>
+            <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#58428B] mb-1.5">
+              <span className="h-2 w-2 rounded-full bg-[#F6D43C]" aria-hidden="true" />
+              <span>Kotak Masuk Publik · /kontak</span>
+            </div>
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F1533]">
-              Kotak Masuk Pertanyaan (/kontak)
+              Pertanyaan Pengunjung (/kontak)
             </h1>
             <p className="text-xs text-[#504E72] mt-1">
               Kelola pertanyaan dan pesan pengunjung dari formulir halaman Kontak Artphoria.

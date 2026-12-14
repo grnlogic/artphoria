@@ -203,29 +203,33 @@ export const sponsorshipMarkup = `
       <span class="no">04</span>
       <div class="eyebrow"><i></i>Formulir Minat</div>
       <h2 class="disp">Formulir Minat<br>Sponsorship</h2>
-      <p class="sub">Isi rincian singkat perusahaan atau instansi Anda untuk menyiapkan draf komunikasi sponsorship yang terstruktur.</p>
+      <p class="sub">Isi rincian singkat perusahaan atau instansi Anda untuk mengajukan minat sponsorship langsung ke tim Partnership Artphoria.</p>
       <div class="notice">
-        <b>Mode draf cepat:</b> Formulir ini belum terhubung ke pengiriman otomatis backend. Tombol di samping akan menyalin draf pengajuan Anda ke papan klip agar siap dikirim langsung ke narahubung resmi Artphoria.
+        <b>Pengajuan langsung:</b> Data yang Anda kirimkan akan langsung masuk ke panel panitia Artphoria untuk ditindaklanjuti bersama dokumen proposal sponsorship resmi.
       </div>
     </div>
 
     <form class="fc" id="fc" novalidate>
+      <div class="hp-field" aria-hidden="true">
+        <label for="partner-hp">Jangan isi kolom ini</label>
+        <input id="partner-hp" name="_partner_hp" type="text" tabindex="-1" autocomplete="off">
+      </div>
       <div class="f-row">
         <div class="field">
           <label for="sp-pic">Nama Lengkap Narahubung (PIC)</label>
-          <input id="sp-pic" name="pic" type="text" autocomplete="name" placeholder="Contoh: Nadia Pratama" aria-describedby="sp-pic-err">
+          <input id="sp-pic" name="pic" type="text" maxlength="120" autocomplete="name" placeholder="Contoh: Nadia Pratama" aria-describedby="sp-pic-err">
           <span class="ferr" id="sp-pic-err" role="alert"></span>
         </div>
         <div class="field">
           <label for="sp-company">Nama Perusahaan / Merek / Instansi</label>
-          <input id="sp-company" name="company" type="text" autocomplete="organization" placeholder="Contoh: PT Harmoni Nusantara" aria-describedby="sp-company-err">
+          <input id="sp-company" name="company" type="text" maxlength="160" autocomplete="organization" placeholder="Contoh: PT Harmoni Nusantara" aria-describedby="sp-company-err">
           <span class="ferr" id="sp-company-err" role="alert"></span>
         </div>
       </div>
 
       <div class="field">
         <label for="sp-email">Alamat Email Resmi</label>
-        <input id="sp-email" name="email" type="email" autocomplete="email" placeholder="nama@perusahaan.com" aria-describedby="sp-email-err">
+        <input id="sp-email" name="email" type="email" maxlength="255" autocomplete="email" placeholder="nama@perusahaan.com" aria-describedby="sp-email-err">
         <span class="ferr" id="sp-email-err" role="alert"></span>
       </div>
 
@@ -242,14 +246,14 @@ export const sponsorshipMarkup = `
       <div class="field">
         <div class="field-top">
           <label for="sp-notes">Kebutuhan Proposal atau Catatan Tambahan</label>
-          <span class="char-count" id="char-count">0 / 500</span>
+          <span class="char-count" id="char-count">0 / 3000</span>
         </div>
-        <textarea id="sp-notes" name="notes" rows="5" maxlength="500" placeholder="Tuliskan kebutuhan eksposur, pertanyaan, atau rencana kolaborasi sponsorship..." aria-describedby="sp-notes-err"></textarea>
+        <textarea id="sp-notes" name="notes" rows="5" maxlength="3000" placeholder="Tuliskan kebutuhan eksposur, pertanyaan, atau rencana kolaborasi sponsorship..." aria-describedby="sp-notes-err"></textarea>
         <span class="ferr" id="sp-notes-err" role="alert"></span>
       </div>
 
       <div class="f-actions">
-        <button type="submit" class="btn solid sub" id="fsub" data-mag>Salin Draf Sponsorship <span class="arrow">↗</span></button>
+        <button type="submit" class="btn solid sub" id="fsub" data-mag>Kirimkan Pengajuan Sponsorship <span class="arrow">↗</span></button>
         <a class="btn out" href="/kontak">Hubungi Narahubung ↗</a>
       </div>
 

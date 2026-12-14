@@ -75,15 +75,30 @@ export const mediaPartnerMarkup = `
 <section class="frm" id="form">
   <div class="wrap g2">
     <div class="lab"><span class="no">3</span><div class="eyebrow">Formulir</div><h2 class="disp">Formulir<br>Pendaftaran<br>Media Partner</h2><p class="sub">Daftarkan kanal media atau komunitas Anda untuk berkolaborasi dalam publikasi Artphoria.</p></div>
-    <form class="fc" id="fc">
-      <div class="warn"><b>Pengajuan langsung:</b> Formulir ini belum menerima pengiriman. Silakan hubungi panitia melalui halaman kontak untuk mengajukan kerja sama.</div>
-      <label class="fl"><input id="f1" type="text" placeholder=" " autocomplete="off"><span>Nama Narahubung Media</span><em></em></label>
-      <label class="fl"><input id="f2" type="text" placeholder=" " autocomplete="off"><span>Nama Media / Kanal Publikasi</span><em></em></label>
-      <label class="fl"><input id="f3" type="text" placeholder=" " autocomplete="off"><span>Tautan Media Sosial atau Website</span><em></em></label>
-      <fieldset class="rc"><legend>Kategori Media</legend><div><label><input type="radio" name="cat" checked><span>Media Kampus &amp; Organisasi Mahasiswa</span></label><label><input type="radio" name="cat"><span>Media Komunitas (Psikologi / Seni / Kreatif)</span></label><label><input type="radio" name="cat"><span>Kanal Publik / Event Info / Media Digital</span></label><label><input type="radio" name="cat"><span>Kategori Media Lainnya</span></label></div></fieldset>
-      <label class="fl ta"><textarea id="f4" placeholder=" " rows="4"></textarea><span>Rencana Bentuk Publikasi atau Peliputan</span><em></em></label>
-      <button class="btn solid sub" id="fsub" data-mag>Ajukan Kerja Sama Media Partner <span class="arrow">↗</span></button>
-      <div class="toast" id="toast" role="status">Pengajuan belum terkirim. Hubungi panitia melalui halaman kontak.</div>
+    <form class="fc" id="fc" novalidate>
+      <div class="hp-field" aria-hidden="true">
+        <label for="partner-hp">Jangan isi kolom ini</label>
+        <input id="partner-hp" name="_partner_hp" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="fg">
+        <label class="fl"><input id="f1" name="namaPic" type="text" maxlength="120" placeholder=" " autocomplete="name" aria-describedby="f1-err"><span>Nama Narahubung Media</span><em></em></label>
+        <span class="ferr" id="f1-err" role="alert"></span>
+      </div>
+      <div class="fg">
+        <label class="fl"><input id="f2" name="organisasi" type="text" maxlength="160" placeholder=" " autocomplete="organization" aria-describedby="f2-err"><span>Nama Media / Kanal Publikasi</span><em></em></label>
+        <span class="ferr" id="f2-err" role="alert"></span>
+      </div>
+      <div class="fg">
+        <label class="fl"><input id="f3" name="kontak" type="text" maxlength="255" placeholder=" " autocomplete="url" aria-describedby="f3-err"><span>Tautan Media Sosial atau Website</span><em></em></label>
+        <span class="ferr" id="f3-err" role="alert"></span>
+      </div>
+      <fieldset class="rc"><legend>Kategori Media</legend><div><label><input type="radio" name="cat" value="Media Kampus & Organisasi Mahasiswa" checked><span>Media Kampus &amp; Organisasi Mahasiswa</span></label><label><input type="radio" name="cat" value="Media Komunitas (Psikologi / Seni / Kreatif)"><span>Media Komunitas (Psikologi / Seni / Kreatif)</span></label><label><input type="radio" name="cat" value="Kanal Publik / Event Info / Media Digital"><span>Kanal Publik / Event Info / Media Digital</span></label><label><input type="radio" name="cat" value="Kategori Media Lainnya"><span>Kategori Media Lainnya</span></label></div></fieldset>
+      <div class="fg">
+        <label class="fl ta"><textarea id="f4" name="pesan" maxlength="3000" placeholder=" " rows="4" aria-describedby="f4-err"></textarea><span>Rencana Bentuk Publikasi atau Peliputan</span><em></em></label>
+        <span class="ferr" id="f4-err" role="alert"></span>
+      </div>
+      <button type="submit" class="btn solid sub" id="fsub" data-mag>Ajukan Kerja Sama Media Partner <span class="arrow">↗</span></button>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </form>
   </div>
 </section>

@@ -67,8 +67,16 @@
 .rc label:hover span{border-color:var(--ink)}
 .rc input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink);transform:translateY(-2px)}
 .fc .sub{justify-self:start;margin-top:6px}
-.toast{position:absolute;left:0;bottom:-70px;padding:14px 20px;border-radius:16px;background:var(--ink);color:var(--bg);font-size:14.5px;opacity:0;transform:translateY(14px);transition:all .5s;pointer-events:none}
-.toast.on{opacity:1;transform:none}
+.fc .sub:disabled{opacity:.65;cursor:not-allowed}
+.hp-field{display:none}
+.fg{display:grid;gap:6px}
+.ferr{font-size:13px;color:var(--magenta);font-weight:500}
+.ferr:empty{display:none}
+.fl input[aria-invalid="true"],.fl textarea[aria-invalid="true"]{border-bottom-color:var(--magenta)}
+.rc input:focus-visible+span{outline:2px solid var(--purple);outline-offset:3px}
+.toast{padding:0 16px;border-radius:14px;background:color-mix(in srgb,var(--green) 14%,var(--bg));border:0 solid color-mix(in srgb,var(--green) 40%,transparent);color:var(--ink);font-size:14px;line-height:1.5;opacity:0;max-height:0;overflow:hidden;transition:opacity .25s ease-out,max-height .25s ease-out,padding .25s ease-out}
+.toast.on{opacity:1;max-height:160px;padding:13px 16px;border-width:1px}
+.toast.err{background:color-mix(in srgb,var(--magenta) 12%,var(--bg));border-color:color-mix(in srgb,var(--magenta) 45%,transparent)}
 .pth h1.kh1{font-size:clamp(46px,7.6vw,134px)}
 .nil{padding:150px 0}
 .bk{padding:130px 0 130px;background:var(--bg2);transition:background .7s}

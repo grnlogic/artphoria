@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { mountThemeToggle } from '@/lib/public-theme';
 import { mountPartnershipDropdown } from '@/lib/partnership-dropdown';
+import { mountPartnershipForm } from '@/lib/partnership-form-mount';
 import { mediaPartnerMarkup } from './markup';
 import '../LandingRedesign/LandingRedesign.css';
 import './MediaPartnerRedesign.css';
@@ -181,13 +182,25 @@ export function MediaPartnerRedesign() {
     }), { threshold: .3 });
     all<HTMLElement>('.xc').forEach(item => reduced ? item.classList.add('in') : exchange.observe(item));
     cleanup.push(() => exchange.disconnect());
-    const form = one<HTMLFormElement>('#fc'), toast = one<HTMLElement>('#toast');
-    let toastTimeout = 0;
-    on(form, 'submit', event => {
-      event.preventDefault(); toast?.classList.add('on'); clearTimeout(toastTimeout);
-      toastTimeout = window.setTimeout(() => toast?.classList.remove('on'), 3200);
-    });
-    cleanup.push(() => clearTimeout(toastTimeout));
+    cleanup.push(
+      mountPartnershipForm(root, {
+        source: 'MEDIA_PARTNER',
+        picSelector: '#f1',
+        orgSelector: '#f2',
+        contactSelector: '#f3',
+        categoryName: 'cat',
+        notesSelector: '#f4',
+        errorIds: {
+          namaPic: 'f1-err',
+          organisasi: 'f2-err',
+          kontak: 'f3-err',
+          pesan: 'f4-err',
+        },
+        defaultSubmitHtml: 'Ajukan Kerja Sama Media Partner <span class="arrow">↗</span>',
+        successMessage: (namaPic, organisasi) =>
+          `Pengajuan media partner dari ${namaPic} (${organisasi}) berhasil dikirim dan masuk ke panel panitia Artphoria.`,
+      })
+    );
 
     all<HTMLElement>('[data-mag]').forEach(button => {
       on(button, 'pointermove', event => {

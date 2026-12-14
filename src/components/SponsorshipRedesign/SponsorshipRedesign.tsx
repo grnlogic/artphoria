@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { mountThemeToggle } from '@/lib/public-theme';
 import { mountPartnershipDropdown } from '@/lib/partnership-dropdown';
+import { mountPartnershipForm } from '@/lib/partnership-form-mount';
 import { sponsorshipMarkup } from './markup';
 import '../LandingRedesign/LandingRedesign.css';
 import './SponsorshipRedesign.css';
@@ -234,85 +235,27 @@ export function SponsorshipRedesign() {
       });
     });
 
-    // Section 04: Inline validation, char counter & sponsorship draft copier
-    const form = one<HTMLFormElement>('#fc');
-    const picInput = one<HTMLInputElement>('#sp-pic');
-    const companyInput = one<HTMLInputElement>('#sp-company');
-    const emailInput = one<HTMLInputElement>('#sp-email');
-    const notesInput = one<HTMLTextAreaElement>('#sp-notes');
-    const charCount = one<HTMLElement>('#char-count');
-    const toast = one<HTMLElement>('#toast');
-
-    const setFieldError = (input: HTMLInputElement | HTMLTextAreaElement | null, errId: string, msg: string) => {
-      const err = one<HTMLElement>(`#${errId}`);
-      if (err) err.textContent = msg;
-      input?.setAttribute('aria-invalid', msg ? 'true' : 'false');
-    };
-
-    on(picInput, 'input', () => { if (picInput?.value.trim()) setFieldError(picInput, 'sp-pic-err', ''); });
-    on(companyInput, 'input', () => { if (companyInput?.value.trim()) setFieldError(companyInput, 'sp-company-err', ''); });
-    on(emailInput, 'input', () => { if (emailInput?.value.trim()) setFieldError(emailInput, 'sp-email-err', ''); });
-    on(notesInput, 'input', () => {
-      if (charCount && notesInput) charCount.textContent = `${notesInput.value.length} / 500`;
-      if (notesInput?.value.trim()) setFieldError(notesInput, 'sp-notes-err', '');
-    });
-
-    let toastTimeout = 0;
-    on(form, 'submit', (event) => {
-      event.preventDefault();
-      const pic = picInput?.value.trim() ?? '';
-      const company = companyInput?.value.trim() ?? '';
-      const email = emailInput?.value.trim() ?? '';
-      const notes = notesInput?.value.trim() ?? '';
-      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-      let firstInvalid: HTMLElement | null = null;
-      if (!pic) {
-        setFieldError(picInput, 'sp-pic-err', 'Tuliskan nama lengkap narahubung (PIC).');
-        firstInvalid ??= picInput;
-      } else setFieldError(picInput, 'sp-pic-err', '');
-
-      if (!company) {
-        setFieldError(companyInput, 'sp-company-err', 'Tuliskan nama perusahaan, merek, atau instansi.');
-        firstInvalid ??= companyInput;
-      } else setFieldError(companyInput, 'sp-company-err', '');
-
-      if (!email || !emailValid) {
-        setFieldError(emailInput, 'sp-email-err', 'Masukkan alamat email resmi yang valid.');
-        firstInvalid ??= emailInput;
-      } else setFieldError(emailInput, 'sp-email-err', '');
-
-      if (!notes) {
-        setFieldError(notesInput, 'sp-notes-err', 'Tuliskan kebutuhan proposal atau catatan singkat Anda.');
-        firstInvalid ??= notesInput;
-      } else setFieldError(notesInput, 'sp-notes-err', '');
-
-      if (firstInvalid) {
-        firstInvalid.focus();
-        return;
-      }
-
-      const scheme = form?.querySelector<HTMLInputElement>('input[name="scheme"]:checked')?.value ?? 'Dukungan Finansial';
-      const draft = `Halo Tim Partnership Artphoria,\nPIC: ${pic}\nInstansi/Merek: ${company}\nEmail: ${email}\nSkema Minat: ${scheme}\nCatatan: ${notes}`;
-
-      const showStatus = (text: string) => {
-        if (!toast) return;
-        toast.textContent = text;
-        toast.classList.add('on');
-        clearTimeout(toastTimeout);
-        toastTimeout = window.setTimeout(() => toast.classList.remove('on'), 4800);
-      };
-
-      if (navigator.clipboard?.writeText) {
-        navigator.clipboard
-          .writeText(draft)
-          .then(() => showStatus('Draf minat sponsorship tersalin ke papan klip. Kirimkan langsung ke narahubung Artphoria.'))
-          .catch(() => showStatus('Draf siap dikirim — silakan salin teks Anda ke narahubung resmi Artphoria.'));
-      } else {
-        showStatus('Draf siap dikirim — silakan salin teks Anda ke narahubung resmi Artphoria.');
-      }
-    });
-    cleanup.push(() => clearTimeout(toastTimeout));
+    // Section 04: Inline validation, char counter & backend sponsorship submission
+    cleanup.push(
+      mountPartnershipForm(root, {
+        source: 'SPONSORSHIP',
+        picSelector: '#sp-pic',
+        orgSelector: '#sp-company',
+        contactSelector: '#sp-email',
+        categoryName: 'scheme',
+        notesSelector: '#sp-notes',
+        charCountSelector: '#char-count',
+        errorIds: {
+          namaPic: 'sp-pic-err',
+          organisasi: 'sp-company-err',
+          kontak: 'sp-email-err',
+          pesan: 'sp-notes-err',
+        },
+        defaultSubmitHtml: 'Kirimkan Pengajuan Sponsorship <span class="arrow">↗</span>',
+        successMessage: (namaPic, organisasi) =>
+          `Pengajuan sponsorship dari ${namaPic} (${organisasi}) berhasil dikirim ke tim Partnership Artphoria.`,
+      })
+    );
 
     // Scroll progress and nav auto-hide
     const nav = one<HTMLElement>('#nav');
