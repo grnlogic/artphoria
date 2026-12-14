@@ -1,4 +1,6 @@
-export const pendaftaranMarkup = `
+import { logoPieces } from '../LandingRedesign/paint';
+
+export const registrationHeader = `
 <div class="progress" id="prog"></div>
 <nav class="top" id="nav" aria-label="Navigasi utama">
   <a class="brand" href="/"><img alt="" src="/landing-redesign/mark.webp"><span>Artphoria<small>Echoes of the Mind</small></span></a>
@@ -9,95 +11,41 @@ export const pendaftaranMarkup = `
   <button class="tg" id="theme" aria-label="Ganti tema">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" id="sun"/><path id="rays" d="M12 2v2.4M12 19.6V22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2 12h2.4M19.6 12H22M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg>
   </button>
-  <a class="btn solid pill" href="/kontak">Hubungi Panitia</a>
+  <a class="btn solid pill" href="/kontak" data-mag>Hubungi Panitia</a>
 </nav>
+<div id="loader" style="--lw:1377;--lh:739" aria-hidden="true">
+  <div class="stage"><div class="asm" id="asm-load">${logoPieces}</div></div>
+  <small>Echoes of the Mind · 2026</small>
+</div>
+<section class="hero th rgh" id="hero">
+  <div class="aurora" id="aurora"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="hb" data-d="0.8" style="left:51%;top:10%;width:min(5vw,76px)"><img style="--t:7s" src="/landing-redesign/yellow.webp" alt=""></div>
+  <div class="hb" data-d="-0.6" style="left:5%;bottom:12px;width:min(6vw,78px)"><img style="--t:8s;--d:-2s" src="/landing-redesign/teal.webp" alt=""></div>
+  <div class="tkh" id="tkh" aria-hidden="true">
+    <div class="tkc t1" data-d="0.5"><div class="tl"><img src="/landing-redesign/pink.webp" alt=""><b>Art<br>Exhibition</b></div><div class="tr"><small>Tiket Peserta</small><u></u><u></u><span>ARTPHORIA</span></div></div>
+    <div class="tkc t2" data-d="-0.5"><div class="tl"><img src="/landing-redesign/green.webp" alt=""><b>Psiko-<br>edukasi</b></div><div class="tr"><small>Tiket Peserta</small><u></u><u></u><span>ARTPHORIA</span></div></div>
+  </div>
+  <div class="wrap">
+    <nav class="crumb reveal" data-delay="100" aria-label="Breadcrumb"><a class="ulink" href="/">Beranda</a><span>/</span><b>Pendaftaran</b></nav>
+    <div class="eyebrow" style="margin:26px 0 22px"><i></i>Form &amp; Ujian · Pendaftaran</div>
+    <h1 class="disp kh1" id="h1">
+      <span class="row"><span class="ln"><span style="--i:0">Pendaftaran</span></span></span>
+      <span class="row"><span class="ln amp"><span style="--i:1">acara</span></span> <span class="ln"><span style="--i:2">Artphoria</span></span></span>
+    </h1>
+    <p class="lead reveal" data-delay="800" style="max-width:54ch;font-size:19px;margin-top:30px">Daftar untuk Art Exhibition, Psikoedukasi, atau keduanya. Isi data, unggah bukti pembayaran, lalu panitia akan memeriksa dan memperbarui status tiket Anda.</p>
+    <ol class="flow reveal" data-delay="1000"><li><i>1</i>Isi data</li><li><i>2</i>Pilih acara</li><li><i>3</i>Unggah bukti</li><li><i>4</i>Menunggu admin</li></ol>
+    <div class="cta reveal" data-delay="1100" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:26px"><a class="btn solid" href="#daftar" data-mag>Mulai mendaftar <span class="arrow">↓</span></a><a class="ulink" href="#status" style="font-weight:600">Sudah daftar? Cek status tiket <span class="arrow">→</span></a></div>
+  </div>
+</section>
+`;
 
-<main id="top" class="pf-main">
-  <section class="hero pf-hero" id="hero">
-    <div class="wrap">
-      <div class="pf-head">
-        <nav class="crumb reveal" data-delay="40" aria-label="Breadcrumb">
-          <a class="ulink" href="/">Beranda</a>
-          <span aria-hidden="true">/</span>
-          <b>Pendaftaran</b>
-        </nav>
-
-        <div class="pf-status reveal" data-delay="90" role="status">
-          <span class="pf-pulse" aria-hidden="true"></span>
-          <span>Coming Soon · Sedang Dipersiapkan</span>
-        </div>
-
-        <h1 class="disp pf-h1" id="h1">
-          <span class="row"><span class="ln"><span style="--i:0">Halaman pendaftaran</span></span></span>
-          <span class="row"><span class="ln pf-em"><span style="--i:1">segera</span></span> <span class="ln"><span style="--i:2">dibuka</span></span></span>
-        </h1>
-
-        <p class="lead pf-lead reveal" data-delay="220">
-          Panitia Artphoria (<em>Echoes of the Mind</em>) sedang merampungkan alur registrasi, jadwal gelombang, dan panduan peserta. Seluruh tautan pendaftaran resmi akan ditayangkan langsung di halaman ini saat dibuka.
-        </p>
-
-        <div class="pf-cta reveal" data-delay="300">
-          <a class="btn solid" href="/kegiatan">Lihat Rangkaian Kegiatan <span class="arrow" aria-hidden="true">↗</span></a>
-          <a class="btn out" href="https://www.instagram.com/artphoria_vol.01/" target="_blank" rel="noopener noreferrer">Pantau @artphoria_vol.01 <span class="arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-
-      <div class="pf-grid" aria-label="Jalur pendaftaran yang akan datang">
-        <article class="pf-card reveal" data-delay="120" style="--c:var(--purple)">
-          <div class="pf-card-top">
-            <span class="pf-num">01</span>
-            <span class="pf-badge">Segera dibuka</span>
-          </div>
-          <h2>Poster Competition</h2>
-          <p>Kompetisi karya visual bertema psikologi dan ekspresi diri untuk pelajar, mahasiswa, dan umum.</p>
-          <div class="pf-card-foot">
-            <span class="pf-dot" aria-hidden="true"></span>
-            <span>Panduan &amp; pengumpulan karya</span>
-          </div>
-        </article>
-
-        <article class="pf-card reveal" data-delay="200" style="--c:var(--magenta)">
-          <div class="pf-card-top">
-            <span class="pf-num">02</span>
-            <span class="pf-badge">Segera dibuka</span>
-          </div>
-          <h2>Musical Drama</h2>
-          <p>Registrasi penonton dan informasi akses pementasan kolaborasi KemapsiBaraya × Kabaretungu Unisba.</p>
-          <div class="pf-card-foot">
-            <span class="pf-dot" aria-hidden="true"></span>
-            <span>Kuota kursi &amp; jadwal pentas</span>
-          </div>
-        </article>
-
-        <article class="pf-card reveal" data-delay="280" style="--c:var(--teal)">
-          <div class="pf-card-top">
-            <span class="pf-num">03</span>
-            <span class="pf-badge">Segera dibuka</span>
-          </div>
-          <h2>Tenant &amp; Komunitas</h2>
-          <p>Pendaftaran ruang stan komunitas, karya kreatif, dan kolaborator pada area festival Artphoria.</p>
-          <div class="pf-card-foot">
-            <span class="pf-dot" aria-hidden="true"></span>
-            <span>Kurasi stan &amp; ketentuan venue</span>
-          </div>
-        </article>
-      </div>
-
-      <aside class="pf-note reveal" data-delay="340" aria-label="Akses alternatif">
-        <div class="pf-note-copy">
-          <strong>Sudah memiliki kode akses 4 digit?</strong>
-          <span>Jika panitia telah membagikan kode formulir atau ujian aktif, Anda dapat langsung membukanya melalui gerbang Form &amp; Ujian.</span>
-        </div>
-        <div class="pf-note-links">
-          <a class="ulink" href="/f">Buka Form &amp; Ujian ↗</a>
-          <a class="ulink" href="/kontak">Tanya Panitia ↗</a>
-        </div>
-      </aside>
-    </div>
-  </section>
-</main>
-
-<!-- FOOTER -->
+export const registrationFooter = `
+<section class="endcta">
+  <div class="wrap">
+    <h2 class="disp">Sampai jumpa<br><span class="serif" style="text-transform:none;color:var(--magenta)">di acara</span></h2>
+    <div class="cta2"><a class="btn out" href="/kegiatan" data-mag><span class="arrow" style="transform:none">←</span> Lihat Rangkaian Kegiatan</a><a class="btn solid" href="/kontak" data-mag>Butuh bantuan? Hubungi panitia <span class="arrow">↗</span></a></div>
+  </div>
+</section>
 <footer class="ft" id="kontak">
   <div class="wrap">
     <div class="cols">

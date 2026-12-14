@@ -158,3 +158,33 @@ model ContactMessage {
   @@map("contact_messages")
 }
 
+// One ticket and one private payment proof per participant and event.
+enum TicketEvent {
+  ART
+  PSIKO
+}
+
+enum TicketStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+model EventTicket {
+  id          String       @id @default(cuid())
+  event       TicketEvent
+  nama        String
+  email       String
+  code        String       @unique
+  receiptHash String
+  proof       Bytes
+  proofType   String
+  status      TicketStatus @default(PENDING)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@unique([email, event])
+  @@index([status, createdAt])
+  @@map("event_tickets")
+}
+

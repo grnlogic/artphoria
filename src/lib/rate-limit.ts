@@ -51,7 +51,7 @@ export interface RateLimitCheckResult {
   remainingSeconds: number;
 }
 
-export function checkPublicFormRateLimit(clientIp: string): RateLimitCheckResult {
+export function checkPublicFormRateLimit(clientIp: string, maxRequests = getMaxRequests()): RateLimitCheckResult {
   cleanupStaleRecords();
 
   const now = Date.now();
@@ -60,7 +60,6 @@ export function checkPublicFormRateLimit(clientIp: string): RateLimitCheckResult
   const record = ipStore.get(clientIp) || { timestamps: [] };
   const validTimestamps = record.timestamps.filter((t) => t > cutoff);
 
-  const maxRequests = getMaxRequests();
   if (validTimestamps.length >= maxRequests) {
     const oldestTimestamp = validTimestamps[0];
     const waitMs = oldestTimestamp + WINDOW_MS - now;

@@ -6,6 +6,7 @@ import { mountThemeToggle } from '@/lib/public-theme';
 import { mountPartnershipDropdown } from '@/lib/partnership-dropdown';
 import { mountWordReveal } from '@/lib/reveal-words';
 import { landingMarkup } from './markup';
+import { assembleLogo, paintSplash } from './paint';
 import './LandingRedesign.css';
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
@@ -99,40 +100,7 @@ export function LandingRedesign() {
 
     const assembly = one<HTMLElement>('#asm-id');
     const pieces = all<HTMLImageElement>('#asm-id img');
-    const width = 1377;
-    const height = 739;
-    const centerX = width / 2;
-    const centerY = height / 2;
-    const positions = [
-      [801, 30, 180, 224], [925, 63, 356, 207], [87, 84, 194, 235],
-      [53, 254, 62, 74], [1243, 260, 74, 59], [1188, 302, 159, 175],
-      [58, 321, 67, 102], [30, 403, 136, 188], [312, 444, 83, 94],
-      [174, 471, 236, 238], [373, 486, 334, 222], [1022, 220, 74, 74],
-      [124, 190, 1061, 272],
-    ];
-    const setAssembly = (progress: number) => {
-      pieces.forEach((piece, index) => {
-        const [x, y, w, h] = positions[index];
-        const isWord = index === positions.length - 1;
-        const t = clamp((progress - (isWord ? 0.5 : index * 0.012)) / 0.65);
-        const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-        if (isWord) {
-          const amount = clamp((progress - 0.55) / 0.4);
-          piece.style.opacity = String(amount);
-          piece.style.transform = `translateY(${(1 - amount) * 26}px) scale(${0.94 + amount * 0.06})`;
-          piece.style.filter = amount >= 1 ? '' : `blur(${(1 - amount) * 10}px)`;
-          return;
-        }
-        const px = x + w / 2;
-        const py = y + h / 2;
-        const radius = Math.hypot(px - centerX, py - centerY) + (1 - eased) * width * 0.55;
-        const angle = Math.atan2(py - centerY, px - centerX) - (1 - eased) * Math.PI * 1.7;
-        const tx = centerX + radius * Math.cos(angle) - px;
-        const ty = centerY + radius * Math.sin(angle) - py;
-        piece.style.opacity = String(0.25 + 0.75 * clamp(t * 3));
-        piece.style.transform = `translate(${tx / w * 100}%, ${ty / h * 100}%) rotate(${(eased - 1) * 220 + (index === 11 ? progress * 540 : 0)}deg) scale(${0.25 + 0.75 * eased})`;
-      });
-    };
+    const setAssembly = (progress: number) => assembleLogo(pieces, progress);
 
     const identity = one<HTMLElement>('#identitas');
     if (identity && assembly) {
@@ -280,26 +248,9 @@ export function LandingRedesign() {
           card.removeEventListener('pointerleave', reset);
         });
       });
-      const colors = ['#57438a', '#d8517f', '#3fa39b', '#f4d54e', '#ee8f2a', '#4e9e6e', '#2a68b0'];
       const splash = (event: MouseEvent) => {
         if (event.target instanceof Element && event.target.closest('button, a')) return;
-        const color = colors[Math.floor(Math.random() * colors.length)];
-        for (let index = 0; index < 7; index++) {
-          const dot = document.createElement('i');
-          const size = index ? 6 + Math.random() * 16 : 38 + Math.random() * 24;
-          dot.className = 'splat';
-          dot.style.cssText = `left:${event.clientX - size / 2}px;top:${event.clientY - size / 2}px;width:${size}px;height:${size}px;background:${color}`;
-          root.append(dot);
-          const angle = Math.random() * Math.PI * 2;
-          const radius = index ? 40 + Math.random() * 90 : 0;
-          const x = Math.cos(angle) * radius;
-          const y = Math.sin(angle) * radius;
-          dot.animate([
-            { transform: 'translate(0, 0) scale(.1)', opacity: 0.95 },
-            { transform: `translate(${x}px, ${y}px) scale(1)`, opacity: 0.85, offset: 0.4 },
-            { transform: `translate(${x * 1.2}px, ${y * 1.2 + 30}px) scale(.4)`, opacity: 0 },
-          ], { duration: 1500, easing: 'cubic-bezier(.2,.8,.2,1)' }).onfinish = () => dot.remove();
-        }
+        paintSplash(root, event.clientX, event.clientY);
       };
       root.addEventListener('click', splash);
       cleanup.push(() => root.removeEventListener('click', splash));
