@@ -5,7 +5,8 @@ import { PendaftaranRedesign } from '@/components/PendaftaranRedesign/Pendaftara
 
 export const metadata: Metadata = {
   title: 'Pendaftaran Acara — Artphoria',
-  description: 'Daftar untuk Art Exhibition dan Psikoedukasi, unggah bukti pembayaran, dan cek status tiket Artphoria Anda.',
+  description: 'Daftar untuk Talkshow, Musical Drama, atau Lomba Poster Artphoria. Unggah bukti pembayaran dan cek status tiket Anda.',
+  alternates: { canonical: '/pendaftaran' },
 };
 
 export default function PendaftaranPage() {

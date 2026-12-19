@@ -19,10 +19,10 @@
 .pendaftaran-redesign .fl input:focus+span, .pendaftaran-redesign .fl input:not(:placeholder-shown)+span { top:2px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; color:var(--accent) }
 .pendaftaran-redesign .fl em { position:absolute; left:0; bottom:0; height:2px; width:100%; background:linear-gradient(90deg,var(--purple),var(--magenta),var(--orange)); transform:scaleX(0); transform-origin:0 50%; transition:transform .6s cubic-bezier(.2,.8,.2,1) }
 .pendaftaran-redesign .fl:focus-within em { transform:scaleX(1) }
-.pendaftaran-redesign .rgh .tkh { position:absolute; right:2.4%; top:112px; width:min(34vw,540px); aspect-ratio:1/.95; z-index:1; pointer-events:none }
-.pendaftaran-redesign .tkc { position:absolute; display:grid; grid-template-columns:.8fr 1.2fr; width:82%; aspect-ratio:2.3/1; border-radius:22px; overflow:hidden; box-shadow:0 40px 70px -30px rgba(40,20,80,.6); will-change:transform }
+.pendaftaran-redesign .rgh .tkh { position:absolute; right:1%; top:112px; width:min(34vw,540px); aspect-ratio:1/.95; z-index:1; pointer-events:none }
+.pendaftaran-redesign .tkc { position:absolute; display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); width:82%; aspect-ratio:2.3/1; border-radius:22px; overflow:hidden; box-shadow:0 40px 70px -30px rgba(40,20,80,.6); will-change:transform }
 .pendaftaran-redesign .tkc .tl { display:flex; flex-direction:column; justify-content:flex-end; padding:18px; color:#fff; position:relative }
-.pendaftaran-redesign .tkc .tl img { position:absolute; right:-12%; top:-8%; width:62%; opacity:.95 }
+.pendaftaran-redesign .tkc .tl img { position:absolute; right:-5%; top:-3%; width:62%; opacity:.95 }
 .pendaftaran-redesign .tkc .tl b { font-family:var(--disp); font-weight:400; font-size:28px; line-height:.95; text-transform:uppercase; position:relative }
 .pendaftaran-redesign .tkc .tr { background:#fffdf8; padding:18px 20px; position:relative; display:flex; flex-direction:column; gap:9px; justify-content:center; border-left:3px dashed rgba(29,21,48,.2) }
 .pendaftaran-redesign .tkc .tr small { font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; font-weight:700; color:#7a6f96 }
@@ -67,13 +67,18 @@
 .pendaftaran-redesign .er.on { max-height:180px; opacity:1; margin-top:4px }
 .pendaftaran-redesign .fl.bad input { border-bottom-color:var(--magenta) }
 .pendaftaran-redesign .shake { animation:ticket-shake .5s }
-.pendaftaran-redesign .evs { display:grid; grid-template-columns:1fr 1fr; gap:16px }
+.pendaftaran-redesign .evs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
 .pendaftaran-redesign .evc { position:relative; display:flex; flex-direction:column; gap:6px; padding:24px 24px 22px; border-radius:28px; border:2px solid var(--line); background:var(--bg); cursor:pointer; overflow:hidden; isolation:isolate; transition:all .5s cubic-bezier(.2,.8,.2,1) }
 .pendaftaran-redesign .evc input { position:absolute; opacity:0; pointer-events:none }
 .pendaftaran-redesign .evc img { position:absolute; right:-6%; top:-6%; width:34%; opacity:.9; z-index:-1; transition:transform .8s cubic-bezier(.2,.8,.2,1) }
-.pendaftaran-redesign .evc b { font-family:var(--disp); font-weight:400; text-transform:uppercase; font-size:34px; line-height:1 }
-.pendaftaran-redesign .evc small { font-weight:700; color:var(--c); font-size:13px; letter-spacing:.03em }
+.pendaftaran-redesign .evc b { display:block; font-family:var(--disp); font-weight:400; text-transform:uppercase; font-size:clamp(26px,2.5vw,34px); line-height:1.08; text-wrap:balance; overflow-wrap:anywhere }
+.pendaftaran-redesign .evc small { display:block; margin-top:5px; font-weight:700; font-size:18px; letter-spacing:.03em }
 .pendaftaran-redesign .evc .description { display:block; color:var(--mute); font-size:14.5px; margin-top:6px }
+.pendaftaran-redesign .evc:has(input:checked) .description { color:var(--ink) }
+@media (min-width:981px) {
+  .pendaftaran-redesign .evc[data-event=POSTER] { grid-column:1 / -1; padding-right:22% }
+  .pendaftaran-redesign .evc[data-event=POSTER] img { width:20%; right:-2% }
+}
 .pendaftaran-redesign .evc .ck { width:34px; height:34px; border-radius:50%; border:2px solid var(--line); margin-bottom:10px; display:grid; place-items:center; transition:all .4s; background:var(--bg) }
 .pendaftaran-redesign .evc .ck::after { content:""; width:8px; height:15px; border:solid #fff; border-width:0 3px 3px 0; transform:rotate(45deg) scale(0) translate(-1px,-2px); transition:transform .35s cubic-bezier(.3,1.6,.5,1) }
 .pendaftaran-redesign .evc:hover { border-color:var(--c); transform:translateY(-4px) }
@@ -153,8 +158,6 @@
 .pendaftaran-redesign .legend .pend { background:var(--orange) }
 .pendaftaran-redesign .legend .ok { background:var(--green) }
 .pendaftaran-redesign .legend .bad { background:var(--magenta) }
-.pendaftaran-redesign .evc>.copy b, .pendaftaran-redesign .evc>.copy small { display:block }
-.pendaftaran-redesign .evc>.copy small { margin-top:4px }
 .pendaftaran-redesign .rgh h1.kh1 { font-size:clamp(46px,6.8vw,120px) }
 @keyframes ticket-shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 @keyframes pfin{from{opacity:0;transform:translateY(16px) scale(.97)}}
@@ -178,8 +181,10 @@
 .pendaftaran-redesign .blk legend { font-weight:400 }
 .pendaftaran-redesign .blk legend b { flex:none }
 .pendaftaran-redesign .evc img, .pendaftaran-redesign .tk img { height:auto }
-.pendaftaran-redesign [data-event=ART] { --c:var(--magenta); --event-text:#a52d58 }
-.pendaftaran-redesign [data-event=PSIKO] { --c:var(--green); --event-text:#276844 }
+.pendaftaran-redesign :is([data-event=ART],[data-event=MUSICAL_DRAMA]) { --c:var(--magenta); --event-text:#a52d58 }
+.pendaftaran-redesign :is([data-event=PSIKO],[data-event=TALKSHOW]) { --c:var(--green); --event-text:#276844 }
+.pendaftaran-redesign [data-event=POSTER] { --c:var(--blue); --event-text:#225b9c }
+.pendaftaran-redesign [data-event=COMBINED] { --c:var(--purple); --event-text:var(--accent) }
 .pendaftaran-redesign .pf .tag, .pendaftaran-redesign .evc small, .pendaftaran-redesign .tk .code { color:var(--event-text) }
 .pendaftaran-redesign .er, .pendaftaran-redesign .stc.bad { color:#a52d58 }
 .pendaftaran-redesign .stc.ok { color:#24653f }
@@ -204,8 +209,9 @@
 .pendaftaran-redesign .stp2 li small { color:var(--mute) }
 .pendaftaran-redesign .stc { justify-self:start }
 .pendaftaran-redesign .tk .b a { justify-self:start; color:var(--accent); font-size:14px }
-html[data-theme="dark"] .pendaftaran-redesign [data-event=ART] { --event-text:#ff9fbe }
-html[data-theme="dark"] .pendaftaran-redesign [data-event=PSIKO] { --event-text:#93dfac }
+html[data-theme="dark"] .pendaftaran-redesign :is([data-event=ART],[data-event=MUSICAL_DRAMA]) { --event-text:#ff9fbe }
+html[data-theme="dark"] .pendaftaran-redesign :is([data-event=PSIKO],[data-event=TALKSHOW]) { --event-text:#93dfac }
+html[data-theme="dark"] .pendaftaran-redesign [data-event=POSTER] { --event-text:#9acaff }
 html[data-theme="dark"] .pendaftaran-redesign :is(.er,.stc.bad) { color:#ff9fbe }
 html[data-theme="dark"] .pendaftaran-redesign .stc.ok { color:#93dfac }
 html[data-theme="dark"] .pendaftaran-redesign .stc.pend { color:#ffc482 }
@@ -214,7 +220,6 @@ html[data-theme="dark"] .pendaftaran-redesign .stc.pend { color:#ffc482 }
   .pendaftaran-redesign .rgg { gap:30px }
   .pendaftaran-redesign .rgc { padding:26px }
   .pendaftaran-redesign .evc { padding:18px }
-  .pendaftaran-redesign .evc b { font-size:30px }
   .pendaftaran-redesign .tkc .tr { padding:10px; gap:5px }
   .pendaftaran-redesign .tkc .tl { padding:10px }
   .pendaftaran-redesign .tkc .tl b { font-size:22px }
@@ -228,6 +233,8 @@ html[data-theme="dark"] .pendaftaran-redesign .stc.pend { color:#ffc482 }
 @media (max-width:980px) {
   .pendaftaran-redesign #loader .stage { display:grid; align-items:center }
   .pendaftaran-redesign :is(.rgg,.evs,.schk,.tk) { grid-template-columns:minmax(0,1fr) }
+  .pendaftaran-redesign .evc img { width:min(34%,110px); right:-14px; top:-12px }
+  .pendaftaran-redesign .evc[data-event=POSTER] b { padding-right:min(25%,90px) }
   .pendaftaran-redesign .rgs { position:static }
   .pendaftaran-redesign .rgh .tkh, .pendaftaran-redesign .tk::before, .pendaftaran-redesign .tk::after { display:none }
   .pendaftaran-redesign .rgh h1.kh1 { font-size:11vw }

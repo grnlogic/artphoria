@@ -6,7 +6,7 @@ import { TicketReview } from '@/components/admin/TicketReview';
 import { verifyAdminRouteAndSession } from '@/lib/auth';
 import { formatJakartaDateTime } from '@/lib/analytics';
 import { db } from '@/lib/db';
-import { events, ticketStates, ticketStatus } from '@/lib/validations/registration';
+import { eventLabel, events, rupiah, ticketStates, ticketStatus } from '@/lib/validations/registration';
 
 type Props = {
   params: Promise<{ adminSlug: string }>;
@@ -20,13 +20,17 @@ async function TicketQueue({ params, searchParams }: Props) {
   const query = await searchParams;
   const status = ticketStatus.catch('PENDING').parse(query.status);
   const size = 20;
-  const count = await db.eventTicket.count({ where: { status } });
+  const where = { status, proofTicketId: null };
+  const count = await db.eventTicket.count({ where });
   const pages = Math.max(1, Math.ceil(count / size));
   const page = Math.min(pages, Math.max(1, parseInt(query.page || '1', 10) || 1));
   const tickets = await db.eventTicket.findMany({
-    where: { status }, skip: (page - 1) * size, take: size,
+    where, skip: (page - 1) * size, take: size,
     orderBy: [{ createdAt: status === 'PENDING' ? 'asc' : 'desc' }, { id: 'asc' }],
-    select: { id: true, nama: true, email: true, code: true, event: true, proofType: true, createdAt: true, updatedAt: true },
+    select: {
+      id: true, nama: true, email: true, code: true, event: true, proofType: true, createdAt: true, updatedAt: true,
+      sharedTickets: { select: { code: true, event: true }, orderBy: { event: 'asc' } },
+    },
   });
   const path = '/' + adminSlug + '/pendaftaran?status=';
   return <>
@@ -41,13 +45,18 @@ async function TicketQueue({ params, searchParams }: Props) {
           </Link>
         ))}
       </nav>
-      {!tickets.length && <p className="text-[#504E72]">Belum ada tiket dengan status ini.</p>}
+      {!tickets.length && <p className="text-[#504E72]">Belum ada pendaftaran dengan status ini.</p>}
       <ul className="divide-y divide-[#E2E0EC]">
         {tickets.map(ticket => <li key={ticket.id} className="flex flex-wrap items-center justify-between gap-4 py-5">
           <div className="min-w-0 text-sm">
             <h2 className="text-base font-semibold [overflow-wrap:anywhere]">{ticket.nama}</h2>
             <p className="text-[#504E72] [overflow-wrap:anywhere]">{ticket.email}</p>
-            <p className="mt-1">{events[ticket.event].name} · {ticket.code}</p>
+            {[ticket, ...ticket.sharedTickets].map(item =>
+              <p key={item.code} className="mt-1">{eventLabel(item.event)} · {item.code}</p>)}
+            {ticket.sharedTickets.length > 0 && <p className="mt-2 font-semibold">
+              Total {rupiah([ticket, ...ticket.sharedTickets].reduce((sum, item) => sum + (events[item.event].price ?? 0), 0))}
+              {' · '}Verifikasi berlaku untuk semua tiket di atas.
+            </p>}
             <time className="text-xs text-[#504E72]" dateTime={ticket.createdAt.toISOString()}>{formatJakartaDateTime(ticket.createdAt)}</time>
           </div>
           <div className="flex flex-wrap items-center gap-4">

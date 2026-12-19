@@ -8,9 +8,18 @@ import { rekap2025Markup } from './markup';
 import '../LandingRedesign/LandingRedesign.css';
 import './Rekap2025.css';
 
-type EventKey = 'psiko' | 'art';
-type TabKey = 's1' | 's2' | 'd1' | 'd2';
+type EventKey = 'sajak' | 'psiko' | 'art';
+type TabKey = 'sajak' | 's1' | 's2' | 'd1' | 'd2';
+
+const sajakPhotos = [
+  { file: 'pembukaan', width: 487, height: 552, alt: 'Panitia membuka acara di aula panti' },
+  { file: 'perkenalan', width: 491, height: 473, alt: 'Relawan dan lansia berbincang di ruang bersama' },
+  { file: 'pendampingan', width: 488, height: 552, alt: 'Relawan duduk berhadapan dengan para lansia' },
+  { file: 'melukis-pot', width: 486, height: 590, alt: 'Relawan mendampingi lansia melukis pot' },
+  { file: 'foto-bersama', width: 490, height: 388, alt: 'Foto bersama lansia, relawan, dan panitia Sajak Senja' },
+];
 const photoSets: Record<EventKey, Record<string, string[]>> = {
+  sajak: { sajak: sajakPhotos.map(photo => photo.file) },
   psiko: {
     s1: Array.from({ length: 10 }, (_, i) => 's1-' + String(i + 1).padStart(2, '0')),
     s2: Array.from({ length: 8 }, (_, i) => 's2-' + String(i + 1).padStart(2, '0')),
@@ -21,12 +30,17 @@ const photoSets: Record<EventKey, Record<string, string[]>> = {
   },
 };
 const labels: Record<TabKey, string> = {
+  sajak: 'Sajak Senja · 8 Agustus 2026',
   s1: 'Psikoedukasi Grow & Glow · Sesi 1',
   s2: 'Psikoedukasi Grow & Glow · Sesi 2',
   d1: 'Art Exhibition · Hari 1',
   d2: 'Art Exhibition · Hari 2',
 };
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
+const photoUrl = (event: EventKey, file: string, thumb = false) => {
+  if (event === 'sajak') return '/rekap-2025/sajak/' + file + '.png';
+  return '/rekap-2025/' + event + (thumb ? '/t/' : '/') + file + '.jpg';
+};
 const photoHeight = (tab: TabKey, index: number) => {
   if (tab === 's1') return index === 5 ? 1013 : 3199;
   if (tab === 's2') return index === 7 ? 3199 : 1013;
@@ -89,7 +103,7 @@ export function Rekap2025() {
     cleanup.push(mountWordReveal(wordTargets, reduced));
     const marquee = one<HTMLElement>('#mq2 .row');
     if (marquee) {
-      const titles = ['Grow & Glow', 'Express Your Emotion Through Art'];
+      const titles = ['Grow & Glow', 'Express Your Emotion Through Art', 'Sajak Senja'];
       const colors = ['green', 'pink', 'teal', 'orange'];
       const half = Array.from({ length: 3 }, (_, pass) => titles.map((title, index) =>
         '<span>' + title + '</span><img src="/landing-redesign/' + colors[(index + pass * 2) % 4] + '.webp" alt="">',
@@ -105,7 +119,8 @@ export function Rekap2025() {
       if (!active || !image || !caption) return;
       const photos = photoSets[active.event][active.tab];
       active.index = (index + photos.length) % photos.length;
-      image.alt = labels[active.tab] + ', foto ' + (active.index + 1) + ' dari ' + photos.length;
+      image.alt = active.event === 'sajak' ? sajakPhotos[active.index].alt
+        : labels[active.tab] + ', foto ' + (active.index + 1) + ' dari ' + photos.length;
       image.style.opacity = '1';
       caption.textContent = labels[active.tab] + ' · ' + String(active.index + 1).padStart(2, '0') + ' / ' + String(photos.length).padStart(2, '0');
       if (!reduced && from) {
@@ -118,7 +133,7 @@ export function Rekap2025() {
           image.onload = null;
         };
       }
-      image.src = '/rekap-2025/' + active.event + '/' + photos[active.index] + '.jpg';
+      image.src = photoUrl(active.event, photos[active.index]);
       if (!reduced && !from) image.animate([
         { opacity: 0, transform: 'translateX(30px) scale(.97)' },
         { opacity: 1, transform: 'none' },
@@ -156,13 +171,14 @@ export function Rekap2025() {
         button.dataset.event = event;
         button.dataset.tab = tab;
         button.dataset.index = String(index);
-        button.setAttribute('aria-label', 'Lihat ' + labels[tab] + ', foto ' + (index + 1) + ' dari ' + photos.length);
+        const info = event === 'sajak' ? sajakPhotos[index] : null;
+        button.setAttribute('aria-label', 'Lihat ' + labels[tab] + ', foto ' + (index + 1) + ' dari ' + photos.length + (info ? '. ' + info.alt : ''));
         const thumb = document.createElement('img');
-        thumb.src = '/rekap-2025/' + event + '/t/' + photo + '.jpg';
+        thumb.src = photoUrl(event, photo, true);
         thumb.alt = '';
         thumb.loading = 'lazy';
-        thumb.width = 1800;
-        thumb.height = photoHeight(tab, index);
+        thumb.width = info?.width ?? 1800;
+        thumb.height = info?.height ?? photoHeight(tab, index);
         const label = document.createElement('b');
         label.textContent = 'Lihat foto ' + String(index + 1).padStart(2, '0') + '/' + String(photos.length).padStart(2, '0');
         button.append(thumb, label);
@@ -172,7 +188,7 @@ export function Rekap2025() {
     all<HTMLElement>('.gal').forEach(gallery => {
       const event = gallery.dataset.ev as EventKey;
       const tabs = [...gallery.querySelectorAll<HTMLButtonElement>('.tabs button')];
-      renderGallery(event, tabs[0].dataset.t as TabKey);
+      renderGallery(event, Object.keys(photoSets[event])[0] as TabKey);
       tabs.forEach(button => button.setAttribute('aria-pressed', String(button.classList.contains('on'))));
     });
     on(root, 'click', event => {

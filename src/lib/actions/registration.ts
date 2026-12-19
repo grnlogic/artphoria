@@ -50,12 +50,17 @@ export async function reviewTicket(
     const review = z.object({ id: z.string().cuid(), updatedAt: z.string().datetime(), status: ticketStatus })
       .safeParse({ id, updatedAt, status });
     if (!review.success) return { success: false, error: 'Data tiket tidak valid.' };
-    const result = await db.eventTicket.updateMany({
-      where: { id, updatedAt: new Date(updatedAt) },
-      data: { status: review.data.status },
+    const updated = await db.$transaction(async tx => {
+      const data = { status: review.data.status };
+      const result = await tx.eventTicket.updateMany({
+        where: { id, proofTicketId: null, updatedAt: new Date(updatedAt) }, data,
+      });
+      if (!result.count) return false;
+      await tx.eventTicket.updateMany({ where: { proofTicketId: id }, data });
+      return true;
     });
+    if (!updated) return { success: false, error: 'Tiket sudah berubah. Periksa kembali statusnya.' };
     revalidatePath('/' + adminSlug + '/pendaftaran');
-    if (!result.count) return { success: false, error: 'Tiket sudah berubah. Periksa kembali statusnya.' };
     return { success: true };
   } catch {
     return { success: false, error: 'Status belum tersimpan. Periksa sesi admin dan coba lagi.' };

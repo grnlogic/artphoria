@@ -8,10 +8,12 @@ export async function GET(_request: Request, context: { params: Promise<{ adminS
   } catch {
     return new Response(null, { status: 404 });
   }
-  const ticket = await db.eventTicket.findUnique({
-    where: { id }, select: { proof: true, proofType: true, code: true },
+  const fields = { proof: true, proofType: true, code: true };
+  const record = await db.eventTicket.findUnique({
+    where: { id }, select: { ...fields, proofTicket: { select: fields } },
   });
-  if (!ticket) return new Response(null, { status: 404 });
+  const ticket = record?.proofTicket ?? record;
+  if (!ticket?.proof) return new Response(null, { status: 404 });
   const extension = ticket.proofType === 'application/pdf' ? 'pdf' : ticket.proofType === 'image/png' ? 'png' : 'jpg';
   return new Response(new Uint8Array(ticket.proof), {
     headers: {

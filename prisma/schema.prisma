@@ -162,10 +162,13 @@ model ContactMessage {
 // 5. PENDAFTARAN & TIKET ACARA
 // -------------------------------------------------------------
 
-// One ticket and one private payment proof per participant and event.
+// Each selected event has its own admission code.
 enum TicketEvent {
   ART
   PSIKO
+  TALKSHOW
+  MUSICAL_DRAMA
+  POSTER
 }
 
 enum TicketStatus {
@@ -175,19 +178,24 @@ enum TicketStatus {
 }
 
 model EventTicket {
-  id          String       @id @default(cuid())
-  event       TicketEvent
-  nama        String
-  email       String
-  code        String       @unique
-  receiptHash String
-  proof       Bytes
-  proofType   String
-  status      TicketStatus @default(PENDING)
-  createdAt   DateTime     @default(now())
-  updatedAt   DateTime     @updatedAt
+  id            String        @id @default(cuid())
+  event         TicketEvent
+  nama          String
+  email         String
+  code          String        @unique
+  receiptHash   String
+  // Only the first ticket of a registration holds the uploaded proof.
+  proof         Bytes?
+  proofType     String
+  proofTicketId String?
+  proofTicket   EventTicket?  @relation("SharedProof", fields: [proofTicketId], references: [id], onDelete: Restrict)
+  sharedTickets EventTicket[] @relation("SharedProof")
+  status        TicketStatus  @default(PENDING)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
 
   @@unique([email, event])
+  @@index([proofTicketId])
   @@index([status, createdAt])
   @@map("event_tickets")
 }

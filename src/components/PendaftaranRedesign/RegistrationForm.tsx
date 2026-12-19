@@ -1,31 +1,30 @@
 import Image from 'next/image';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import type { TicketEvent } from '@prisma/client';
 import type { ActionResponse } from '@/lib/actions/forms';
 import {
-  events, participantEmail, participantName, proofError, proofTypes, ticketEvent, type TicketReceipt,
+  eventLabel, events, participantEmail, participantName, proofError, proofTypes, rupiah, ticketEvent, type TicketReceipt,
 } from '@/lib/validations/registration';
 import { paintSplash } from '../LandingRedesign/paint';
 
 const steps = [
   ['Data diri', 'Nama lengkap & email'],
-  ['Pilih acara', 'Satu atau keduanya'],
-  ['Bukti pembayaran', 'Satu berkas per acara'],
+  ['Pilih acara', 'Satu atau lebih'],
+  ['Bukti pembayaran', 'Satu bukti untuk semua acara'],
   ['Menunggu pengecekan', 'Status diperbarui admin'],
 ];
 
-type Files = Partial<Record<TicketEvent, File | null>>;
+type SelectedEvent = (typeof ticketEvent.options)[number];
 
-function ProofField({ event, file, onChange }: {
-  event: TicketEvent;
-  file?: File | null;
+function ProofField({ selected, file, onChange }: {
+  selected: SelectedEvent[];
+  file: File | null;
   onChange: (file: File | null) => void;
 }) {
   const input = useRef<HTMLInputElement>(null);
   const preview = useRef<HTMLSpanElement>(null);
   const [error, setError] = useState('');
   const [dragging, setDragging] = useState(false);
-  const name = events[event].name;
+  const single = selected.length === 1 ? selected[0] : null;
   useEffect(() => {
     const icon = preview.current;
     if (!icon || !file?.type.startsWith('image/')) return;
@@ -45,7 +44,7 @@ function ProofField({ event, file, onChange }: {
   }
 
   return <div>
-    <div className={'pf' + (file ? ' has' : '') + (dragging ? ' drag' : '')} data-event={event}
+    <div className={'pf' + (file ? ' has' : '') + (dragging ? ' drag' : '')} data-event={single ?? 'COMBINED'}
       onDragOver={e => { e.preventDefault(); setDragging(true); }}
       onDragLeave={() => setDragging(false)}
       onDrop={e => {
@@ -54,19 +53,19 @@ function ProofField({ event, file, onChange }: {
         if (e.dataTransfer.files.length === 1) choose(e.dataTransfer.files[0]);
         else {
           choose(null);
-          setError('Pilih satu berkas untuk ' + name + '.');
+          setError('Pilih satu berkas bukti pembayaran saja.');
         }
       }}>
-      <input ref={input} type="file" accept={proofTypes.join(',')} aria-label={'Unggah bukti pembayaran ' + name}
-        aria-describedby={'file-' + event} aria-invalid={!!error}
+      <input ref={input} type="file" name="proof" accept={proofTypes.join(',')} aria-label="Unggah bukti pembayaran"
+        aria-describedby="proof-details" aria-invalid={!!error}
         onChange={e => { if (e.target.files?.length) choose(e.target.files[0]); }} />
       <span className="ic" aria-hidden="true" ref={preview}>{file ? file.type === 'application/pdf' && 'PDF' : '⬆'}</span>
-      <div className="tx" id={'file-' + event} aria-live="polite">
-        <span className="tag">{name}</span>
+      <div className="tx" id="proof-details" aria-live="polite">
+        <span className="tag">{single ? eventLabel(single) : 'Satu bukti untuk ' + selected.length + ' acara'}</span>
         <b>{file?.name || 'Unggah bukti pembayaran'}</b>
         <small>{file ? Math.ceil(file.size / 1024) + ' KB · berhasil dipilih' : 'Seret berkas ke sini atau klik · JPG, PNG, atau PDF (maks. 5 MB)'}</small>
       </div>
-      {file && <button type="button" className="rm" aria-label={'Hapus bukti ' + name}
+      {file && <button type="button" className="rm" aria-label="Hapus bukti pembayaran"
         onClick={() => { choose(null); input.current?.focus(); }}>✕</button>}
       <i className="up" />
     </div>
@@ -89,17 +88,18 @@ function scrollToField(target: HTMLElement) {
 export function RegistrationForm({ hasQris }: { hasQris: boolean }) {
   const [nama, setNama] = useState('');
   const [email, setEmail] = useState('');
-  const [files, setFiles] = useState<Files>({});
+  const [selected, setSelected] = useState<SelectedEvent[]>([]);
+  const [proof, setProof] = useState<File | null>(null);
   const [attempted, setAttempted] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [tickets, setTickets] = useState<TicketReceipt[]>([]);
   const card = useRef<HTMLDivElement>(null);
-  const selected = ticketEvent.options.filter(key => key in files);
+  const total = selected.reduce((sum, key) => sum + events[key].price, 0);
   const validName = participantName.safeParse(nama).success;
   const validEmail = participantEmail.safeParse(email).success;
   const done = tickets.length > 0;
-  const complete = [validName && validEmail, !!selected.length, done || (!!selected.length && selected.every(key => files[key]))];
+  const complete = [validName && validEmail, !!selected.length, done || !!proof];
   const count = complete.filter(Boolean).length;
   const current = done ? 3 : complete.indexOf(false);
 
@@ -120,8 +120,8 @@ export function RegistrationForm({ hasQris }: { hasQris: boolean }) {
     if (busy) return;
     setAttempted(true);
     setError('');
-    const invalid = !validName ? '#nm' : !validEmail ? '#em' : !selected.length ? '.evc input' : '.pf:not(.has) input';
-    if (count < 3) {
+    const invalid = !validName ? '#nm' : !validEmail ? '#em' : !selected.length ? '.evc input' : '.pf input';
+    if (count < 3 || !proof) {
       const field = e.currentTarget.querySelector<HTMLElement>(invalid);
       if (field) scrollToField(field);
       return;
@@ -129,17 +129,15 @@ export function RegistrationForm({ hasQris }: { hasQris: boolean }) {
     const data = new FormData();
     data.set('nama', nama);
     data.set('email', email);
-    for (const key of selected) {
-      data.append('events', key);
-      data.set(key, files[key]!);
-    }
+    for (const key of selected) data.append('events', key);
+    data.set('proof', proof);
     setBusy(true);
     try {
       const response = await fetch('/api/pendaftaran', { method: 'POST', body: data });
       const result: ActionResponse<TicketReceipt[]> = await response.json();
       if (response.ok && result.success && result.data?.length) {
         setTickets(result.data);
-        setFiles(Object.fromEntries(selected.map(key => [key, null])));
+        setProof(null);
       } else setError(result.error || 'Pendaftaran belum tersimpan. Coba lagi.');
     } catch {
       setError('Koneksi terputus. Cek status tiket sebelum mengirim ulang.');
@@ -151,7 +149,8 @@ export function RegistrationForm({ hasQris }: { hasQris: boolean }) {
   function reset() {
     setNama('');
     setEmail('');
-    setFiles({});
+    setSelected([]);
+    setProof(null);
     setError('');
     setTickets([]);
     setAttempted(false);
@@ -180,9 +179,8 @@ export function RegistrationForm({ hasQris }: { hasQris: boolean }) {
           <h3 className="disp">Pendaftaran terkirim</h3>
           <span className="stc pend"><u />Menunggu pengecekan admin</span>
           <p>Panitia akan memeriksa bukti pembayaran Anda. Simpan kode tiket berikut dan gunakan email pendaftaran untuk mengecek status.</p>
-          {selected.length > tickets.length && <p>Acara yang sudah terdaftar tetap menggunakan tiket sebelumnya.</p>}
           <div className="dts">{tickets.map(ticket =>
-            <div className="dt" key={ticket.event} data-event={ticket.event}><b>{events[ticket.event].name}</b><span>{ticket.code}</span></div>)}</div>
+            <div className="dt" key={ticket.event} data-event={ticket.event}><b>{eventLabel(ticket.event)}</b><span>{ticket.code}</span></div>)}</div>
           <div className="dacts"><a className="btn solid" href="#status">Cek status tiket <span className="arrow">↓</span></a>
             <button className="btn out" type="button" onClick={reset}>Daftarkan acara lain</button></div>
         </div> : <form id="rf" onSubmit={submit} noValidate aria-busy={busy} onChange={() => setError('')}>
@@ -207,20 +205,22 @@ export function RegistrationForm({ hasQris }: { hasQris: boolean }) {
             <p className="hnt">Gunakan email aktif. Email ini juga dipakai untuk <a className="ulink" href="#status">mengecek status tiket</a> Anda nanti.</p>
           </fieldset>
           <fieldset className="blk" disabled={busy}>
-            <legend><b>02</b>Pilih acara <small>(boleh keduanya)</small></legend>
+            <legend><b>02</b>Pilih acara <small>(boleh lebih dari satu)</small></legend>
             <div className="evs">{ticketEvent.options.map(key => {
               const item = events[key];
               return <label className="evc" key={key} data-event={key}>
-                <input type="checkbox" name="ev" value={key} checked={key in files} aria-describedby="e-ev"
+                <input type="checkbox" name="ev" value={key} checked={selected.includes(key)} aria-label={eventLabel(key)} aria-describedby="e-ev"
                   onChange={e => {
-                    const next = { ...files };
-                    if (e.target.checked) next[key] = null;
-                    else delete next[key];
-                    setFiles(next);
+                    const next = e.target.checked ? [...selected, key] : selected.filter(item => item !== key);
+                    setSelected(next);
+                    if (!next.length) setProof(null);
                   }} />
                 <span className="ck" />
                 <Image src={'/landing-redesign/' + item.blob + '.webp'} alt="" unoptimized width={140} height={120} />
-                <span className="copy"><b>{item.name}</b><small>{item.subtitle}</small><span className="description">{item.description}</span></span>
+                <span className="copy"><b>{item.name}</b>
+                  <small>{item.price / 1000}K</small>
+                  <span className="description">{item.description}</span>
+                </span>
               </label>;
             })}</div>
             <p className={'er' + (attempted && !selected.length ? ' on' : '')} id="e-ev" role="alert">{attempted && !selected.length && 'Pilih minimal satu acara.'}</p>
@@ -230,17 +230,21 @@ export function RegistrationForm({ hasQris }: { hasQris: boolean }) {
             <div className="pay">
               {hasQris ? <Image src="/qris.png" alt="Kode QRIS pembayaran Artphoria" width={360} height={360} unoptimized />
                 : <span className="qris-slot" aria-hidden="true">QRIS</span>}
-              <div><b>Informasi pembayaran</b><p>{hasQris ? 'Pindai QRIS, lalu unggah satu bukti pembayaran untuk setiap acara.' : 'Kode QRIS akan ditampilkan di sini oleh panitia.'}</p></div>
+              <div>
+                <b role="status">{selected.length ? 'Total biaya ' + rupiah(total) : 'Informasi pembayaran'}</b>
+                {selected.length > 1 && <p>Bayar seluruh acara dalam satu transaksi, lalu unggah satu bukti pembayaran.</p>}
+                <p>{hasQris ? 'Pindai QRIS dan masukkan total biaya yang tertera.' : 'Kode QRIS akan ditampilkan di sini oleh panitia.'}</p>
+              </div>
             </div>
             <div className="proofs">
-              {!selected.length && <p className="empty">Pilih acara terlebih dahulu — kolom unggah bukti akan muncul untuk setiap acara yang Anda pilih.</p>}
-              {selected.map(key => <ProofField key={key} event={key} file={files[key]} onChange={file => {
-                setFiles(current => ({ ...current, [key]: file }));
-                setError('');
-              }} />)}
+              {!selected.length ? <p className="empty">Pilih acara untuk mengunggah bukti pembayaran.</p>
+                : <ProofField selected={selected} file={proof} onChange={file => {
+                  setProof(file);
+                  setError('');
+                }} />}
             </div>
             <p className={'er' + (attempted && complete[1] && !complete[2] ? ' on' : '')} role="alert">
-              {attempted && complete[1] && !complete[2] && 'Unggah bukti pembayaran untuk setiap acara yang dipilih.'}
+              {attempted && complete[1] && !complete[2] && 'Unggah satu bukti pembayaran sesuai total biaya.'}
             </p>
           </fieldset>
           {error && <p role="alert" className="er on">{error} <a href="#status" className="ulink">Cek status tiket</a></p>}
