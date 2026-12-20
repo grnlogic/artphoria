@@ -64,7 +64,7 @@ export function TimelineRedesign() {
     const paint = ['#57438a', '#d8517f', '#3fa39b', '#f4d54e', '#ee8f2a', '#4e9e6e', '#2a68b0'];
     on(root, 'click', event => {
       const e = event as MouseEvent;
-      if (reduced || (e.target as Element).closest('button,a,.zc')) return;
+      if (reduced || (e.target as Element).closest('button,a,#vmap')) return;
       for (let i = 0; i < 7; i++) {
         const drop = document.createElement('div'), size = i ? 6 + Math.random() * 16 : 38 + Math.random() * 24;
         drop.style.cssText = `position:fixed;z-index:100;pointer-events:none;border-radius:50%;left:${e.clientX - size / 2}px;top:${e.clientY - size / 2}px;width:${size}px;height:${size}px;background:${paint[Math.floor(Math.random() * paint.length)]}`;
@@ -102,27 +102,27 @@ export function TimelineRedesign() {
     }
     cleanups.push(() => ticks?.replaceChildren());
 
-    const venue = one<HTMLElement>('#vmap');
-    const zones = all<HTMLElement>('.zc');
-    let zoneIndex = 0, zoneHover = false, zoneTime = performance.now();
+    const zones = all<HTMLButtonElement>('#zl .zc');
+    const groups = all<SVGGElement>('#vmap .z');
+    let zoneIndex = 0, zoneTime = performance.now();
+    let zoneHover = false, zonePinned = false;
     const setZone = (index: number) => {
-      if (!venue || !zones[index]) return;
       zoneIndex = index;
-      zones.forEach((zone, i) => { zone.classList.toggle('on', i === index); zone.setAttribute('aria-pressed', String(i === index)); });
-      venue.dataset.active = zones[index].dataset.z;
+      zones.forEach((zone, i) => {
+        zone.classList.toggle('on', i === index);
+        zone.setAttribute('aria-pressed', String(i === index));
+      });
+      groups.forEach(group => group.classList.toggle('on', group.dataset.z === zones[index].dataset.z));
     };
     zones.forEach((zone, i) => {
-      on(zone, 'mouseenter', () => { zoneHover = true; setZone(i); });
-      on(zone, 'focus', () => { zoneHover = true; setZone(i); });
-      on(zone, 'click', () => setZone(i));
-      on(zone, 'keydown', event => { const key = (event as KeyboardEvent).key; if (key === 'Enter' || key === ' ') { event.preventDefault(); setZone(i); } });
-    });
-    on(one('#zl'), 'mouseleave', () => { zoneHover = false; zoneTime = performance.now(); });
-    on(one('#zl'), 'focusout', () => { zoneHover = false; zoneTime = performance.now(); });
-    all<SVGGElement>('#vmap .z').forEach(group => {
-      const i = zones.findIndex(zone => zone.dataset.z === group.dataset.z);
-      on(group, 'mouseenter', () => { zoneHover = true; setZone(i); });
-      on(group, 'mouseleave', () => { zoneHover = false; zoneTime = performance.now(); });
+      const group = groups.find(item => item.dataset.z === zone.dataset.z);
+      on(zone, 'focus', () => setZone(i));
+      for (const target of [zone, group]) {
+        if (!target) continue;
+        on(target, 'mouseenter', () => { zoneHover = true; setZone(i); });
+        on(target, 'mouseleave', () => { zoneHover = false; zoneTime = performance.now(); });
+        on(target, 'click', () => { zonePinned = true; setZone(i); });
+      }
     });
 
     const blobs = all<HTMLElement>('.hero .hb'), aurora = all<HTMLElement>('#aurora i'), heading = one<HTMLElement>('#h1');
@@ -162,7 +162,10 @@ export function TimelineRedesign() {
       if (!reduced) {
         minute?.setAttribute('transform', `rotate(${now / 1000 * 60} 60 60)`);
         hour?.setAttribute('transform', `rotate(${now / 1000 * 5} 60 60)`);
-        if (!zoneHover && now - zoneTime > 3400 && zones.length) { zoneTime = now; setZone((zoneIndex + 1) % zones.length); }
+        if (!zonePinned && !zoneHover && now - zoneTime > 3400 && zones.length && !document.activeElement?.closest('#zl')) {
+          zoneTime = now;
+          setZone((zoneIndex + 1) % zones.length);
+        }
       }
       raf = requestAnimationFrame(frame);
     };

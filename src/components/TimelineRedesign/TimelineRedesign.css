@@ -487,150 +487,170 @@
 }
 
 .timeline-redesign .tt {
-    padding: 130px 0 120px;
+    padding: 110px 0 120px;
     background: var(--bg2);
-    transition: background .7s
+    transition: background .7s;
+    --info: #176d68;
 }
+
+.timeline-redesign .tt .serif {
+    display: block;
+    margin-top: .12em;
+    color: var(--info);
+    text-transform: none;
+    font-size: .8em;
+    line-height: 1.12;
+    text-wrap: balance;
+}
+
+.timeline-redesign .tt [data-z=stage] { --c: var(--accent); }
+.timeline-redesign .tt [data-z=seats] { --c: var(--blue); }
+.timeline-redesign .tt [data-z=info] { --c: var(--info); }
+.timeline-redesign .tt [data-z=entry] { --c: #a14f10; }
+
+html[data-theme="dark"] .timeline-redesign .tt { --info: #7cd9cb; }
+html[data-theme="dark"] .timeline-redesign .tt [data-z=seats] { --c: #91bffc; }
+html[data-theme="dark"] .timeline-redesign .tt [data-z=entry] { --c: #ffb875; }
 
 .timeline-redesign .ttg {
     display: grid;
     grid-template-columns: 1.25fr 1fr;
-    gap: 40px;
+    gap: clamp(24px, 3vw, 40px);
     align-items: start;
-    margin-top: 10px
 }
 
 .timeline-redesign .vmap {
-    position: relative;
     background: var(--card);
     border: 1px solid var(--line);
-    border-radius: 34px;
-    padding: 22px;
-    box-shadow: 0 40px 90px -56px rgba(80, 40, 140, .55)
+    border-radius: 30px;
+    padding: 20px;
+    box-shadow: 0 40px 90px -56px rgba(80, 40, 140, .55);
 }
 
 .timeline-redesign .vmap svg {
+    display: block;
     width: 100%;
     height: auto;
-    display: block;
-    overflow: visible
 }
 
 .timeline-redesign .vmap text {
-    font-family: var(--disp);
-    font-size: 20px;
-    letter-spacing: .1em;
-    fill: #fff;
-    pointer-events: none
+    font: 700 20px var(--sans);
+    fill: currentColor;
+    pointer-events: none;
 }
 
-.timeline-redesign .vmap text.o {
-    fill: var(--ink);
-    font-size: 16px;
-    opacity: .7
+.timeline-redesign .vmap .walls,
+.timeline-redesign .vmap .doors,
+.timeline-redesign .vmap .entry-arrow {
+    fill: none;
+    stroke: var(--mute);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .timeline-redesign .vmap .z {
-    transition: opacity .5s, transform .6s cubic-bezier(.2, .8, .2, 1), filter .5s;
-    transform-box: fill-box;
-    transform-origin: center;
-    cursor: pointer
+    color: var(--c);
+    cursor: pointer;
 }
 
-.timeline-redesign .vmap:not([data-active=""]) .z {
-    opacity: .28
+.timeline-redesign .vmap :is(.seat, .desk, .stage) {
+    fill: color-mix(in srgb, var(--c) 8%, transparent);
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linejoin: round;
+    transition: fill .25s;
 }
 
-.timeline-redesign .vmap[data-active=stage] .z[data-z=stage],
-.timeline-redesign .vmap[data-active=booth] .z[data-z=booth],
-.timeline-redesign .vmap[data-active=info] .z[data-z=info] {
-    opacity: 1;
-    transform: scale(1.035);
-    filter: drop-shadow(0 16px 20px rgba(0, 0, 0, .25))
+.timeline-redesign .vmap .seat {
+    color: var(--ink);
 }
 
-.timeline-redesign .stamp {
-    position: absolute;
-    right: 26px;
-    top: 22px;
-    z-index: 3;
-    font-size: 12px;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    font-weight: 700;
-    padding: 7px 12px;
-    border: 2px solid var(--magenta);
-    color: var(--magenta);
-    border-radius: 8px;
-    transform: rotate(6deg);
-    background: var(--bg)
+.timeline-redesign .vmap .on .seat {
+    color: var(--c);
+    fill: color-mix(in srgb, var(--c) 32%, transparent);
+}
+
+.timeline-redesign .vmap .on :is(.stage, .desk) {
+    fill: var(--c);
+}
+
+.timeline-redesign .vmap .on:is([data-z=stage], [data-z=info]) text {
+    fill: var(--bg);
+}
+
+.timeline-redesign .vmap [data-z=stage] text {
+    font-size: 25px;
+}
+
+.timeline-redesign .vmap .entry-arrow {
+    stroke: currentColor;
+    stroke-width: 4;
+}
+
+.timeline-redesign .vmap .on .entry-arrow {
+    stroke-width: 7;
+}
+
+.timeline-redesign .vmap .on .doors {
+    stroke: currentColor;
 }
 
 .timeline-redesign .zl {
     display: grid;
-    gap: 14px
+    gap: 14px;
 }
 
 .timeline-redesign .zc {
     display: flex;
-    gap: 18px;
-    padding: 22px 24px;
-    border-radius: 26px;
+    align-items: center;
+    gap: 16px;
+    padding: clamp(14px, 1.45vw, 22px);
+    border-radius: 24px;
     background: var(--card);
     border: 1.5px solid var(--line);
-    transition: all .5s cubic-bezier(.2, .8, .2, 1);
-    cursor: pointer
+    text-align: left;
+    transition: background .25s, border-color .25s;
 }
 
-.timeline-redesign .zc .zn {
-    font-family: var(--disp);
-    font-style: normal;
-    font-size: 40px;
-    line-height: 1;
-    width: 54px;
-    height: 54px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
+.timeline-redesign .zn {
     flex: none;
+    width: 48px;
+    height: 48px;
+    padding: 10px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--c) 10%, transparent);
     color: var(--c);
-    border: 2px solid var(--c);
-    transition: all .5s
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
 }
 
-.timeline-redesign .zc h3 {
+.timeline-redesign .zc strong {
+    display: block;
     font-size: 20px;
-    font-weight: 700;
     letter-spacing: -.01em;
-    line-height: 1.15
+    line-height: 1.2;
 }
 
-.timeline-redesign .zc p {
+.timeline-redesign .zc strong + span {
+    display: block;
     color: var(--mute);
     font-size: 15px;
-    margin-top: 6px;
-    max-height: 0;
-    opacity: 0;
-    overflow: hidden;
-    transition: max-height .7s, opacity .5s .1s
+    line-height: 1.45;
+    margin-top: 5px;
 }
 
 .timeline-redesign .zc.on {
     border-color: var(--c);
-    background: color-mix(in srgb, var(--c) 10%, var(--card));
-    transform: translateX(-8px);
-    box-shadow: 0 30px 60px -40px var(--c)
+    background: color-mix(in srgb, var(--c) 7%, var(--card));
 }
 
 .timeline-redesign .zc.on .zn {
     background: var(--c);
-    color: #fff;
-    transform: rotate(360deg)
-}
-
-.timeline-redesign .zc.on p {
-    max-height: 120px;
-    opacity: 1
+    color: var(--bg);
 }
 
 .timeline-redesign .note {
@@ -688,7 +708,7 @@
 }
 
 .timeline-redesign .zc:focus-visible {
-    outline: 3px solid var(--purple);
+    outline: 3px solid var(--accent);
     outline-offset: 3px
 }
 
@@ -740,8 +760,8 @@
         padding: 90px 0
     }
 
-    .timeline-redesign .zc.on {
-        transform: none
+    .timeline-redesign .ttg {
+        gap: 22px;
     }
 }
 
@@ -762,6 +782,10 @@
     .timeline-redesign .lab h2,
     .timeline-redesign .tt .sec-h h2 {
         font-size: clamp(42px, 11vw, 68px)
+    }
+
+    .timeline-redesign .tt .sec-h h2 {
+        text-wrap: balance
     }
 
     .timeline-redesign .ah2 .no {
@@ -792,13 +816,28 @@
     }
 
     .timeline-redesign .vmap {
-        padding: 12px
+        padding: 10px;
+        border-radius: 20px;
     }
 
-    .timeline-redesign .stamp {
-        font-size: 9px;
-        right: 12px;
-        top: 12px
+    .timeline-redesign .vmap text {
+        font-size: 23px;
+    }
+
+    .timeline-redesign .zc {
+        align-items: flex-start;
+        gap: 12px;
+        border-radius: 20px;
+    }
+
+    .timeline-redesign .zn {
+        width: 40px;
+        height: 40px;
+        padding: 8px;
+    }
+
+    .timeline-redesign .zc strong {
+        font-size: 18px;
     }
 
     .timeline-redesign .qlinks a {

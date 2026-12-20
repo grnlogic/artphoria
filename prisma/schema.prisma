@@ -159,7 +159,49 @@ model ContactMessage {
 }
 
 // -------------------------------------------------------------
-// 5. PENGAJUAN KEMITRAAN (/partnership, /sponsorship, /media-partner)
+// 5. PENDAFTARAN & TIKET ACARA
+// -------------------------------------------------------------
+
+// Each selected event has its own admission code.
+enum TicketEvent {
+  ART
+  PSIKO
+  TALKSHOW
+  MUSICAL_DRAMA
+  POSTER
+}
+
+enum TicketStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+model EventTicket {
+  id            String        @id @default(cuid())
+  event         TicketEvent
+  nama          String
+  email         String
+  code          String        @unique
+  receiptHash   String
+  // Only the first ticket of a registration holds the uploaded proof.
+  proof         Bytes?
+  proofType     String
+  proofTicketId String?
+  proofTicket   EventTicket?  @relation("SharedProof", fields: [proofTicketId], references: [id], onDelete: Restrict)
+  sharedTickets EventTicket[] @relation("SharedProof")
+  status        TicketStatus  @default(PENDING)
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@unique([email, event])
+  @@index([proofTicketId])
+  @@index([status, createdAt])
+  @@map("event_tickets")
+}
+
+// -------------------------------------------------------------
+// 6. PENGAJUAN KEMITRAAN (/partnership, /sponsorship, /media-partner)
 // -------------------------------------------------------------
 
 enum PartnershipSource {

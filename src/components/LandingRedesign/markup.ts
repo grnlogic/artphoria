@@ -1,3 +1,5 @@
+import { logoPieces } from './paint';
+
 export const landingMarkup = `
 <div class="progress" id="prog"></div>
 
@@ -120,7 +122,7 @@ export const landingMarkup = `
   <div class="pin">
     <div class="wrap g">
       <div class="stage" data-cursor="Tarik">
-        <div class="asm" id="asm-id" style="--lw:1377;--lh:739" role="img" aria-label="Logo Artphoria dengan percikan tujuh warna"><img class="purple" src="/landing-redesign/purple.webp" alt="" style="left:58.16993%;top:4.05954%;width:13.07190%"><img class="pink" src="/landing-redesign/pink.webp" alt="" style="left:67.17502%;top:8.52503%;width:25.85330%"><img class="green" src="/landing-redesign/green.webp" alt="" style="left:6.31808%;top:11.36671%;width:14.08860%"><img class="pinkS" src="/landing-redesign/pinkS.webp" alt="" style="left:3.84895%;top:34.37077%;width:4.50254%"><img class="greenS" src="/landing-redesign/greenS.webp" alt="" style="left:90.26870%;top:35.18268%;width:5.37400%"><img class="blue" src="/landing-redesign/blue.webp" alt="" style="left:86.27451%;top:40.86604%;width:11.54684%"><img class="blueS" src="/landing-redesign/blueS.webp" alt="" style="left:4.21206%;top:43.43708%;width:4.86565%"><img class="orange" src="/landing-redesign/orange.webp" alt="" style="left:2.17865%;top:54.53315%;width:9.87654%"><img class="pinkM" src="/landing-redesign/pinkM.webp" alt="" style="left:22.65795%;top:60.08119%;width:6.02760%"><img class="yellow" src="/landing-redesign/yellow.webp" alt="" style="left:12.63617%;top:63.73478%;width:17.13871%"><img class="teal" src="/landing-redesign/teal.webp" alt="" style="left:27.08787%;top:65.76455%;width:24.25563%"><img class="star" src="/landing-redesign/star.webp" alt="" style="left:74.21932%;top:29.76996%;width:5.37400%"><img class="word" src="/landing-redesign/word.webp" alt="" style="left:9.00508%;top:25.71042%;width:77.05156%"></div>
+        <div class="asm" id="asm-id" style="--lw:1377;--lh:739" role="img" aria-label="Logo Artphoria dengan percikan tujuh warna">${logoPieces}</div>
         <div class="cap">Simbol Gema &amp; Percikan Emosi</div>
       </div>
       <div>

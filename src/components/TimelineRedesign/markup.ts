@@ -1,3 +1,17 @@
+// Susunan kursi mengikuti sketsa panitia. Koordinat dalam satuan viewBox SVG.
+const seatRows = 12;
+const leftSeats = 7;
+const rightSeats = 6;
+
+function seatBlock(x: number, columns: number) {
+  const seats = Array.from({ length: seatRows * columns }, (_, i) => {
+    const column = i % columns;
+    const row = Math.floor(i / columns);
+    return `<rect class="seat" x="${x + column * 30}" y="${20 + row * 26}" width="20" height="20" rx="2"/>`;
+  });
+  return `<rect x="${x - 5}" y="15" width="${columns * 30}" height="${seatRows * 26}" fill="transparent"/>${seats.join('')}`;
+}
+
 export const timelineMarkup = `
 <div class="progress" id="prog"></div>
 <nav class="top" id="nav" aria-label="Navigasi utama">
@@ -29,7 +43,7 @@ export const timelineMarkup = `
     </h1>
     <p class="lead reveal" data-delay="800" style="max-width:54ch;font-size:19px;margin-top:30px">Struktur alur perencanaan rangkaian festival Artphoria dari masa persiapan hingga puncak hari pelaksanaan.</p>
     <div class="qlinks reveal" data-delay="1000">
-      <a href="#alur" style="--c:var(--purple)" data-cursor><b>1</b>Alur Tahapan</a><a href="#rundown" style="--c:var(--magenta)" data-cursor><b>2</b>Rundown Hari-H</a><a href="#tata" style="--c:var(--teal)" data-cursor><b>3</b>Tata Letak Area</a>
+      <a href="#alur" style="--c:var(--purple)" data-cursor><b>1</b>Alur Tahapan</a><a href="#rundown" style="--c:var(--magenta)" data-cursor><b>2</b>Rundown Hari-H</a><a href="#tata" style="--c:var(--teal)" data-cursor><b>3</b>Denah Talkshow</a>
     </div>
   </div>
 </section>
@@ -67,26 +81,58 @@ export const timelineMarkup = `
 </section>
 
 <!-- 3 TATA LETAK -->
-<section class="tt" id="tata">
+<section class="tt" id="tata" aria-labelledby="tata-title">
   <div class="wrap">
-    <div class="sec-h"><div><span class="no">3</span><div class="eyebrow">Peta Kegiatan</div><h2 class="disp">Rancangan Tata<br>Letak <span class="serif" style="text-transform:none;color:var(--teal);font-size:.85em">Area</span></h2><p class="sub" style="color:var(--mute);margin-top:10px">Rencana alokasi zona pengunjung pada venue acara.</p></div><span class="hint" style="margin:0">Arahkan kursor ke zona →</span></div>
+    <div class="sec-h"><div>
+      <span class="no">3</span><div class="eyebrow">Denah</div>
+      <h2 class="disp" id="tata-title">Rancangan Tata Letak <span class="serif">Area acara talkshow</span></h2>
+      <p class="sub">Setiap kotak mewakili satu kursi penonton. Pilih area untuk menyorotnya pada denah.</p>
+    </div></div>
     <div class="ttg">
-      <div class="vmap" id="vmap" data-active="stage" data-cursor="Zona">
-        <span class="stamp">Sketsa konsep</span>
-        <svg viewBox="0 0 800 520" id="vsvg" aria-hidden="true">
-          <rect x="10" y="10" width="780" height="500" rx="26" fill="none" stroke="var(--line)" stroke-width="3" stroke-dasharray="6 8"/>
-          <g class="z" data-z="stage" style="--c:#57438a"><path d="M150,40 H650 L690,170 H110 Z" fill="var(--c)"/><path d="M200,40 V170 M300,40 V170 M400,40 V170 M500,40 V170 M600,40 V170" stroke="#fff" stroke-opacity=".18" stroke-width="3"/><text x="400" y="120" text-anchor="middle">PANGGUNG UTAMA</text></g>
-          <g class="z" data-z="booth" style="--c:#ee8f2a"><rect x="40" y="215" width="470" height="200" rx="22" fill="var(--c)" fill-opacity=".16" stroke="var(--c)" stroke-width="3"/>
-            <g fill="var(--c)"><rect x="70" y="245" width="90" height="56" rx="10"/><rect x="185" y="245" width="90" height="56" rx="10"/><rect x="300" y="245" width="90" height="56" rx="10"/><rect x="415" y="245" width="70" height="56" rx="10"/><rect x="70" y="330" width="90" height="56" rx="10"/><rect x="185" y="330" width="90" height="56" rx="10"/><rect x="300" y="330" width="90" height="56" rx="10"/></g><text x="275" y="212" text-anchor="middle" class="o">BOOTH &amp; KOMUNITAS</text></g>
-          <g class="z" data-z="info" style="--c:#3fa39b"><rect x="560" y="300" width="200" height="120" rx="22" fill="var(--c)"/><rect x="590" y="345" width="140" height="28" rx="8" fill="#fff" fill-opacity=".3"/><text x="660" y="332" text-anchor="middle">INFO &amp; REGISTRASI</text></g>
-          <text x="380" y="500" text-anchor="middle" class="o" style="font-size:12px">PINTU MASUK</text>
+      <div class="vmap" id="vmap">
+        <svg viewBox="0 0 600 510" role="img" aria-labelledby="plan-title plan-desc">
+          <title id="plan-title">Denah area acara talkshow</title>
+          <desc id="plan-desc">Dua blok kursi menghadap panggung di bagian bawah denah. Lorong tengah memisahkan ${leftSeats} kursi di kiri dan ${rightSeats} kursi di kanan pada setiap baris. Pintu masuk berada di dinding kiri, dekat meja informasi dan registrasi di luar ruangan.</desc>
+          <path class="walls" d="M4 4H596V506H4Z M94 4V345 M94 390V506"/>
+          <g class="z" data-z="seats">
+            ${seatBlock(120, leftSeats)}
+            ${seatBlock(404, rightSeats)}
+          </g>
+          <g class="z" data-z="info">
+            <rect class="desk" x="16" y="161" width="64" height="157" rx="4"/>
+            <text transform="translate(48 239) rotate(-90)" text-anchor="middle">
+              <tspan x="0" y="-5">Informasi</tspan><tspan x="0" y="18">&amp; registrasi</tspan>
+            </text>
+          </g>
+          <g class="z" data-z="entry">
+            <rect x="16" y="327" width="270" height="75" fill="transparent"/>
+            <path class="doors" d="M94 345l18 -11 M94 390l18 11"/>
+            <path class="entry-arrow" d="M38 367.5h80m-12-12 12 12-12 12"/>
+            <text x="138" y="375">Pintu masuk</text>
+          </g>
+          <g class="z on" data-z="stage">
+            <path class="stage" d="M127 404H563L526 494H161Z"/>
+            <text x="345" y="457" text-anchor="middle">Panggung talkshow</text>
+          </g>
         </svg>
       </div>
-      <div class="zl" id="zl">
-        <article class="zc on" role="button" tabindex="0" aria-pressed="true" data-z="stage" style="--c:var(--purple)" data-cursor><i class="zn">A</i><div><h3>Zona Panggung Utama</h3><p>Area pementasan Musical Drama. Dirancang dengan visibilitas optimal dan tata akustik yang mendukung penyampaian cerita.</p></div></article>
-        <article class="zc" role="button" tabindex="0" aria-pressed="false" data-z="booth" style="--c:var(--orange)" data-cursor><i class="zn">B</i><div><h3>Zona Booth &amp; Komunitas</h3><p>Area ekshibisi untuk stan informasi psikologi, stan karya mahasiswa, dan stan mitra kolaborasi/sponsor.</p></div></article>
-        <article class="zc" role="button" tabindex="0" aria-pressed="false" data-z="info" style="--c:var(--teal)" data-cursor><i class="zn">C</i><div><h3>Meja Informasi &amp; Registrasi</h3><p>Pusat bantuan di pintu masuk untuk verifikasi pendaftaran pengunjung, penukaran tiket, dan pusat informasi umum.</p></div></article>
-        <p class="note">Catatan: Denah grafis resmi venue akan diunggah setelah perizinan lokasi dan tata letak disetujui secara final.</p>
+      <div class="zl" id="zl" role="group" aria-label="Keterangan denah talkshow">
+        <button type="button" class="zc on" aria-pressed="true" data-z="stage">
+          <svg class="zn" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20l-3 12H5Z"/></svg>
+          <span><strong>Panggung talkshow</strong><span>Panggung berada di bagian bawah denah, menghadap kedua blok kursi.</span></span>
+        </button>
+        <button type="button" class="zc" aria-pressed="false" data-z="seats">
+          <svg class="zn" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+          <span><strong>Kursi penonton</strong><span>${seatRows * (leftSeats + rightSeats)} kursi dalam ${seatRows} baris. Setiap baris terdiri dari ${leftSeats} kursi di kiri lorong dan ${rightSeats} di kanan.</span></span>
+        </button>
+        <button type="button" class="zc" aria-pressed="false" data-z="info">
+          <svg class="zn" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></svg>
+          <span><strong>Informasi dan registrasi</strong><span>Meja registrasi berada di luar ruangan, di sisi kiri denah.</span></span>
+        </button>
+        <button type="button" class="zc" aria-pressed="false" data-z="entry">
+          <svg class="zn" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h6v18h-6M3 12h12m-5-5 5 5-5 5"/></svg>
+          <span><strong>Pintu masuk</strong><span>Masuk dari sisi kiri ruangan, di antara kursi penonton dan panggung.</span></span>
+        </button>
       </div>
     </div>
   </div>
