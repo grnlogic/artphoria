@@ -19,6 +19,7 @@ const partners = [
   ['DEMA UIN SGD BANDUNG', '#b7ac3a', 'dema-uin-sgd-bandung.jpg'],
   ['BEM UMBANDUNG', '#1d66b0', 'bem-umbandung.jpg'],
   ['HIMA PSIKOLOGI UNIVERSITAS BHAKTI KENCANA', '#5c2d91', 'hima-psikologi-universitas-bhakti-kencana.jpg'],
+  ['MPK SMAN 1 Baleendah', '#6798c9', 'mpk-sman-1-baleendah.png'],
 ] as const;
 
 const categories = [
