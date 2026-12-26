@@ -659,3 +659,13 @@
   .kontak-redesign .fq::after,
   .kontak-redesign .end-stroke { transition: none; }
 }
+
+@media (max-width: 760px) {
+  .kontak-redesign .g2 { grid-template-columns:minmax(0,1fr); gap:26px }
+  .kontak-redesign .faq-list .fq-btn { grid-template-columns:22px minmax(0,1fr) 34px; gap:10px; padding:18px 0 }
+  .kontak-redesign .fq-ico { width:34px; height:34px }
+  .kontak-redesign .fq-inner p { padding-left:32px; line-height:1.6 }
+  .kontak-redesign .ic-dl dd { overflow-wrap:anywhere }
+  .kontak-redesign .ic-head { flex-wrap:wrap }
+  .kontak-redesign .endcta .end-title { font-size:clamp(42px,13vw,72px); line-height:1.08 }
+}

@@ -225,7 +225,7 @@ export function ResponsesDashboardClient({
       {/* Action Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[#E2E0EC] pb-5">
         <div>
-          <div className="flex items-center gap-2">
+          <div className="flex max-md:flex-wrap max-md:[overflow-wrap:anywhere] items-center gap-2">
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F1533]">
               {form.judul}
             </h1>
@@ -238,7 +238,7 @@ export function ResponsesDashboardClient({
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex max-md:flex-wrap max-md:[&>*]:min-h-11 items-center gap-2.5">
           <button
             type="button"
             onClick={handleCopyLink}
@@ -277,7 +277,7 @@ export function ResponsesDashboardClient({
 
       {/* Tabs Navigasi Analisis */}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList className="bg-[#F6F5FA] border border-[#E2E0EC]">
+        <TabsList className="bg-[#F6F5FA] border border-[#E2E0EC] max-sm:grid max-sm:items-stretch max-sm:[&>button]:min-h-11 max-sm:[&>button]:justify-start">
           <TabsTrigger value="summary" className="gap-1.5">
             <BarChart2 className="h-3.5 w-3.5" />
             <span>Ringkasan &amp; Tren</span>
@@ -670,7 +670,7 @@ export function ResponsesDashboardClient({
                     {q.scaleStats && (
                       <div className="space-y-4 pt-1">
                         {/* Summary Badges */}
-                        <div className="flex items-center gap-4 text-xs">
+                        <div className="flex max-md:flex-wrap items-center gap-4 text-xs">
                           <div className="rounded-lg bg-[#F6F5FA] border border-[#E2E0EC] px-3 py-1.5">
                             <span className="text-[#504E72]">Nilai Rata-rata: </span>
                             <strong className="text-[#58428B] text-sm ml-1">
@@ -948,7 +948,7 @@ export function ResponsesDashboardClient({
 
                 {/* Pagination Controls Server-Side */}
                 {totalPages > 1 && (
-                  <div className="flex items-center justify-between border-t border-[#E2E0EC] p-3 text-xs text-[#504E72]">
+                  <div className="flex max-md:flex-wrap max-sm:gap-2 items-center justify-between border-t border-[#E2E0EC] p-3 text-xs text-[#504E72]">
                     <span>
                       Halaman {page} dari {totalPages}
                     </span>
@@ -994,7 +994,7 @@ export function ResponsesDashboardClient({
             aria-modal="true"
             className="relative z-50 w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-2xl border border-[#E2E0EC] bg-[#FBFBFE] p-6 sm:p-8 shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-[#E2E0EC] pb-4 mb-5">
+            <div className="flex max-md:flex-wrap max-md:[overflow-wrap:anywhere] items-center justify-between border-b border-[#E2E0EC] pb-4 mb-5">
               <div>
                 <h3 className="text-base font-bold text-[#0F1533]">
                   Detail Respons Responden

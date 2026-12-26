@@ -341,7 +341,7 @@ export function PartnershipSubmissionsClient({
         <div
           role="tablist"
           aria-label="Filter status pengajuan"
-          className="inline-flex flex-wrap rounded-lg border border-[#E2E0EC] bg-[#F6F5FA] p-0.5 text-xs self-start lg:self-auto"
+          className="inline-flex flex-wrap max-sm:grid max-sm:w-full max-sm:grid-cols-2 max-sm:[&>button]:min-h-11 rounded-lg border border-[#E2E0EC] bg-[#F6F5FA] p-0.5 text-xs self-start lg:self-auto"
         >
           {(
             [
@@ -461,13 +461,13 @@ export function PartnershipSubmissionsClient({
 
           {/* Kolom Kanan: Detail Pengajuan Terpilih */}
           {selectedSubmission && (
-            <div className="lg:col-span-5 rounded-xl border border-[#E2E0EC] bg-[#F6F5FA] p-5 sm:p-6 shadow-2xs sticky top-20">
+            <div className="lg:col-span-5 rounded-xl border border-[#E2E0EC] bg-[#F6F5FA] p-5 sm:p-6 shadow-2xs md:sticky md:top-20 max-md:min-w-0 max-md:[overflow-wrap:anywhere]">
               <div className="border-b border-[#E2E0EC] pb-4">
                 <div className="flex flex-wrap items-center gap-2 mb-2">
                   <PartnershipStatusBadge status={selectedSubmission.status} />
                   <PartnershipSourceBadge source={selectedSubmission.source} />
                 </div>
-                <h2 className="text-base font-bold text-[#0F1533] break-words flex items-center gap-1.5">
+                <h2 className="text-base font-bold text-[#0F1533] break-words flex max-md:flex-wrap items-center gap-1.5">
                   <Building2 className="h-4 w-4 text-[#58428B] shrink-0" aria-hidden="true" />
                   <span>{selectedSubmission.organisasi}</span>
                 </h2>

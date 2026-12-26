@@ -81,7 +81,7 @@ export function FormRenderer({
           <div
             key={q.id || `idx-${idx}`}
             className={cn(
-              'rounded-xl border bg-[#FBFBFE] p-5 sm:p-6 transition-all shadow-xs',
+              'rounded-xl border bg-[#FBFBFE] p-4 sm:p-6 max-md:[overflow-wrap:anywhere] transition-all shadow-xs',
               errorMsg
                 ? 'border-red-400 ring-2 ring-red-100'
                 : 'border-[#E2E0EC] hover:border-[#58428B]/30'
@@ -305,7 +305,7 @@ export function FormRenderer({
 
                 return (
                   <div className="space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-1 sm:gap-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2 max-sm:justify-start">
                       {scalePoints.map((score) => {
                         const isScoreSelected = selectedScore === score;
                         return (
@@ -315,7 +315,7 @@ export function FormRenderer({
                             disabled={disabled}
                             onClick={() => handleScaleSelect(q.id, score)}
                             className={cn(
-                              'flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer',
+                              'flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer',
                               isScoreSelected
                                 ? 'border-[#58428B] bg-[#58428B] text-white shadow-xs'
                                 : 'border-[#E2E0EC] bg-[#F6F5FA] text-[#0F1533] hover:border-[#58428B]/40 hover:bg-[#F3E8FF]/20'
@@ -328,7 +328,7 @@ export function FormRenderer({
                     </div>
 
                     {(cfg?.minLabel || cfg?.maxLabel) && (
-                      <div className="flex items-center justify-between text-[11px] font-medium text-[#504E72] px-1">
+                      <div className="flex max-sm:gap-3 max-sm:items-start max-sm:[&>span:last-child]:text-right items-center justify-between text-[11px] font-medium text-[#504E72] px-1">
                         <span>{cfg.minLabel ? `${min}: ${cfg.minLabel}` : ''}</span>
                         <span>{cfg.maxLabel ? `${max}: ${cfg.maxLabel}` : ''}</span>
                       </div>

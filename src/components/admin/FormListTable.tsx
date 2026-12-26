@@ -111,7 +111,7 @@ export function FormListTable({
     <div className="space-y-4">
       {/* Baris Pencarian, Filter & Tombol Buat */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div className="flex flex-1 items-center gap-2 max-w-md">
+        <div className="flex flex-1 items-center gap-2 sm:max-w-md">
           <div className="relative w-full">
             <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#504E72]" />
             <Input
@@ -124,9 +124,9 @@ export function FormListTable({
           </div>
         </div>
 
-        <div className="flex items-center gap-2 self-end sm:self-auto">
+        <div className="flex gap-2 max-sm:flex-col sm:items-center">
           {/* Status filter tabs */}
-          <div className="inline-flex rounded-lg border border-[#E2E0EC] bg-[#F6F5FA] p-0.5 text-xs">
+          <div className="inline-flex max-sm:grid max-sm:grid-cols-4 max-sm:[&>button]:min-h-11 max-sm:[&>button]:px-1 rounded-lg border border-[#E2E0EC] bg-[#F6F5FA] p-0.5 text-xs">
             <button
               type="button"
               onClick={() => setStatusFilter('ALL')}
@@ -177,7 +177,7 @@ export function FormListTable({
             type="button"
             onClick={onCreateNewForm}
             disabled={isCreating}
-            className="h-9 gap-1.5 px-3.5 bg-[#58428B] hover:bg-[#483572] text-[#FBFBFE] text-xs font-medium cursor-pointer shadow-xs"
+            className="h-9 max-sm:h-11 gap-1.5 px-3.5 bg-[#58428B] hover:bg-[#483572] text-[#FBFBFE] text-xs font-medium cursor-pointer shadow-xs"
           >
             <Plus className="h-4 w-4" />
             <span>{isCreating ? 'Membuat...' : 'Buat Form Baru'}</span>

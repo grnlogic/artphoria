@@ -103,3 +103,41 @@ html[data-theme="dark"] .about-redesign .ci{mix-blend-mode:screen}
 .about-redesign .hero h1.ah1 .row{white-space:normal}
 .about-redesign .hero h1.ah1{font-size:clamp(50px,7.4vw,128px)}
 @media(max-width:700px){.about-redesign .ah{padding-top:120px}.about-redesign .hero h1.ah1{font-size:clamp(43px,12vw,76px)}.about-redesign .sx,.about-redesign .pilar,.about-redesign .visi{padding:90px 0}.about-redesign .lab h2{font-size:clamp(44px,12vw,74px)}.about-redesign .collab{margin-top:36px}.about-redesign .ci span{font-size:14px}.about-redesign .ci small{font-size:10px}.about-redesign .cols3{gap:24px}.about-redesign .pils{gap:12px}}
+
+@media (max-width: 760px) {
+  .about-redesign .hero h1.ah1 { font-size:clamp(33px,10.3vw,70px) }
+  .about-redesign :is(.sx,.pilar,.visi,.lat,.tema), .about-redesign .misi .pin { padding-block:68px }
+  .about-redesign .g2 { gap:28px }
+  .about-redesign .lat .pin .wrap { width:100%; min-width:0 }
+  .about-redesign .lat-h { display:grid; grid-template-columns:auto 1fr; gap:10px 16px; margin-bottom:22px }
+  .about-redesign .lat-h h2 { grid-column:1 / -1; margin:0 }
+  .about-redesign .lat-h .no { font-size:52px }
+  .about-redesign .worlds { gap:18px; grid-template-columns:minmax(0,1fr) }
+  .about-redesign .world { padding:24px; border-radius:22px; transform:none !important }
+  .about-redesign .merge, .about-redesign .mp { display:none }
+  .about-redesign .statement { font-size:clamp(22px,6vw,32px); line-height:1.35 }
+  .about-redesign .echo { font-size:clamp(48px,15vw,95px); line-height:1.02; margin-bottom:38px }
+  .about-redesign .track { gap:18px }
+  .about-redesign .mc { min-height:0; border-radius:24px; padding:24px }
+  .about-redesign .mc .n { font-size:64px }
+  .about-redesign .mc img { width:22%; top:16px; right:18px }
+  .about-redesign .pils .pil { min-height:0; padding:22px; border-radius:22px; gap:10px }
+  .about-redesign .pils .pil h3 { white-space:normal; font-size:clamp(27px,8vw,38px) }
+  .about-redesign .pils .pil.on .pd { max-height:none }
+  .about-redesign .pil .pd p { font-size:16px; margin:0 }
+  .about-redesign .pils .pil img { width:48px; top:12px; right:18px }
+}
+
+@media (max-width: 520px) {
+  .about-redesign .collab { height:368px; border-radius:24px; margin-top:26px }
+  .about-redesign .collab .ci { width:200px; margin:0; transform:translateX(-50%) !important }
+  .about-redesign .ci.a { top:10px }
+  .about-redesign .ci.b { top:auto; bottom:10px }
+  .about-redesign .collab .ci .ci-copy { left:15%; width:70%; right:auto }
+  .about-redesign .ci.a .ci-copy { top:39% }
+  .about-redesign .ci.b .ci-copy { top:61% }
+  .about-redesign .ci span { font-size:16px }
+  .about-redesign .ci small { font-size:12px }
+  .about-redesign .core { width:104px; padding:8px }
+  .about-redesign .orb { display:none }
+}

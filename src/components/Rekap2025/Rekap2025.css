@@ -146,3 +146,22 @@ html[data-theme="dark"] .rekap-redesign { --senja:#ffc078; }
   .rekap-redesign .mi { opacity:1; transform:none; }
   .rekap-redesign .scrub .w { opacity:1; }
 }
+
+@media (max-width: 760px) {
+  .rekap-redesign .hero h1.kh1 { font-size:clamp(42px,12.4vw,76px) }
+  .rekap-redesign .sts { gap:24px 14px; padding:24px var(--pad) }
+  .rekap-redesign .st span { font-size:12px; line-height:1.45; letter-spacing:.07em }
+  .rekap-redesign .rail { gap:24px }
+  .rekap-redesign .rn { display:grid; grid-template-columns:78px 1fr; column-gap:16px; text-align:left; align-content:center }
+  .rekap-redesign .rn .rlg { grid-row:1 / span 3; width:78px; height:78px }
+  .rekap-redesign .rn b { margin:0; font-size:19px; line-height:1.25 }
+  .rekap-redesign .rn em { font-size:15px; line-height:1.3 }
+  .rekap-redesign .ev { padding:64px 0 }
+  .rekap-redesign .evh, .rekap-redesign .evb { gap:22px; margin-bottom:36px }
+  .rekap-redesign .bigdate b { font-size:clamp(70px,21vw,118px) }
+  .rekap-redesign .bigdate span { font-size:30px }
+  .rekap-redesign .evt h2 { font-size:clamp(36px,10.8vw,60px) }
+  .rekap-redesign .tabs { gap:4px; flex-wrap:wrap; border-radius:22px }
+  .rekap-redesign .tabs button { padding:10px 12px; font-size:14px; min-height:44px }
+  .rekap-redesign .endcta h2.disp { font-size:clamp(34px,10.5vw,64px) }
+}

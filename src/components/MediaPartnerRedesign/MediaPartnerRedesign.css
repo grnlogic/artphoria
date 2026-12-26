@@ -139,3 +139,45 @@ html[data-theme="dark"] .media-partner-redesign .pill.big { color: #a1d7b2; }
   .media-partner-redesign .dcount { flex-direction: column; align-items: center; }
   .media-partner-redesign .domewrap { height: 420px; }
 }
+
+.media-partner-redesign .mplist { padding: 100px 0 96px; background: var(--bg2); border-bottom: 1px solid var(--line); }
+.media-partner-redesign .mplist-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+.media-partner-redesign .mplist-head h2 { font-size: clamp(36px, 4.4vw, 64px); margin-top: 10px; }
+.media-partner-redesign .mplist-total { display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: .04em; white-space: nowrap; }
+.media-partner-redesign .mplist-grid { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.media-partner-redesign .mplist-item { width: 100%; height: 100%; display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); color: var(--ink); text-align: left; cursor: pointer; transition: border-color .3s ease, transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease; }
+.media-partner-redesign .mplist-item:hover { border-color: color-mix(in srgb, var(--c) 55%, var(--line)); transform: translateY(-2px); box-shadow: 0 14px 30px -22px color-mix(in srgb, var(--c) 55%, transparent); }
+.media-partner-redesign .mplist-item:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+.media-partner-redesign .mplist-num { font-family: var(--disp); font-size: 20px; line-height: 1; color: var(--mute); flex: none; min-width: 1.5ch; }
+.media-partner-redesign .mplist-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
+.media-partner-redesign .mplist-name { font-size: 13.5px; font-weight: 600; line-height: 1.35; letter-spacing: .01em; color: var(--ink); flex: 1; }
+.media-partner-redesign .mplist-arr { font-size: 14px; color: var(--mute); flex: none; transition: transform .25s ease, color .25s ease; }
+.media-partner-redesign .mplist-item:hover .mplist-arr { color: var(--c); transform: translate(2px, -2px); }
+@media (max-width:980px) { .media-partner-redesign .mplist-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width:640px) { .media-partner-redesign .mplist { padding: 72px 0; } .media-partner-redesign .mplist-grid { grid-template-columns: 1fr; } }
+
+@media (max-width: 760px) {
+  .media-partner-redesign .hero h1.kh1 { font-size:clamp(40px,11.6vw,72px) }
+  .media-partner-redesign .hero .pill.big { text-align:center; line-height:1.45; border-radius:18px }
+  .media-partner-redesign :is(.kat,.skm,.frm,.dome) { padding-block:68px }
+  .media-partner-redesign .dhead { padding-inline:var(--pad) }
+  .media-partner-redesign .dhead h2 { font-size:clamp(36px,11vw,60px) }
+  .media-partner-redesign .dcount span { font-size:12px; letter-spacing:.1em }
+  .media-partner-redesign .domewrap { height:clamp(310px,56svh,440px); touch-action:pan-y pinch-zoom }
+  .media-partner-redesign .vcard { max-width:calc(100% - 32px); max-height:calc(100dvh - 36px); overflow-y:auto }
+  .media-partner-redesign .vcard .vx { width:44px; height:44px }
+  .media-partner-redesign :is(.katg,.kit,.xg,.g2) { grid-template-columns:minmax(0,1fr); gap:22px }
+  .media-partner-redesign .kt { gap:10px }
+  .media-partner-redesign .kt button { padding:16px; gap:12px; border-radius:20px; font-size:17px }
+  .media-partner-redesign .kt button.on { transform:none }
+  .media-partner-redesign .kt button b { font-size:32px }
+  .media-partner-redesign :is(.xc,.kp,.kit) { padding:22px; border-radius:24px; min-height:0 }
+  .media-partner-redesign .kp h3, .media-partner-redesign .kitt h3 { font-size:clamp(29px,8.5vw,46px) }
+  .media-partner-redesign .kp p { font-size:16px }
+  .media-partner-redesign .kp .cs { gap:6px }
+  .media-partner-redesign .kp .cs span { padding:7px 11px; font-size:13px }
+  .media-partner-redesign .kitv { height:180px }
+  .media-partner-redesign .sh { width:106px; height:142px; margin:-71px 0 0 -53px; padding:10px }
+  .media-partner-redesign .kit { margin-top:32px }
+  .media-partner-redesign .kit .btn { width:100% }
+}

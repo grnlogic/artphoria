@@ -296,3 +296,19 @@ html[data-theme="dark"] .pendaftaran-redesign .stc.pend { color:#ffc482 }
   .pendaftaran-redesign .btn.load .spn { display:none }
 }
 
+@media (max-width: 760px) {
+  .pendaftaran-redesign .flow { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .pendaftaran-redesign .flow li { line-height:1.35; font-size:13px; border-radius:18px; padding:9px; min-height:46px }
+  .pendaftaran-redesign .rgs h2 { font-size:clamp(38px,11vw,58px); margin-bottom:20px }
+  .pendaftaran-redesign .stp2 li { padding-block:6px; gap:12px }
+  .pendaftaran-redesign .blk legend { flex-wrap:wrap; row-gap:4px }
+  .pendaftaran-redesign .blk legend small { font-size:13px }
+  .pendaftaran-redesign .blk .evc { border-radius:20px; padding:16px }
+  .pendaftaran-redesign .evc img { width:min(26%,82px); max-height:66px; object-fit:contain; top:6px; right:10px }
+  .pendaftaran-redesign .blk .evc b { padding-right:0 }
+  .pendaftaran-redesign .evc .ck { margin-bottom:16px }
+  .pendaftaran-redesign .pf .rm { width:44px; height:44px }
+  .pendaftaran-redesign .schk .btn { width:100% }
+  .pendaftaran-redesign .tk .b { overflow-wrap:anywhere }
+}
+

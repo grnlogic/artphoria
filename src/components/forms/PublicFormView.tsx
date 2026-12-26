@@ -144,7 +144,7 @@ export function PublicFormView({
   // Layar Sukses Pengiriman
   if (isSuccess) {
     return (
-      <div className="w-full max-w-2xl mx-auto px-4 py-12 sm:py-20 animate-in fade-in zoom-in-95 duration-300">
+      <div className="w-full max-w-2xl max-md:[overflow-wrap:anywhere] mx-auto px-4 py-12 sm:py-20 animate-in fade-in zoom-in-95 duration-300">
         <div className="rounded-2xl border border-[#E2E0EC] bg-[#FBFBFE] p-8 sm:p-12 text-center shadow-sm">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 mb-6 border border-emerald-100">
             <CheckCircle2 className="h-8 w-8" />
@@ -178,7 +178,7 @@ export function PublicFormView({
   }
 
   return (
-    <div className="w-full max-w-2xl mx-auto px-4 py-8 sm:py-14">
+    <div className="w-full max-w-2xl max-md:[overflow-wrap:anywhere] mx-auto px-4 py-8 sm:py-14">
       {/* Kartu Header Formulir */}
       <div className="rounded-2xl border border-[#E2E0EC] bg-[#FBFBFE] p-6 sm:p-8 shadow-xs mb-6 relative overflow-hidden">
         {/* Aksen strip atas bernuansa Artphoria */}
@@ -214,9 +214,9 @@ export function PublicFormView({
         {/* Indikator Progres Pertanyaan Wajib */}
         {requiredQuestions.length > 0 && (
           <div className="mt-6 pt-5 border-t border-[#E2E0EC]/80">
-            <div className="flex items-center justify-between text-xs text-[#504E72] mb-2">
-              <span className="font-medium">
-                Kelengkapan Pertanyaan Wajib: <strong className="text-[#0F1533]">{completedRequiredCount}</strong> dari {requiredQuestions.length}
+            <div className="flex max-md:flex-wrap max-sm:gap-2 items-center justify-between text-xs text-[#504E72] mb-2">
+              <span className="font-medium max-sm:flex max-sm:flex-wrap max-sm:gap-x-1">
+                Kelengkapan Pertanyaan Wajib: <span className="whitespace-nowrap"><strong className="text-[#0F1533]">{completedRequiredCount}</strong> dari {requiredQuestions.length}</span>
               </span>
               <span className="font-semibold text-[#58428B]">{progressPercentage}%</span>
             </div>

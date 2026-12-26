@@ -90,3 +90,21 @@
 
 .kegiatan-redesign .prow:focus-visible{outline:3px solid var(--purple);outline-offset:4px}
 @media(max-width:700px){.kegiatan-redesign .hero h1.kh1{font-size:clamp(42px,11vw,70px)}.kegiatan-redesign .kh1 .row{white-space:normal}.kegiatan-redesign .kh{padding-top:120px}.kegiatan-redesign .part1,.kegiatan-redesign .part2{padding:90px 0}.kegiatan-redesign .bh h2{font-size:clamp(42px,11vw,68px)}.kegiatan-redesign .sc h3{font-size:clamp(48px,13vw,72px)}.kegiatan-redesign .sc dl>div{grid-template-columns:1fr;gap:2px}.kegiatan-redesign .prow h3{font-size:clamp(30px,9vw,54px)}.kegiatan-redesign .qlinks a{font-size:13px}.kegiatan-redesign .endcta{padding:90px 0}}
+
+@media (max-width: 760px) {
+  .kegiatan-redesign :is(.part1,.part2) { padding:68px 0 }
+  .kegiatan-redesign .bh { gap:18px; margin-bottom:28px }
+  .kegiatan-redesign .roman { font-size:68px }
+  .kegiatan-redesign .bh .sub, .kegiatan-redesign .pbi p { font-size:16px }
+  .kegiatan-redesign .sc { grid-template-columns:minmax(0,1fr); padding:22px; border-radius:24px; min-height:0; gap:24px; margin-bottom:24px; transform:none !important; --dim:0 !important }
+  .kegiatan-redesign .sc h3 { font-size:clamp(36px,11.4vw,62px) }
+  .kegiatan-redesign .sc :is(.scl,.scr,dd) { min-width:0; overflow-wrap:anywhere }
+  .kegiatan-redesign .sc :is(.stage,.booths) { height:clamp(228px,72vw,340px) }
+  .kegiatan-redesign .sc .posters { height:clamp(196px,62vw,350px) }
+  .kegiatan-redesign .prow header { grid-template-columns:minmax(0,1fr) 44px; gap:10px; padding:20px 2px }
+  .kegiatan-redesign .prow h3 { font-size:clamp(27px,8.2vw,44px); line-height:1.08 }
+  .kegiatan-redesign .prow:hover h3 { transform:none }
+  .kegiatan-redesign .prow:not(.on) .pb { transition:none }
+  .kegiatan-redesign .pbi { padding:0 2px; gap:14px }
+  .kegiatan-redesign .pbi p { padding-bottom:0 }
+}

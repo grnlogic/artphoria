@@ -50,16 +50,16 @@ export default function FormCodeLookupPage() {
       {/* Top Bar Navigasi Kembali */}
       <header className="relative z-10 border-b border-[#E2E0EC] bg-[#FBFBFE]/90 backdrop-blur-md">
         <div className="h-[3px] w-full artphoria-spectrum-bar" aria-hidden="true" />
-        <div className="mx-auto max-w-4xl py-3.5 px-4 sm:px-6 flex items-center justify-between">
+        <div className="mx-auto max-w-4xl py-3.5 px-4 sm:px-6 flex items-center justify-between max-sm:gap-2">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium text-[#504E72] hover:bg-[#543B8A]/10 hover:text-[#543B8A] transition-colors"
+            className="inline-flex items-center gap-2 rounded-full px-3 max-sm:px-1 max-sm:min-h-11 py-1.5 text-xs font-medium text-[#504E72] hover:bg-[#543B8A]/10 hover:text-[#543B8A] transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Kembali ke Website Artphoria</span>
           </Link>
 
-          <Link href="/" className="flex items-center gap-2">
+          <Link href="/" className="flex max-sm:shrink-0 items-center gap-2">
             <Image
               src="/logo-artphoria.jpg"
               alt="Logo Artphoria"
@@ -67,7 +67,7 @@ export default function FormCodeLookupPage() {
               height={28}
               className="h-7 w-7 object-contain rounded"
             />
-            <span className="text-xs font-bold tracking-tight text-[#543B8A]">Artphoria</span>
+            <span className="max-[390px]:sr-only text-xs font-bold tracking-tight text-[#543B8A]">Artphoria</span>
           </Link>
         </div>
       </header>
@@ -145,7 +145,7 @@ export default function FormCodeLookupPage() {
             </div>
 
             {/* Ajakan membaca materi website terlebih dahulu */}
-            <div className="pt-3 border-t border-[#E2E0EC] flex items-center justify-center gap-1.5 text-xs text-[#504E72]">
+            <div className="pt-3 border-t border-[#E2E0EC] flex max-sm:flex-wrap max-sm:text-center items-center justify-center gap-1.5 text-xs text-[#504E72]">
               <BookOpen className="h-3.5 w-3.5 text-[#3B9E9C]" />
               <span>Belum membaca materi festival?</span>
               <Link href="/kegiatan" className="font-semibold text-[#58428B] hover:underline decoration-[#E5477A]">

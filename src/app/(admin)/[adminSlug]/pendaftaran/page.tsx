@@ -68,9 +68,9 @@ async function TicketQueue({ params, searchParams }: Props) {
           </div>
         </li>)}
       </ul>
-      {pages > 1 && <nav className="flex justify-between gap-4 border-t pt-5 text-sm" aria-label="Halaman tiket">
+      {pages > 1 && <nav className="flex max-sm:flex-wrap justify-between gap-4 border-t pt-5 text-sm" aria-label="Halaman tiket">
         {page > 1 && <Link href={path + status + '&page=' + (page - 1)}>← Sebelumnya</Link>}
-        <span>Halaman {page} dari {pages}</span>
+        <span className="max-sm:order-first max-sm:basis-full">Halaman {page} dari {pages}</span>
         {page < pages && <Link href={path + status + '&page=' + (page + 1)}>Berikutnya →</Link>}
       </nav>}
     </main>

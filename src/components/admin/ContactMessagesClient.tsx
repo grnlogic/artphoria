@@ -281,7 +281,7 @@ export function ContactMessagesClient({
         <div
           role="tablist"
           aria-label="Filter status pesan"
-          className="inline-flex flex-wrap rounded-lg border border-[#E2E0EC] bg-[#F6F5FA] p-0.5 text-xs self-start lg:self-auto"
+          className="inline-flex flex-wrap max-sm:grid max-sm:w-full max-sm:grid-cols-2 max-sm:[&>button]:min-h-11 rounded-lg border border-[#E2E0EC] bg-[#F6F5FA] p-0.5 text-xs self-start lg:self-auto"
         >
           {(
             [
@@ -403,7 +403,7 @@ export function ContactMessagesClient({
 
           {/* Kolom Kanan: Detail Pesan Terpilih */}
           {selectedMessage && (
-            <div className="lg:col-span-5 rounded-xl border border-[#E2E0EC] bg-[#F6F5FA] p-5 sm:p-6 shadow-2xs sticky top-20">
+            <div className="lg:col-span-5 rounded-xl border border-[#E2E0EC] bg-[#F6F5FA] p-5 sm:p-6 shadow-2xs md:sticky md:top-20 max-md:min-w-0 max-md:[overflow-wrap:anywhere]">
               <div className="flex items-start justify-between gap-3 border-b border-[#E2E0EC] pb-4">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2 mb-1.5">
@@ -422,7 +422,7 @@ export function ContactMessagesClient({
                 </div>
               </div>
 
-              <div className="mt-3 flex items-center gap-1.5 text-[11px] text-[#504E72]">
+              <div className="mt-3 flex max-md:flex-wrap items-center gap-1.5 text-[11px] text-[#504E72]">
                 <Clock className="h-3.5 w-3.5 text-[#717295]" aria-hidden="true" />
                 <span>Dikirim {formatJakartaDateTime(new Date(selectedMessage.createdAt))}</span>
               </div>

@@ -718,3 +718,13 @@
   .sponsorship-redesign .end-stroke { transition: none; }
 }
 
+@media (max-width: 760px) {
+  .sponsorship-redesign .sp-status .status-pill { border-radius:18px; line-height:1.45 }
+  .sponsorship-redesign :is(.skema-grid,.exp-grid,.g2) { grid-template-columns:minmax(0,1fr); gap:24px }
+  .sponsorship-redesign .skema-tab { grid-template-columns:32px minmax(0,1fr) 16px; gap:10px; padding:16px }
+  .sponsorship-redesign .skema-tab .st-num { font-size:30px }
+  .sponsorship-redesign .skema-stage { min-height:0 }
+  .sponsorship-redesign .prop-btns .btn { width:100%; padding-inline:14px }
+  .sponsorship-redesign .endcta .end-title { font-size:clamp(35px,11.6vw,70px); max-width:100%; line-height:1.08 }
+}
+
