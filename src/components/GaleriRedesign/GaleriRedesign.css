@@ -85,3 +85,15 @@ html[data-theme="dark"] .galeri-redesign .lg img.word { filter: brightness(2.1) 
   .galeri-redesign .scrub .w { opacity: 1; }
   .galeri-redesign .dept mark { background-size: 100% 100%; }
 }
+
+@media (max-width: 760px) {
+  .galeri-redesign :is(.idv,.bts,.arsip) { padding-block:68px }
+  .galeri-redesign .idg, .galeri-redesign .prc { grid-template-columns:minmax(0,1fr); gap:28px }
+  .galeri-redesign .pol { width:min(94%,420px); padding:12px 12px 16px }
+  .galeri-redesign .pol figcaption { padding-top:12px; font-size:17px; line-height:1.4 }
+  .galeri-redesign .polys { gap:46px }
+  .galeri-redesign .arsip h2 { margin:20px 0 32px; font-size:clamp(36px,10vw,62px) }
+  .galeri-redesign .arsip .hall { aspect-ratio:auto; min-height:320px }
+  .galeri-redesign .slots { grid-template-columns:1fr; gap:10px; inset:6% 7% }
+  .galeri-redesign .slot { font-size:14px; padding:8px }
+}

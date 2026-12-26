@@ -10,7 +10,7 @@ import { TicketLookup } from './TicketLookup';
 import '../LandingRedesign/LandingRedesign.css';
 import './PendaftaranRedesign.css';
 
-export function PendaftaranRedesign({ hasQris }: { hasQris: boolean }) {
+export function PendaftaranRedesign() {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -146,7 +146,7 @@ export function PendaftaranRedesign({ hasQris }: { hasQris: boolean }) {
   return (
     <div ref={rootRef} className="landing-redesign pendaftaran-redesign">
       <div dangerouslySetInnerHTML={{ __html: registrationHeader }} />
-      <RegistrationForm hasQris={hasQris} />
+      <RegistrationForm />
       <TicketLookup />
       <div dangerouslySetInnerHTML={{ __html: registrationFooter }} />
     </div>

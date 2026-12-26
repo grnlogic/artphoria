@@ -20,6 +20,8 @@ const partners = [
   ['BEM UMBANDUNG', '#1d66b0', 'bem-umbandung.jpg'],
   ['HIMA PSIKOLOGI UNIVERSITAS BHAKTI KENCANA', '#5c2d91', 'hima-psikologi-universitas-bhakti-kencana.jpg'],
   ['MPK SMAN 1 Baleendah', '#6798c9', 'mpk-sman-1-baleendah.png'],
+  ['SMAN 20 BANDUNG', '#00a0e3', 'sman-20-bandung.png'],
+  ['SMAN 27 BANDUNG', '#003f8c', 'sman-27-bandung.png'],
 ] as const;
 
 const categories = [
@@ -118,6 +120,38 @@ export function MediaPartnerRedesign() {
     };
     on(closeButton, 'click', closeViewer);
     on(one('.vback'), 'click', closeViewer);
+
+    const listGrid = one<HTMLUListElement>('#mplist-grid');
+    const listTotal = one<HTMLElement>('#mplist-total');
+    if (listTotal) listTotal.textContent = `${partners.length} Mitra Terkonfirmasi`;
+    if (listGrid) {
+      partners.forEach((partner, index) => {
+        const item = document.createElement('li');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'mplist-item';
+        button.style.setProperty('--c', partner[1]);
+        button.setAttribute('aria-label', `Lihat logo ${partner[0]}`);
+        const num = document.createElement('span');
+        num.className = 'mplist-num';
+        num.textContent = String(index + 1).padStart(2, '0');
+        const dot = document.createElement('span');
+        dot.className = 'mplist-dot';
+        dot.setAttribute('aria-hidden', 'true');
+        const name = document.createElement('span');
+        name.className = 'mplist-name';
+        name.textContent = partner[0];
+        const arrow = document.createElement('span');
+        arrow.className = 'mplist-arr';
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '↗';
+        button.append(num, dot, name, arrow);
+        on(button, 'click', () => openViewer(index, button));
+        item.append(button);
+        listGrid.append(item);
+      });
+      cleanup.push(() => listGrid.replaceChildren());
+    }
     on(window, 'keydown', event => {
       const key = (event as KeyboardEvent).key;
       if (key === 'Escape') closeViewer();

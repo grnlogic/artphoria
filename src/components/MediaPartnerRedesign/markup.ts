@@ -41,6 +41,20 @@ export const mediaPartnerMarkup = `
   <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Logo media partner" aria-hidden="true"><div class="vback"></div><div class="vcard" id="vcard"><button class="vx" id="vx" aria-label="Tutup">✕</button><div class="vmono" id="vmono"></div><h3 id="vname"></h3></div></div>
 </section>
 
+<section class="mplist" id="daftar-mitra" aria-labelledby="daftar-mitra-title">
+  <div class="wrap">
+    <div class="sec-h mplist-head">
+      <div>
+        <div class="eyebrow"><i></i>Daftar Lengkap</div>
+        <h2 class="disp" id="daftar-mitra-title">Daftar Media Partner</h2>
+        <p class="sub">Seluruh mitra publikasi resmi yang berkolaborasi bersama Artphoria. Klik nama mitra untuk melihat logonya.</p>
+      </div>
+      <span class="mplist-total" id="mplist-total"></span>
+    </div>
+    <ul class="mplist-grid" id="mplist-grid"></ul>
+  </div>
+</section>
+
 <section class="kat" id="kategori">
   <div class="wrap">
     <div class="sec-h"><div><span class="no">1</span><div class="eyebrow">Kategori</div><h2 class="disp">Kategori Media<br>yang Terbuka</h2></div><span class="hint" style="margin:0">Pilih kategori →</span></div>

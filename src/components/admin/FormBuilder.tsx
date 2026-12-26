@@ -314,11 +314,11 @@ export function FormBuilder({
   return (
     <div className="space-y-6">
       {/* Header Sticky Action Bar */}
-      <div className="sticky top-16 z-20 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-3.5 bg-[#FBFBFE]/95 backdrop-blur-md border-b border-[#E2E0EC] flex flex-wrap items-center justify-between gap-3 shadow-2xs">
+      <div className="md:sticky md:top-16 z-20 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 py-3.5 bg-[#FBFBFE]/95 backdrop-blur-md border-b border-[#E2E0EC] flex flex-wrap items-center justify-between gap-3 shadow-2xs">
         <div className="flex items-center gap-3 min-w-0">
           <div className="flex flex-col min-w-0">
-            <div className="flex items-center gap-2">
-              <h1 className="text-base font-bold text-[#0F1533] truncate max-w-xs sm:max-w-md">
+            <div className="flex max-md:flex-wrap items-center gap-2">
+              <h1 className="text-base font-bold text-[#0F1533] md:truncate max-md:basis-full max-md:[overflow-wrap:anywhere] max-w-xs sm:max-w-md">
                 {judul || 'Formulir Tanpa Judul'}
               </h1>
               <FormStatusBadge status={status} />
@@ -341,7 +341,7 @@ export function FormBuilder({
         </div>
 
         {/* Tab switcher untuk mobile / layar kecil */}
-        <div className="flex lg:hidden items-center rounded-lg border border-[#E2E0EC] bg-[#F6F5FA] p-0.5 text-xs">
+        <div className="flex lg:hidden max-md:[&>button]:min-h-10 items-center rounded-lg border border-[#E2E0EC] bg-[#F6F5FA] p-0.5 text-xs">
           <button
             type="button"
             onClick={() => setActiveTab('editor')}
@@ -367,7 +367,7 @@ export function FormBuilder({
         </div>
 
         {/* Tombol Simpan & Tautan */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex max-md:flex-wrap max-md:[&>*]:min-h-11 items-center gap-2.5">
           <Link
             href={`/${adminSlug}/forms/${formId}/responses`}
             title="Lihat Data Respons & Analisis Jawaban"
@@ -633,7 +633,7 @@ export function FormBuilder({
 
           {/* 2. Daftar Kartu Editor Pertanyaan */}
           <div className="space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex max-sm:flex-col max-sm:items-start max-sm:gap-3 items-center justify-between">
               <div>
                 <h3 className="text-sm font-bold text-[#0F1533]">
                   Daftar Pertanyaan ({questions.length})
@@ -671,7 +671,7 @@ export function FormBuilder({
                     }`}
                   >
                     {/* Header Kartu Pertanyaan */}
-                    <div className="flex items-center justify-between gap-2 border-b border-[#E2E0EC] pb-3 mb-4">
+                    <div className="flex max-md:flex-wrap items-center justify-between gap-2 border-b border-[#E2E0EC] pb-3 mb-4">
                       <div className="flex items-center gap-2">
                         <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[#F3E8FF] font-mono text-xs font-bold text-[#58428B]">
                           {qIndex + 1}
@@ -682,7 +682,7 @@ export function FormBuilder({
                       </div>
 
                       {/* Tool bar pertanyaan */}
-                      <div className="flex items-center gap-1">
+                      <div className="flex max-md:[&>button]:size-10 items-center gap-1">
                         <button
                           type="button"
                           title="Naikkan urutan"
@@ -789,7 +789,7 @@ export function FormBuilder({
 
                       return (
                         <div className="mt-4 rounded-xl border border-[#E2E0EC] bg-[#F6F5FA] p-3.5 space-y-2.5">
-                          <div className="flex items-center justify-between">
+                          <div className="flex max-md:flex-wrap max-sm:gap-2 items-center justify-between">
                             <span className="text-xs font-semibold text-[#0F1533]">
                               Daftar Pilihan Jawaban ({options.length})
                             </span>
@@ -965,10 +965,10 @@ export function FormBuilder({
         <div
           className={`lg:col-span-5 ${
             activeTab === 'editor' ? 'hidden lg:block' : 'block'
-          } sticky top-36`}
+          } md:sticky md:top-36`}
         >
           <div className="rounded-2xl border border-[#E2E0EC] bg-[#F6F5FA] p-5 sm:p-6 shadow-sm">
-            <div className="flex items-center justify-between border-b border-[#E2E0EC] pb-3 mb-5">
+            <div className="flex max-md:flex-wrap max-sm:gap-2 items-center justify-between border-b border-[#E2E0EC] pb-3 mb-5">
               <div className="flex items-center gap-2 text-[#58428B]">
                 <Eye className="h-4 w-4" />
                 <span className="text-xs font-bold uppercase tracking-wider">

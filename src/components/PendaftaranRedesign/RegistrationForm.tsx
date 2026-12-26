@@ -2,29 +2,43 @@ import Image from 'next/image';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import type { ActionResponse } from '@/lib/actions/forms';
 import {
-  eventLabel, events, participantEmail, participantName, proofError, proofTypes, rupiah, ticketEvent, type TicketReceipt,
+  eventLabel, events, participantEmail, participantName, paymentsFor, proofError, proofTypes,
+  rupiah, ticketEvent, type SelectedEvent, type TicketReceipt,
 } from '@/lib/validations/registration';
 import { paintSplash } from '../LandingRedesign/paint';
 
 const steps = [
   ['Data diri', 'Nama lengkap & email'],
   ['Pilih acara', 'Satu atau lebih'],
-  ['Bukti pembayaran', 'Satu bukti untuk semua acara'],
+  ['Bukti pembayaran', 'Satu bukti per QRIS'],
   ['Menunggu pengecekan', 'Status diperbarui admin'],
 ];
 
-type SelectedEvent = (typeof ticketEvent.options)[number];
+type Payment = ReturnType<typeof paymentsFor>[number];
+type Proofs = Partial<Record<Payment['id'], File | null>>;
 
-function ProofField({ selected, file, onChange }: {
-  selected: SelectedEvent[];
+const paymentNotes: Record<SelectedEvent, string> = {
+  TALKSHOW: 'Khusus untuk pembayaran tiket Talkshow.',
+  MUSICAL_DRAMA: 'Untuk pembayaran tiket pagelaran Musical Drama.',
+  POSTER: 'Untuk biaya pendaftaran Lomba Poster.',
+};
+
+function ProofField({ payment, file, attempted, onChange }: {
+  payment: Payment;
   file: File | null;
+  attempted: boolean;
   onChange: (file: File | null) => void;
 }) {
   const input = useRef<HTMLInputElement>(null);
   const preview = useRef<HTMLSpanElement>(null);
   const [error, setError] = useState('');
   const [dragging, setDragging] = useState(false);
-  const single = selected.length === 1 ? selected[0] : null;
+  const single = payment.items.length === 1 ? payment.items[0] : null;
+  const label = payment.title;
+  const detailsId = payment.field + '-details';
+  const errorId = payment.field + '-error';
+  const message = error || (attempted && !file ? 'Unggah bukti pembayaran ' + label + '.' : '');
+
   useEffect(() => {
     const icon = preview.current;
     if (!icon || !file?.type.startsWith('image/')) return;
@@ -37,9 +51,9 @@ function ProofField({ selected, file, onChange }: {
   }, [file]);
 
   function choose(next: File | null) {
-    const message = next ? proofError(next) : '';
-    setError(message);
-    onChange(message ? null : next);
+    const fileError = next ? proofError(next) : '';
+    setError(fileError);
+    onChange(fileError ? null : next);
     if (input.current) input.current.value = '';
   }
 
@@ -56,26 +70,26 @@ function ProofField({ selected, file, onChange }: {
           setError('Pilih satu berkas bukti pembayaran saja.');
         }
       }}>
-      <input ref={input} type="file" name="proof" accept={proofTypes.join(',')} aria-label="Unggah bukti pembayaran"
-        aria-describedby="proof-details" aria-invalid={!!error}
+      <input ref={input} type="file" name={payment.field} accept={proofTypes.join(',')} aria-label={'Unggah bukti pembayaran ' + label}
+        aria-describedby={message ? detailsId + ' ' + errorId : detailsId} aria-invalid={!!message}
         onChange={e => { if (e.target.files?.length) choose(e.target.files[0]); }} />
       <span className="ic" aria-hidden="true" ref={preview}>{file ? file.type === 'application/pdf' && 'PDF' : '⬆'}</span>
-      <div className="tx" id="proof-details" aria-live="polite">
-        <span className="tag">{single ? eventLabel(single) : 'Satu bukti untuk ' + selected.length + ' acara'}</span>
+      <div className="tx" id={detailsId} aria-live="polite">
+        <span className="tag">{label} · {rupiah(payment.amount)}</span>
         <b>{file?.name || 'Unggah bukti pembayaran'}</b>
         <small>{file ? Math.ceil(file.size / 1024) + ' KB · berhasil dipilih' : 'Seret berkas ke sini atau klik · JPG, PNG, atau PDF (maks. 5 MB)'}</small>
       </div>
-      {file && <button type="button" className="rm" aria-label="Hapus bukti pembayaran"
+      {file && <button type="button" className="rm" aria-label={'Hapus bukti pembayaran ' + label}
         onClick={() => { choose(null); input.current?.focus(); }}>✕</button>}
       <i className="up" />
     </div>
-    {error && <p className="er on" role="alert">{error}</p>}
+    {message && <p className="er on" id={errorId} role="alert">{message}</p>}
   </div>;
 }
 
 function scrollToField(target: HTMLElement) {
   target.focus({ preventScroll: true });
-  const section = target.closest('fieldset') || target;
+  const section = target.closest<HTMLElement>('.pf, fieldset') || target;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduced && section !== target) {
     section.classList.remove('shake');
@@ -85,21 +99,23 @@ function scrollToField(target: HTMLElement) {
   section.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' });
 }
 
-export function RegistrationForm({ hasQris }: { hasQris: boolean }) {
+export function RegistrationForm() {
   const [nama, setNama] = useState('');
   const [email, setEmail] = useState('');
   const [selected, setSelected] = useState<SelectedEvent[]>([]);
-  const [proof, setProof] = useState<File | null>(null);
+  const [proofs, setProofs] = useState<Proofs>({});
   const [attempted, setAttempted] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [tickets, setTickets] = useState<TicketReceipt[]>([]);
   const card = useRef<HTMLDivElement>(null);
-  const total = selected.reduce((sum, key) => sum + events[key].price, 0);
+  const payments = paymentsFor(selected);
+  const total = payments.reduce((sum, payment) => sum + payment.amount, 0);
+  const proofsReady = payments.length > 0 && payments.every(payment => proofs[payment.id]);
   const validName = participantName.safeParse(nama).success;
   const validEmail = participantEmail.safeParse(email).success;
   const done = tickets.length > 0;
-  const complete = [validName && validEmail, !!selected.length, done || !!proof];
+  const complete = [validName && validEmail, !!selected.length, done || proofsReady];
   const count = complete.filter(Boolean).length;
   const current = done ? 3 : complete.indexOf(false);
 
@@ -120,8 +136,8 @@ export function RegistrationForm({ hasQris }: { hasQris: boolean }) {
     if (busy) return;
     setAttempted(true);
     setError('');
-    const invalid = !validName ? '#nm' : !validEmail ? '#em' : !selected.length ? '.evc input' : '.pf input';
-    if (count < 3 || !proof) {
+    if (count < 3) {
+      const invalid = !validName ? '#nm' : !validEmail ? '#em' : !selected.length ? '.evc input' : '.pf:not(.has) input';
       const field = e.currentTarget.querySelector<HTMLElement>(invalid);
       if (field) scrollToField(field);
       return;
@@ -130,14 +146,17 @@ export function RegistrationForm({ hasQris }: { hasQris: boolean }) {
     data.set('nama', nama);
     data.set('email', email);
     for (const key of selected) data.append('events', key);
-    data.set('proof', proof);
+    for (const payment of payments) {
+      const proof = proofs[payment.id];
+      if (proof) data.set(payment.field, proof);
+    }
     setBusy(true);
     try {
       const response = await fetch('/api/pendaftaran', { method: 'POST', body: data });
       const result: ActionResponse<TicketReceipt[]> = await response.json();
       if (response.ok && result.success && result.data?.length) {
         setTickets(result.data);
-        setProof(null);
+        setProofs({});
       } else setError(result.error || 'Pendaftaran belum tersimpan. Coba lagi.');
     } catch {
       setError('Koneksi terputus. Cek status tiket sebelum mengirim ulang.');
@@ -150,7 +169,7 @@ export function RegistrationForm({ hasQris }: { hasQris: boolean }) {
     setNama('');
     setEmail('');
     setSelected([]);
-    setProof(null);
+    setProofs({});
     setError('');
     setTickets([]);
     setAttempted(false);
@@ -213,7 +232,7 @@ export function RegistrationForm({ hasQris }: { hasQris: boolean }) {
                   onChange={e => {
                     const next = e.target.checked ? [...selected, key] : selected.filter(item => item !== key);
                     setSelected(next);
-                    if (!next.length) setProof(null);
+                    setProofs(current => ({ ...current, [item.qris]: null }));
                   }} />
                 <span className="ck" />
                 <Image src={'/landing-redesign/' + item.blob + '.webp'} alt="" unoptimized width={140} height={120} />
@@ -227,25 +246,43 @@ export function RegistrationForm({ hasQris }: { hasQris: boolean }) {
           </fieldset>
           <fieldset className="blk" disabled={busy}>
             <legend><b>03</b>Bukti pembayaran</legend>
-            <div className="pay">
-              {hasQris ? <Image src="/qris.png" alt="Kode QRIS pembayaran Artphoria" width={360} height={360} unoptimized />
-                : <span className="qris-slot" aria-hidden="true">QRIS</span>}
-              <div>
-                <b role="status">{selected.length ? 'Total biaya ' + rupiah(total) : 'Informasi pembayaran'}</b>
-                {selected.length > 1 && <p>Bayar seluruh acara dalam satu transaksi, lalu unggah satu bukti pembayaran.</p>}
-                <p>{hasQris ? 'Pindai QRIS dan masukkan total biaya yang tertera.' : 'Kode QRIS akan ditampilkan di sini oleh panitia.'}</p>
-              </div>
+            <div className="pay" role="status">
+              <b>{payments.length ? 'Total biaya ' + rupiah(total) : 'Informasi pembayaran'}</b>
+              <p>{!payments.length ? 'Pilih acara untuk melihat nominal yang perlu dibayar pada tiap QRIS.'
+                : payments.length > 1 ? 'Bayar dalam dua transaksi sesuai nominal di bawah. Unggah satu bukti untuk setiap QRIS.'
+                : 'Pindai QRIS di bawah dan bayar sesuai nominal yang tertera. Unggah satu bukti pembayaran.'}</p>
             </div>
-            <div className="proofs">
-              {!selected.length ? <p className="empty">Pilih acara untuk mengunggah bukti pembayaran.</p>
-                : <ProofField selected={selected} file={proof} onChange={file => {
-                  setProof(file);
-                  setError('');
-                }} />}
-            </div>
-            <p className={'er' + (attempted && complete[1] && !complete[2] ? ' on' : '')} role="alert">
-              {attempted && complete[1] && !complete[2] && 'Unggah satu bukti pembayaran sesuai total biaya.'}
-            </p>
+            {(payments.length ? payments : paymentsFor(ticketEvent.options)).map(payment =>
+              <section className="qris-payment" key={payment.id} aria-labelledby={'qris-' + payment.id}>
+                <div className="qris-info">
+                  <div className="qris-title">
+                    <h3 id={'qris-' + payment.id}>{payment.title}</h3>
+                    {payments.length > 0 && <strong>Bayar {rupiah(payment.amount)}</strong>}
+                  </div>
+                  <a className="qris-image" href={payment.image} target="_blank" rel="noopener noreferrer"
+                    aria-label={'Perbesar QRIS ' + payment.title + ' di tab baru'}>
+                    <Image src={payment.image} alt={'QRIS ' + payment.merchant}
+                      width={payment.width} height={1600} unoptimized />
+                  </a>
+                  <div className="qris-details">
+                    <p>{payment.items.length === 1 ? paymentNotes[payment.items[0]]
+                      : payments.length ? 'Bayar Lomba Poster dan pagelaran Musical Drama dalam satu transaksi.'
+                      : 'Untuk Lomba Poster dan pagelaran Musical Drama.'}</p>
+                    <p className="qris-recipient">Nama penerima<b>{payment.merchant}</b></p>
+                    <div className="qris-links">
+                      <a href={payment.image} target="_blank" rel="noopener noreferrer"
+                        aria-label={'Perbesar QRIS ' + payment.title}>Perbesar ↗</a>
+                      <a href={payment.image} download aria-label={'Unduh QRIS ' + payment.title}>Unduh QRIS ↓</a>
+                    </div>
+                  </div>
+                </div>
+                {payments.length > 0 && <ProofField key={payment.amount} payment={payment} attempted={attempted}
+                  file={proofs[payment.id] ?? null}
+                  onChange={file => {
+                    setProofs(current => ({ ...current, [payment.id]: file }));
+                    setError('');
+                  }} />}
+              </section>)}
           </fieldset>
           {error && <p role="alert" className="er on">{error} <a href="#status" className="ulink">Cek status tiket</a></p>}
           <button className={'btn solid sub' + (busy ? ' load' : '')} data-mag="" type="submit" disabled={busy}>

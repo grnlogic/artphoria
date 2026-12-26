@@ -63,6 +63,7 @@ export function AboutRedesign() {
     cleanup.push(mountWordReveal(scrubs, reduced));
 
     const pillars = all<HTMLButtonElement>('.pil');
+    const mobile = matchMedia('(max-width: 760px)');
     let pillarIndex = 0, pillarHover = false, pillarTime = performance.now();
     const setPillar = (index: number) => {
       pillarIndex = index;
@@ -70,9 +71,19 @@ export function AboutRedesign() {
     };
     setPillar(0);
     pillars.forEach((pillar, i) => {
-      on(pillar, 'mouseenter', () => { pillarHover = true; setPillar(i); });
-      on(pillar, 'focus', () => { pillarHover = true; setPillar(i); });
-      on(pillar, 'click', () => setPillar(i));
+      const preview = () => {
+        if (mobile.matches) return;
+        pillarHover = true;
+        setPillar(i);
+      };
+      on(pillar, 'mouseenter', preview);
+      on(pillar, 'focus', preview);
+      on(pillar, 'click', () => {
+        setPillar(i);
+        if (mobile.matches && pillar.getBoundingClientRect().top < 76) {
+          pillar.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
+        }
+      });
     });
     on(one('#pils'), 'mouseleave', () => { pillarHover = false; pillarTime = performance.now(); });
     on(one('#pils'), 'focusout', () => { pillarHover = false; pillarTime = performance.now(); });
@@ -207,7 +218,7 @@ export function AboutRedesign() {
         const r = misi.getBoundingClientRect();
         if (r.bottom > 0 && r.top < vh) { const p = clamp(-r.top / Math.max(1, r.height - vh)); track.style.transform = `translateX(${-p * distance}px)`; const fill = one<HTMLElement>('#mpf'); if (fill) fill.style.transform = `scaleX(${p})`; }
       }
-      if (!reduced && !pillarHover && now - pillarTime > 3200 && pillars.length) { pillarTime = now; setPillar((pillarIndex + 1) % pillars.length); }
+      if (!mobile.matches && !reduced && !pillarHover && now - pillarTime > 3200 && pillars.length) { pillarTime = now; setPillar((pillarIndex + 1) % pillars.length); }
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);

@@ -48,6 +48,7 @@ export function KegiatanRedesign() {
     on(one('#totop'), 'click', () => scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' }));
 
     const rows = all<HTMLElement>('.prow');
+    const mobile = matchMedia('(max-width: 760px)');
     let rowIndex = 0, rowHover = false, rowTime = performance.now();
     const setRow = (index: number) => {
       rowIndex = index;
@@ -58,12 +59,24 @@ export function KegiatanRedesign() {
     };
     setRow(0);
     rows.forEach((row, i) => {
-      on(row, 'mouseenter', () => { rowHover = true; setRow(i); });
-      on(row, 'focus', () => { rowHover = true; setRow(i); });
-      on(row, 'click', () => setRow(i));
+      const preview = () => {
+        if (mobile.matches) return;
+        rowHover = true;
+        setRow(i);
+      };
+      const openRow = () => {
+        setRow(i);
+        // Closing the previous panel can lift this heading behind the floating menu.
+        if (mobile.matches && row.getBoundingClientRect().top < 76) {
+          row.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth' });
+        }
+      };
+      on(row, 'mouseenter', preview);
+      on(row, 'focus', preview);
+      on(row, 'click', openRow);
       on(row, 'keydown', event => {
         const key = (event as KeyboardEvent).key;
-        if (key === 'Enter' || key === ' ') { event.preventDefault(); setRow(i); }
+        if (key === 'Enter' || key === ' ') { event.preventDefault(); openRow(); }
       });
     });
     on(one('#prows'), 'mouseleave', () => { rowHover = false; rowTime = performance.now(); });
@@ -152,7 +165,7 @@ export function KegiatanRedesign() {
         boothTiles.forEach(tile => tile.style.setProperty('--h', `${height}px`));
       }
       if (spot) { spotX = lerp(spotX, targetX, .14); spotY = lerp(spotY, targetY, .14); spot.style.setProperty('--sx', `${spotX * 100}%`); spot.style.setProperty('--sy', `${spotY * 100}%`); }
-      if (!reduced && !rowHover && now - rowTime > 3400 && rows.length) { rowTime = now; setRow((rowIndex + 1) % rows.length); }
+      if (!mobile.matches && !reduced && !rowHover && now - rowTime > 3400 && rows.length) { rowTime = now; setRow((rowIndex + 1) % rows.length); }
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);

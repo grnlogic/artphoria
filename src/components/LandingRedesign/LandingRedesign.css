@@ -251,3 +251,105 @@ html[data-theme="dark"] .landing-redesign .asm img.word{filter:brightness(2.1) s
 .landing-redesign nav.top:has(.links.open, .nav-dd.open) { transform: translate(-50%, 0) !important; }
 @media (max-width: 600px) { .landing-redesign nav.top > .btn.pill { display: none; } }
 @media (prefers-reduced-motion: reduce) { .landing-redesign .marq .row, .landing-redesign #spinsvg { animation: none; } .landing-redesign .reveal, .landing-redesign .step { opacity: 1; transform: none; } .landing-redesign .ln > span { transform: none; } }
+
+@media (max-width: 760px) {
+  .landing-redesign { --pad:clamp(16px,5vw,28px); position:relative; font-size:16px }
+  .landing-redesign nav.top { top:10px; width:calc(100% - 24px); gap:6px; padding:5px 6px 5px 12px; background:var(--bg) }
+  .landing-redesign nav .brand { min-width:0; gap:7px; padding:0; font-size:14px }
+  .landing-redesign nav .brand img { height:26px }
+  .landing-redesign nav.top :is(.tg,.menu-toggle) { width:44px; height:44px }
+  .landing-redesign nav.top .menu-toggle { padding:12px }
+  .landing-redesign nav.top .links.open { max-height:min(72dvh,calc(100dvh - 92px)); overscroll-behavior:contain }
+  .landing-redesign nav.top .links.open :is(a,.nav-dd-btn) { min-height:44px; white-space:normal }
+  .landing-redesign :is(section[id],article[id],.pil,:target,:focus-visible) { scroll-margin-top:84px }
+  .landing-redesign [data-mag] { transform:none !important }
+
+  .public-site .landing-redesign .hero { padding:100px 0 60px; min-height:auto }
+  .landing-redesign .hero .crumb { flex-wrap:wrap; gap:5px 8px; font-size:13px; line-height:1.45 }
+  .landing-redesign .eyebrow { font-size:11px; line-height:1.55; letter-spacing:.14em }
+  .landing-redesign .eyebrow i { flex:none }
+  .landing-redesign .hero h1 { transform:none !important; line-height:1.02 }
+  .landing-redesign .hero h1 .row { white-space:normal; text-wrap:balance }
+  .landing-redesign .hero h1 .ln { max-width:100%; margin-right:0 }
+  .landing-redesign .hero h1 .ln > span { max-width:100%; text-wrap:balance }
+  .landing-redesign .hero .lead { font-size:16px !important; line-height:1.65; margin-top:20px !important }
+  .landing-redesign .hero .cta { gap:14px; align-items:center }
+  .landing-redesign .hero .hb { display:none }
+  .landing-redesign .hero .aurora { inset:-3% -10% 0 }
+  .landing-redesign .hero .aurora i { top:0 }
+  .landing-redesign .hero .qlinks { gap:8px; margin-top:24px }
+  .landing-redesign .hero .qlinks a { padding:8px 14px 8px 9px; min-height:46px; line-height:1.35 }
+  .landing-redesign .hero .qlinks a b { flex:none }
+  .landing-redesign :is(.btn,.chip,.sw button) { max-width:100%; min-height:44px; line-height:1.35 }
+  .landing-redesign .btn { justify-content:center; text-align:center; padding:14px 18px }
+  .landing-redesign .arrow { flex:none }
+  .landing-redesign :is(.g,.g2,.grid,.sec-h,.cta2) > * { min-width:0 }
+  .landing-redesign :is(h2,h3).disp { line-height:1.02; text-wrap:balance }
+  .public-site .landing-redesign .endcta { padding-block:68px }
+  .landing-redesign .endcta h2.disp { font-size:clamp(36px,11.6vw,72px); max-width:100%; line-height:1.09 }
+  .landing-redesign .frm :is(.fc,.rc,.fl,.fc > *) { min-width:0 }
+  .landing-redesign .frm .fl { display:flex; flex-direction:column }
+  .landing-redesign .frm .fl > span { position:static; order:-1; font-size:14px; font-weight:600; line-height:1.5; letter-spacing:normal; text-transform:none }
+  .landing-redesign .frm .fl :is(input,textarea) { font-size:16px; padding:10px 4px }
+  .landing-redesign .frm .rc span { display:flex; align-items:center; min-height:44px; line-height:1.4; padding:10px 14px; border-radius:18px }
+  .landing-redesign .frm .fc .btn { width:100% }
+  .landing-redesign .cta2 { gap:12px; flex-wrap:wrap }
+  .landing-redesign footer.ft { padding:42px 0 calc(24px + env(safe-area-inset-bottom)) }
+  .landing-redesign .ft .cols { gap:28px }
+  .landing-redesign .ft h4 { margin-bottom:10px }
+  .landing-redesign .ft ul { gap:4px }
+  .landing-redesign .ft li a { display:inline-flex; align-items:center; min-height:36px }
+  .landing-redesign .ft .base { gap:6px; padding-right:54px; margin-top:24px }
+  .landing-redesign .totop { position:absolute; width:44px; height:44px; right:var(--pad); bottom:calc(26px + env(safe-area-inset-bottom)) }
+
+  .landing-redesign .hero .grid { grid-template-columns:minmax(0,1fr); gap:32px }
+  .landing-redesign .hero .grid h1 { font-size:clamp(72px,22vw,120px); line-height:.96 }
+  .landing-redesign .hero .grid h1 .mid { margin:.12em 0 .16em }
+  .landing-redesign .hero:has(.catalog) .aurora + .hb { display:block; top:20% !important; left:73% !important; width:20% !important; transform:none !important }
+  .landing-redesign .catalog { padding:18px; border-radius:20px; transform:none !important }
+  .landing-redesign .catalog header { gap:10px }
+  .landing-redesign .catalog dl > div { gap:12px; font-size:14px }
+  .landing-redesign .catalog dd { max-width:64%; overflow-wrap:anywhere }
+  .landing-redesign .marq { padding:34px 0 }
+  .landing-redesign .marq span { font-size:clamp(44px,12vw,76px) }
+  .landing-redesign .marq img { height:42px }
+  .landing-redesign :is(.cur,.prog,.id,.tl) { padding:68px 0 }
+  .landing-redesign :is(.cur,.id) .g { gap:28px; grid-template-columns:minmax(0,1fr) }
+  .landing-redesign .cur .txt p { font-size:clamp(19px,5vw,23px); line-height:1.5 }
+  .landing-redesign .sec-h { gap:18px; margin-bottom:26px }
+  .landing-redesign :is(.sec-h,.cur,.part,.id) h2 { font-size:clamp(36px,10.8vw,60px) }
+  .landing-redesign .chips { gap:8px; margin-bottom:20px }
+  .landing-redesign .chip { padding:9px 13px; font-size:14px }
+  .landing-redesign .cards { gap:16px; grid-template-columns:minmax(0,1fr) }
+  .landing-redesign .cards .pc { min-height:0; padding:22px; border-radius:24px; transform:none !important }
+  .landing-redesign .pc .tag { flex-wrap:wrap; gap:5px 8px; font-size:11px; letter-spacing:.12em }
+  .landing-redesign .pc .tag em { flex-basis:100%; padding-left:17px }
+  .landing-redesign .cards .pc h3 { font-size:clamp(35px,10.5vw,52px); line-height:1.05 }
+  .landing-redesign .pc.big:not(.sm) h3 { font-size:clamp(49px,14vw,70px) }
+  .landing-redesign .cards .pc .art { position:static; margin:18px auto; width:min(42%,150px); max-height:110px; object-fit:contain }
+  .landing-redesign .pc footer { display:grid; gap:6px; padding-top:14px }
+  .landing-redesign .pc footer :empty { display:none }
+  .landing-redesign .id .stage { border-radius:22px; padding:18px 12px }
+  .landing-redesign .id .sw { gap:8px; margin:20px 0 }
+  .landing-redesign .sw button { padding:8px 12px }
+  .landing-redesign .step { padding:28px 0; gap:12px }
+  .landing-redesign .tl .step > :not(.no) { margin-left:38px }
+  .landing-redesign .step h3 { margin-top:0; font-size:22px }
+  .landing-redesign .step .no { font-size:54px; padding-left:38px }
+  .landing-redesign .step .st { line-height:1.4 }
+  .landing-redesign .step .st::before { flex:none }
+  .landing-redesign .part { padding:52px 20px; border-radius:26px; margin-bottom:66px }
+  .landing-redesign .part .g { gap:28px }
+  .landing-redesign .part .links { gap:16px }
+  .landing-redesign .part .btn.white { padding:14px 16px; font-size:15px }
+}
+
+@media (max-width: 480px) {
+  .landing-redesign .hero .cta, .landing-redesign .endcta .cta2 { flex-direction:column; align-items:stretch }
+  .landing-redesign .hero .cta .btn, .landing-redesign .endcta .cta2 .btn { width:100% }
+  .landing-redesign .hero .cta .ulink { align-self:center; padding:8px 0 4px }
+  .landing-redesign .hero .qlinks { display:grid; grid-template-columns:minmax(0,1fr) }
+  .landing-redesign .chips { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .landing-redesign .chip { padding-inline:6px }
+  .landing-redesign .hero .grid h1 { font-size:21vw }
+}

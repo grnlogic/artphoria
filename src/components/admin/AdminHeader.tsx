@@ -24,7 +24,7 @@ export function AdminHeader({
   unreadPartnershipCount = 0,
 }: AdminHeaderProps) {
   return (
-    <header className="border-b border-[#E2E0EC] bg-[#FBFBFE]/95 backdrop-blur-xs sticky top-0 z-30 shadow-2xs">
+    <header className="border-b border-[#E2E0EC] bg-[#FBFBFE]/95 backdrop-blur-xs md:sticky md:top-0 z-30 shadow-2xs">
       <div className="h-[3px] w-full artphoria-spectrum-bar" aria-hidden="true" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex min-h-16 flex-wrap items-center justify-between gap-2 py-2">
@@ -74,8 +74,8 @@ export function AdminHeader({
           </div>
 
           {/* Sisi Kanan: Menu Cepat, Info Pengguna & Logout */}
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3.5">
-            <nav aria-label="Navigasi Panel Admin" className="flex items-center gap-1 sm:gap-1.5">
+          <div className="flex flex-wrap max-md:w-full max-md:justify-between items-center gap-2 sm:gap-3.5">
+            <nav aria-label="Navigasi Panel Admin" className="flex max-md:flex-wrap max-sm:grid max-sm:grid-cols-2 max-sm:w-full max-md:[&>a]:min-h-11 items-center gap-1 sm:gap-1.5">
               <Link
                 href={`/${adminSlug}`}
                 className={`flex items-center gap-1.5 text-xs font-medium transition-colors px-3 py-1.5 rounded-full ${activeNav === 'forms'
@@ -85,7 +85,7 @@ export function AdminHeader({
               >
                 <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="hidden md:inline">Semua Formulir</span>
-                <span className="sr-only sm:not-sr-only md:hidden">Formulir</span>
+                <span className="md:hidden">Formulir</span>
               </Link>
 
               <Link
@@ -106,7 +106,7 @@ export function AdminHeader({
               >
                 <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="hidden md:inline">Pesan Kontak</span>
-                <span className="sr-only sm:not-sr-only md:hidden">Pesan</span>
+                <span className="md:hidden">Pesan</span>
                 {unreadContactCount > 0 && (
                   <span className="inline-flex min-w-[18px] h-[18px] items-center justify-center rounded-full bg-[#58428B] px-1 text-[10px] font-bold text-[#FBFBFE]">
                     {unreadContactCount}
