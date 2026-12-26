@@ -89,8 +89,20 @@
 .pendaftaran-redesign .pay { padding:16px 20px; border-radius:20px; border:2px dashed color-mix(in srgb,var(--yellow) 70%,var(--line)); background:color-mix(in srgb,var(--yellow) 12%,transparent); font-size:14.5px }
 .pendaftaran-redesign .pay b { display:block; margin-bottom:2px }
 .pendaftaran-redesign .pay p { color:var(--mute) }
-.pendaftaran-redesign .proofs { display:grid; gap:14px }
-.pendaftaran-redesign .proofs .empty { color:var(--mute); font-size:14.5px; padding:18px; border-radius:18px; border:1.5px dashed var(--line) }
+.pendaftaran-redesign .qris-payment { display:grid; min-width:0; gap:18px; padding:4px 0 6px }
+.pendaftaran-redesign .qris-payment + .qris-payment { border-top:1px solid var(--line); padding-top:24px }
+.pendaftaran-redesign .qris-info { display:grid; grid-template-columns:minmax(0,42%) minmax(0,1fr); grid-template-rows:1fr auto auto 1fr; column-gap:clamp(16px,2.5vw,34px); font-size:15px; line-height:1.5 }
+.pendaftaran-redesign .qris-image { grid-row:1 / -1; grid-column:1; width:min(100%,266px); align-self:center; justify-self:center; border-radius:12px; overflow:hidden; cursor:zoom-in }
+.pendaftaran-redesign .qris-image img { width:100%; height:auto }
+.pendaftaran-redesign .qris-title { grid-row:2 }
+.pendaftaran-redesign .qris-title h3 { font-family:var(--disp); text-transform:uppercase; font-weight:400; font-size:clamp(23px,2.1vw,30px); line-height:1.17; text-wrap:balance }
+.pendaftaran-redesign .qris-title strong { display:block; font-size:21px; color:var(--accent); margin-top:8px }
+.pendaftaran-redesign .qris-details { grid-row:3; color:var(--mute); padding-top:12px }
+.pendaftaran-redesign .qris-details p.qris-recipient { margin-top:16px; font-size:13px }
+.pendaftaran-redesign .qris-recipient b { display:block; font-size:15px; color:var(--ink); overflow-wrap:anywhere }
+.pendaftaran-redesign .qris-links { display:flex; align-items:center; flex-wrap:wrap; column-gap:18px; margin-top:8px; color:var(--accent); font-weight:700; font-size:14px }
+.pendaftaran-redesign .qris-links a { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:4px }
+.pendaftaran-redesign .pf { scroll-margin-top:110px }
 .pendaftaran-redesign .pf { position:relative; display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:18px; align-items:center; padding:16px 18px; border-radius:22px; border:2px dashed color-mix(in srgb,var(--c) 55%,var(--line)); background:color-mix(in srgb,var(--c) 6%,var(--bg)); cursor:pointer; transition:all .4s; animation:pfin .6s cubic-bezier(.2,.9,.2,1) both }
 .pendaftaran-redesign .pf:hover, .pendaftaran-redesign .pf.drag { background:color-mix(in srgb,var(--c) 14%,var(--bg)); transform:translateY(-2px) }
 .pendaftaran-redesign .pf input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer }
@@ -189,9 +201,6 @@
 .pendaftaran-redesign .er, .pendaftaran-redesign .stc.bad { color:#a52d58 }
 .pendaftaran-redesign .stc.ok { color:#24653f }
 .pendaftaran-redesign .stc.pend { color:#8b4d00 }
-.pendaftaran-redesign .pay { display:flex; align-items:center; gap:18px }
-.pendaftaran-redesign .qris-slot { display:grid; place-items:center; width:76px; aspect-ratio:1; flex:none; border:2px dashed var(--line); border-radius:12px; color:var(--mute); font-weight:700 }
-.pendaftaran-redesign .pay img { width:min(220px,100%); height:auto; padding:8px; background:white }
 .pendaftaran-redesign .pf .tx b, .pendaftaran-redesign .tk .nm { overflow-wrap:anywhere }
 .pendaftaran-redesign .pf .rm { position:relative; z-index:1 }
 .pendaftaran-redesign .pf .rm:hover { background:var(--line) }
@@ -258,7 +267,11 @@ html[data-theme="dark"] .pendaftaran-redesign .stc.pend { color:#ffc482 }
   .pendaftaran-redesign .blk legend { gap:8px; font-size:clamp(20px,5.8vw,28px); line-height:1.2 }
   .pendaftaran-redesign .blk legend b { width:30px; height:30px; font-size:14px }
   .pendaftaran-redesign .blk legend small { font-size:12px }
-  .pendaftaran-redesign .pay { flex-direction:column; align-items:flex-start; gap:10px }
+  .pendaftaran-redesign .pay { padding:14px }
+  .pendaftaran-redesign .qris-info { display:flex; flex-direction:column; align-items:center; text-align:center; gap:14px }
+  .pendaftaran-redesign .qris-details { padding-top:0 }
+  .pendaftaran-redesign .qris-links { justify-content:center }
+  .pendaftaran-redesign .qris-details p.qris-recipient { margin-top:12px }
   .pendaftaran-redesign .pf { padding:14px 10px; gap:8px }
   .pendaftaran-redesign .pf .ic { width:38px; height:38px; border-radius:10px }
   .pendaftaran-redesign .pf .tx b { font-size:14px }

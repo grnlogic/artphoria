@@ -4,15 +4,33 @@ import { z } from 'zod';
 // Keep older tickets readable. Only the options in ticketEvent can be booked.
 export const ticketEvent = z.enum(['TALKSHOW', 'MUSICAL_DRAMA', 'POSTER']);
 export const events = {
-  TALKSHOW: { name: 'Talkshow', prefix: 'TLK', blob: 'green', price: 35_000,
+  TALKSHOW: { name: 'Talkshow', prefix: 'TLK', blob: 'green', price: 35_000, qris: 'artphoria',
     description: 'Diskusi bersama narasumber tentang psikologi dan pengalaman sehari-hari.' },
-  MUSICAL_DRAMA: { name: 'Musical Drama', prefix: 'MUS', blob: 'pink', price: 50_000,
+  MUSICAL_DRAMA: { name: 'Musical Drama', prefix: 'MUS', blob: 'pink', price: 50_000, qris: 'aimee',
     description: 'Pertunjukan drama musikal yang mengangkat kisah tentang emosi manusia.' },
-  POSTER: { name: 'Registrasi Lomba Poster', prefix: 'PST', blob: 'blue', price: 30_000,
+  POSTER: { name: 'Registrasi Lomba Poster', prefix: 'PST', blob: 'blue', price: 30_000, qris: 'aimee',
     description: 'Kompetisi desain poster untuk menyampaikan pesan edukatif tentang isu psikologi.' },
   ART: { name: 'Art Exhibition', blob: 'pink', price: null },
   PSIKO: { name: 'Psikoedukasi', blob: 'green', price: null },
 } as const;
+
+export const qrisAccounts = [
+  { id: 'aimee', title: 'Lomba Poster & Pagelaran', merchant: 'AIMEE CLEOPUTRI AGUNG, COBLONG',
+    image: '/pendaftaran/qris-aimee.jpg', width: 1129 },
+  { id: 'artphoria', title: 'Talkshow', merchant: 'ARTPHORIA',
+    image: '/pendaftaran/qris-artphoria.jpg', width: 1130 },
+] as const;
+
+export type SelectedEvent = z.infer<typeof ticketEvent>;
+
+export function paymentsFor(selected: readonly SelectedEvent[]) {
+  return qrisAccounts.map(account => {
+    const items = ticketEvent.options.filter(key => selected.includes(key) && events[key].qris === account.id);
+    const amount = items.reduce((sum, key) => sum + events[key].price, 0);
+    const title = items.length === 1 ? events[items[0]].name : account.title;
+    return { ...account, title, items, amount, field: 'proof-' + account.id };
+  }).filter(payment => payment.items.length > 0);
+}
 
 export function rupiah(amount: number) {
   return 'Rp' + amount.toLocaleString('id-ID');

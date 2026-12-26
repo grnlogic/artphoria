@@ -32,7 +32,7 @@ export const registrationHeader = `
       <span class="row"><span class="ln"><span style="--i:0">Pendaftaran</span></span></span>
       <span class="row"><span class="ln amp"><span style="--i:1">acara</span></span> <span class="ln"><span style="--i:2">Artphoria</span></span></span>
     </h1>
-    <p class="lead reveal" data-delay="800" style="max-width:54ch;font-size:19px;margin-top:30px">Daftar untuk Talkshow, Musical Drama, atau Lomba Poster. Jika memilih lebih dari satu acara, cukup bayar sekaligus dan unggah satu bukti pembayaran.</p>
+    <p class="lead reveal" data-delay="800" style="max-width:54ch;font-size:19px;margin-top:30px">Daftar untuk Talkshow, Musical Drama, atau Lomba Poster. Pilih acara, bayar sesuai nominal pada masing-masing QRIS, lalu unggah satu bukti per transaksi.</p>
     <ol class="flow reveal" data-delay="1000"><li><i>1</i>Isi data</li><li><i>2</i>Pilih acara</li><li><i>3</i>Unggah bukti</li><li><i>4</i>Menunggu admin</li></ol>
     <div class="cta reveal" data-delay="1100" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:26px"><a class="btn solid" href="#daftar" data-mag>Mulai mendaftar <span class="arrow">↓</span></a><a class="ulink" href="#status" style="font-weight:600">Sudah daftar? Cek status tiket <span class="arrow">→</span></a></div>
   </div>
