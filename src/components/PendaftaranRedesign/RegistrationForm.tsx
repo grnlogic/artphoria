@@ -153,11 +153,15 @@ export function RegistrationForm() {
     setBusy(true);
     try {
       const response = await fetch('/api/pendaftaran', { method: 'POST', body: data });
-      const result: ActionResponse<TicketReceipt[]> = await response.json();
-      if (response.ok && result.success && result.data?.length) {
+      const result: ActionResponse<TicketReceipt[]> | null = await response.json().catch(() => null);
+      if (response.ok && result?.success && result.data?.length) {
         setTickets(result.data);
         setProofs({});
-      } else setError(result.error || 'Pendaftaran belum tersimpan. Coba lagi.');
+      } else if (response.status === 413) {
+        setError('Ukuran file bukti pembayaran melebihi batas server (maksimal 5 MB per berkas).');
+      } else {
+        setError(result?.error || 'Pendaftaran belum tersimpan. Coba lagi.');
+      }
     } catch {
       setError('Koneksi terputus. Cek status tiket sebelum mengirim ulang.');
     } finally {

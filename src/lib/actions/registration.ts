@@ -60,9 +60,33 @@ export async function reviewTicket(
       return true;
     });
     if (!updated) return { success: false, error: 'Tiket sudah berubah. Periksa kembali statusnya.' };
+    revalidatePath('/' + adminSlug);
     revalidatePath('/' + adminSlug + '/pendaftaran');
     return { success: true };
   } catch {
     return { success: false, error: 'Status belum tersimpan. Periksa sesi admin dan coba lagi.' };
+  }
+}
+
+export async function deleteTicket(
+  adminSlug: string, id: string,
+): Promise<ActionResponse> {
+  try {
+    await requireAdminSession(adminSlug);
+    const parsedId = z.string().cuid().safeParse(id);
+    if (!parsedId.success) return { success: false, error: 'ID tiket tidak valid.' };
+
+    const deleted = await db.$transaction(async tx => {
+      await tx.eventTicket.deleteMany({ where: { proofTicketId: parsedId.data } });
+      const res = await tx.eventTicket.deleteMany({ where: { id: parsedId.data, proofTicketId: null } });
+      return res.count > 0;
+    });
+
+    if (!deleted) return { success: false, error: 'Tiket tidak ditemukan atau sudah dihapus.' };
+    revalidatePath('/' + adminSlug);
+    revalidatePath('/' + adminSlug + '/pendaftaran');
+    return { success: true };
+  } catch {
+    return { success: false, error: 'Gagal menghapus pendaftaran tiket.' };
   }
 }

@@ -98,6 +98,8 @@ async function DashboardContent({
   let unreadContactMessages = 0;
   let totalPartnershipSubmissions = 0;
   let unreadPartnershipSubmissions = 0;
+  let totalTicketRegistrations = 0;
+  let pendingTicketRegistrations = 0;
 
   try {
     [
@@ -106,6 +108,8 @@ async function DashboardContent({
       unreadContactMessages,
       totalPartnershipSubmissions,
       unreadPartnershipSubmissions,
+      totalTicketRegistrations,
+      pendingTicketRegistrations,
     ] = await Promise.all([
       db.response.count({
         where: {
@@ -126,6 +130,17 @@ async function DashboardContent({
           status: 'UNREAD',
         },
       }),
+      db.eventTicket.count({
+        where: {
+          proofTicketId: null,
+        },
+      }),
+      db.eventTicket.count({
+        where: {
+          status: 'PENDING',
+          proofTicketId: null,
+        },
+      }),
     ]);
   } catch {
     responsesLast7Days = 0;
@@ -133,6 +148,8 @@ async function DashboardContent({
     unreadContactMessages = 0;
     totalPartnershipSubmissions = 0;
     unreadPartnershipSubmissions = 0;
+    totalTicketRegistrations = 0;
+    pendingTicketRegistrations = 0;
   }
 
   const avgResponsesPerForm =
@@ -146,6 +163,7 @@ async function DashboardContent({
         activeNav="forms"
         unreadContactCount={unreadContactMessages}
         unreadPartnershipCount={unreadPartnershipSubmissions}
+        pendingTicketCount={pendingTicketRegistrations}
       />
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 w-full">
         {/* Banner Sapaan */}
@@ -163,7 +181,7 @@ async function DashboardContent({
             </p>
           </div>
           <span className="text-[11px] text-[#504E72] shrink-0">
-            Formulir Publik, Pesan Kontak &amp; Kemitraan
+            Formulir Publik, Tiket Acara, Pesan Kontak &amp; Kemitraan
           </span>
         </div>
 
@@ -179,6 +197,8 @@ async function DashboardContent({
           unreadContactMessages={unreadContactMessages}
           totalPartnershipSubmissions={totalPartnershipSubmissions}
           unreadPartnershipSubmissions={unreadPartnershipSubmissions}
+          totalTicketRegistrations={totalTicketRegistrations}
+          pendingTicketRegistrations={pendingTicketRegistrations}
         />
       </main>
     </>

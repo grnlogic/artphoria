@@ -12,6 +12,7 @@ interface AdminHeaderProps {
   activeNav?: 'forms' | 'pesan' | 'pendaftaran' | 'kemitraan';
   unreadContactCount?: number;
   unreadPartnershipCount?: number;
+  pendingTicketCount?: number;
 }
 
 export function AdminHeader({
@@ -22,6 +23,7 @@ export function AdminHeader({
   activeNav = 'forms',
   unreadContactCount = 0,
   unreadPartnershipCount = 0,
+  pendingTicketCount = 0,
 }: AdminHeaderProps) {
   return (
     <header className="border-b border-[#E2E0EC] bg-[#FBFBFE]/95 backdrop-blur-xs md:sticky md:top-0 z-30 shadow-2xs">
@@ -95,6 +97,11 @@ export function AdminHeader({
               >
                 <Ticket className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Pendaftaran</span>
+                {pendingTicketCount > 0 && (
+                  <span className="inline-flex min-w-[18px] h-[18px] items-center justify-center rounded-full bg-[#58428B] px-1 text-[10px] font-bold text-[#FBFBFE]">
+                    {pendingTicketCount}
+                  </span>
+                )}
               </Link>
 
               <Link

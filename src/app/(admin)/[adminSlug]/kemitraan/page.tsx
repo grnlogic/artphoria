@@ -29,20 +29,25 @@ async function PartnershipContent({
 
   let submissions: AdminPartnershipItem[] = [];
   let unreadContactCount = 0;
+  let pendingTicketCount = 0;
 
   try {
-    [submissions, unreadContactCount] = await Promise.all([
+    [submissions, unreadContactCount, pendingTicketCount] = await Promise.all([
       db.partnershipSubmission.findMany({
         orderBy: { createdAt: 'desc' },
       }),
       db.contactMessage.count({
         where: { status: 'UNREAD' },
       }),
+      db.eventTicket.count({
+        where: { status: 'PENDING', proofTicketId: null },
+      }),
     ]);
   } catch (error) {
     console.error('Error saat membaca pengajuan kemitraan dari database:', error);
     submissions = [];
     unreadContactCount = 0;
+    pendingTicketCount = 0;
   }
 
   const unreadPartnershipCount = submissions.filter((s) => s.status === 'UNREAD').length;
@@ -57,6 +62,7 @@ async function PartnershipContent({
         activeNav="kemitraan"
         unreadContactCount={unreadContactCount}
         unreadPartnershipCount={unreadPartnershipCount}
+        pendingTicketCount={pendingTicketCount}
       />
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 w-full">
         <div className="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 border-b border-[#E2E0EC] pb-5">
