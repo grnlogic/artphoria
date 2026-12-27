@@ -1,3 +1,5 @@
+import { logoDomeMarkup } from '../LogoDome/LogoDome';
+
 export const mediaPartnerMarkup = `
 <nav class="top" id="nav">
   <a class="brand" href="/"><img data-i="mark" alt="" src="/landing-redesign/mark.webp"><span>Artphoria<small>Echoes of the Mind</small></span></a>
@@ -31,15 +33,7 @@ export const mediaPartnerMarkup = `
   </div>
 </section>
 
-<section class="dome" id="dome">
-  <div class="dhead"><div class="eyebrow" style="color:var(--yellow);justify-content:center">Mitra Publikasi Resmi</div><h2 class="disp">Media Partner<br><span class="serif" style="text-transform:none;color:var(--yellow);font-size:.8em">Artphoria</span></h2><div class="dcount"><b id="dcount">0</b><span>Media Partner Terkonfirmasi</span></div></div>
-  <div class="domewrap" id="domewrap">
-    <div class="sphere" id="sphere" aria-hidden="true"></div>
-    <div class="dvig"></div>
-  </div>
-
-  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Logo media partner" aria-hidden="true"><div class="vback"></div><div class="vcard" id="vcard"><button class="vx" id="vx" aria-label="Tutup">✕</button><div class="vmono" id="vmono"></div><h3 id="vname"></h3></div></div>
-</section>
+${logoDomeMarkup('dome', 'Mitra Publikasi Resmi', 'Media Partner')}
 
 <section class="mplist" id="daftar-mitra" aria-labelledby="daftar-mitra-title">
   <div class="wrap">
@@ -134,7 +128,6 @@ export const mediaPartnerMarkup = `
         <p class="desc">Sebuah festival psikologi yang memadukan edukasi, seni, hiburan, dan interaksi. Kolaborasi antara KemapsiBaraya (Fakultas Psikologi Unisba) dan Kabaretungu Unisba (KBU).</p>
         <div class="dots"><i style="--c:var(--purple)"></i><i style="--c:var(--magenta)"></i><i style="--c:var(--teal)"></i><i style="--c:var(--yellow)"></i><i style="--c:var(--orange)"></i><i style="--c:var(--green)"></i></div>
       </div>
-      <div><h4>Navigasi</h4><ul><li><a class="ulink" href="/">Beranda</a></li><li><a class="ulink" href="/tentang">Tentang Artphoria</a></li><li><a class="ulink" href="/kegiatan">Kegiatan &amp; Main Event</a></li><li><a class="ulink" href="/timeline">Peta &amp; Timeline</a></li><li><a class="ulink" href="/partnership">Partnership</a><ul><li>↳ <a href="/partnership/sponsorship">Laman Sponsorship</a></li><li>↳ <a href="/partnership/media-partner">Laman Media Partner</a></li></ul></li><li><a class="ulink" href="/galeri">Galeri &amp; Dokumentasi</a></li><li><a class="ulink" href="/kontak">Kontak &amp; FAQ</a></li></ul></div>
       <div><h4>Kanal Informasi</h4><p class="desc" style="margin-bottom:14px">Ikuti publikasi resmi untuk pembaruan jadwal, pendaftaran kompetisi, dan pengumuman acara.</p><ul><li><a class="ulink" href="https://www.instagram.com/artphoria_vol.01/" target="_blank" rel="noopener noreferrer">Instagram Resmi ↗</a></li><li><a class="ulink" href="https://www.tiktok.com/@artphoria_vol01?_r=1&amp;_t=ZS-9C0UgX4E23F" target="_blank" rel="noopener noreferrer">TikTok Resmi ↗</a></li></ul></div>
     </div>
 

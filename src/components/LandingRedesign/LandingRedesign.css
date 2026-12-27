@@ -80,7 +80,119 @@ html[data-theme="dark"] .landing-redesign{ --bg:#120d1e; --bg2:#1a1329; --ink:#f
 .landing-redesign .aurora i:nth-child(5){--ac:#cdb6f5;left:78%;top:-14%;width:36vw;height:36vw}
 html[data-theme="dark"] .landing-redesign .aurora{opacity:.32}
 .landing-redesign .hero .wrap{position:relative;z-index:2}
-.landing-redesign .hero .grid{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:end;position:relative}
+.landing-redesign .hero-alpaca {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  bottom: 0;
+  inset-inline: 0;
+  margin-inline: auto;
+  width: min(100%, 1920px, 190svh);
+  aspect-ratio: 16 / 9;
+}
+.landing-redesign .hero-alpaca :is(video, img) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.landing-redesign .hero-alpaca video:not(.is-showing) { opacity: 0; }
+
+.landing-redesign .hero-byline {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.landing-redesign .hero-byline .eyebrow { text-wrap: balance; }
+.landing-redesign .hero-byline .eyebrow i { flex: none; }
+.landing-redesign .sponsor-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+  min-height: 42px;
+  padding: 2px 14px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  color: var(--mute);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  transition: background-color .2s, border-color .2s;
+}
+.landing-redesign .sponsor-badge img { width: 36px; height: 36px; object-fit: contain; }
+.landing-redesign .sponsor-badge .white-logo { filter: brightness(0); }
+html[data-theme="dark"] .landing-redesign .sponsor-badge .white-logo { filter: none; }
+.landing-redesign .sponsor-badge:hover { background: var(--card); border-color: var(--accent); }
+.landing-redesign .sponsor-badge:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* Keep the wave in the first viewport on shorter laptops. */
+@media (min-width: 761px) {
+  .landing-redesign .hero.home-hero {
+    padding-block: clamp(100px, 13svh, 118px) 32px;
+  }
+  .landing-redesign .hero.home-hero h1 {
+    font-size: clamp(86px, min(12.2vw, 42svh - 192px), 215px);
+  }
+}
+
+/* Leave the left column free even with the mask extended at tablet widths. */
+@media (min-width: 761px) and (max-width: 1240px) {
+  .landing-redesign .hero-alpaca { margin-right: 0; width: 88%; }
+  .landing-redesign .hero.home-hero { --splash-top: 160px; }
+  .landing-redesign .hero.home-hero :is(.lead, .quote, .cta) { width: 51%; }
+  .landing-redesign .hero.home-hero .hb:has([data-i="yellow"]) { display: none; }
+}
+
+@media (max-width: 760px) {
+  .public-site .landing-redesign .hero.home-hero {
+    --portrait-width: min(100%, 480px, max(260px, 45svh));
+    padding-block: 84px calc(var(--portrait-width) * .73);
+    min-height: 100svh;
+  }
+  /* Observe only the part of the portrait frame occupied by the mascot. */
+  .landing-redesign .hero-alpaca { width: var(--portrait-width); aspect-ratio: 100 / 73; }
+  .landing-redesign .hero-alpaca :is(video, img) { top: auto; height: auto; aspect-ratio: 9 / 16; }
+  .landing-redesign .hero-byline { gap: 12px; margin-bottom: 14px; }
+  .landing-redesign .sponsor-badge { gap: 6px; padding-inline: 10px; font-size: 10px; letter-spacing: .08em; }
+  .landing-redesign .sponsor-badge img { width: 30px; height: 30px; }
+  .landing-redesign .hero.home-hero .grid h1 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: .12em;
+    font-size: clamp(52px, min(21vw, 9svh), 110px);
+  }
+  .landing-redesign .hero.home-hero h1 .row:first-child { width: 100%; }
+  .landing-redesign .hero.home-hero .quote { margin: 12px 0 0; line-height: 1.35; }
+  .landing-redesign .hero.home-hero .lead { margin-top: 10px !important; line-height: 1.5; }
+  .landing-redesign .hero.home-hero .cta { margin-top: 16px; row-gap: 4px; }
+}
+
+@media (max-width: 520px) {
+  .landing-redesign .hero-byline .eyebrow { font-size: 10px; letter-spacing: .08em; line-height: 1.4; gap: 6px; }
+  .landing-redesign .hero-byline { gap: 8px; margin-bottom: 10px; }
+}
+@media (max-width: 365px) {
+  .landing-redesign .sponsor-badge { width: 114px; white-space: normal; line-height: 1.2; }
+}
+@media (max-width: 520px) and (max-height: 780px) {
+  .landing-redesign .hero.home-hero .quote { font-size: 16px; margin-top: 8px; }
+  .landing-redesign .hero.home-hero .lead { font-size: 15px !important; line-height: 1.45; }
+  .landing-redesign .hero.home-hero .cta {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .landing-redesign .hero.home-hero .cta a { text-align: center; font-size: 14px; line-height: 1.3; padding: 8px; min-height: 44px; }
+}
+.landing-redesign .hero .grid{display:grid;grid-template-columns:1fr;gap:40px;align-items:end;position:relative}
 .landing-redesign .hero h1{font-size:clamp(80px,12.2vw,215px);position:relative;z-index:2}
 .landing-redesign .hero h1 .row{display:block}
 .landing-redesign .hero h1 .mid{display:flex;align-items:center;gap:.18em;font-size:.34em;padding-left:.12em;margin:.04em 0 .1em;text-transform:none;font-family:var(--serif);font-style:italic;letter-spacing:0;line-height:1}
@@ -201,7 +313,7 @@ html[data-theme="dark"] .landing-redesign .asm img.word{filter:brightness(2.1) s
 /* ===== footer ===== */
 .landing-redesign footer.ft{position:relative;padding:60px 0 36px;border-top:1px solid var(--line);overflow:hidden}
 .landing-redesign footer.ft::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--purple),var(--magenta),var(--orange),var(--yellow),var(--green),var(--teal),var(--blue))}
-.landing-redesign .ft .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px}
+.landing-redesign .ft .cols{display:grid;grid-template-columns:1.4fr 1fr;gap:50px}
 .landing-redesign .ft h4{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:16px}
 .landing-redesign .ft ul{list-style:none;display:grid;gap:7px;font-size:15px}
 .landing-redesign .ft ul ul{padding-left:14px;margin-top:7px;color:var(--mute)}

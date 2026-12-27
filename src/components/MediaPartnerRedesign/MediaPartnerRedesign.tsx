@@ -4,8 +4,10 @@ import { useEffect, useRef } from 'react';
 import { mountThemeToggle } from '@/lib/public-theme';
 import { mountPartnershipDropdown } from '@/lib/partnership-dropdown';
 import { mountPartnershipForm } from '@/lib/partnership-form-mount';
+import { mountLogoDome } from '../LogoDome/LogoDome';
 import { mediaPartnerMarkup } from './markup';
 import '../LandingRedesign/LandingRedesign.css';
+import '../LogoDome/LogoDome.css';
 import './MediaPartnerRedesign.css';
 
 const partners = [
@@ -79,47 +81,10 @@ export function MediaPartnerRedesign() {
     }));
     on(one('#totop'), 'click', () => scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' }));
 
-    const sphere = one<HTMLElement>('#sphere'), dome = one<HTMLElement>('#dome'), domeWrap = one<HTMLElement>('#domewrap');
-    const count = one<HTMLElement>('#dcount');
-    const viewer = one<HTMLElement>('#viewer'), card = one<HTMLElement>('#vcard');
-    const viewerLogo = one<HTMLElement>('#vmono'), viewerName = one<HTMLElement>('#vname');
-    const closeButton = one<HTMLButtonElement>('#vx');
-    if (!sphere || !dome || !domeWrap || !viewer || !card || !viewerLogo || !viewerName || !closeButton) {
-      cleanup.forEach(remove => remove());
-      return;
-    }
-    viewer.inert = true;
-    const tiles: Array<{ element: HTMLButtonElement; partner: number; longitude: number; latitude: number }> = [];
-    for (let row = 0; row < 5; row++) for (let column = 0; column < 24; column++) {
-      const longitude = column * 15 + (row % 2 ? 7.5 : 0), latitude = (row - 2) * 15.5;
-      const index = (column + row * 3) % partners.length, partner = partners[index];
-      const tile = document.createElement('button'); tile.type = 'button'; tile.className = 'tile'; tile.tabIndex = -1;
-      tile.setAttribute('aria-label', partner[0]);
-      tile.style.transform = `rotateY(${longitude}deg) rotateX(${latitude}deg) translateZ(-1000px)`;
-      const face = document.createElement('span'); face.className = 'tc'; face.style.setProperty('--c', partner[1]);
-      const image = document.createElement('img'); image.src = `/media-partners/${partner[2]}`; image.alt = '';
-      const name = document.createElement('b'); name.textContent = partner[0];
-      face.append(image, name); tile.append(face); sphere.append(tile);
-      tiles.push({ element: tile, partner: index, longitude, latitude });
-    }
-    cleanup.push(() => sphere.replaceChildren());
-
-    let trigger: HTMLElement | null = null;
-    const openViewer = (index: number, element: HTMLElement) => {
-      trigger = element; const partner = partners[index];
-      card.style.setProperty('--c', partner[1]);
-      const image = document.createElement('img'); image.src = `/media-partners/${partner[2]}`; image.alt = `Logo ${partner[0]}`;
-      viewerLogo.replaceChildren(image); viewerName.textContent = partner[0];
-      viewer.inert = false; viewer.setAttribute('aria-hidden', 'false'); viewer.classList.add('on');
-      closeButton.focus();
-    };
-    const closeViewer = () => {
-      if (!viewer.classList.contains('on')) return;
-      viewer.classList.remove('on'); viewer.setAttribute('aria-hidden', 'true'); viewer.inert = true;
-      trigger?.focus();
-    };
-    on(closeButton, 'click', closeViewer);
-    on(one('.vback'), 'click', closeViewer);
+    const dome = mountLogoDome(root, partners.map(([name, color, file]) => ({
+      name, color, src: `/media-partners/${file}`,
+    })), reduced);
+    if (dome) cleanup.push(dome.dispose);
 
     const listGrid = one<HTMLUListElement>('#mplist-grid');
     const listTotal = one<HTMLElement>('#mplist-total');
@@ -146,44 +111,12 @@ export function MediaPartnerRedesign() {
         arrow.setAttribute('aria-hidden', 'true');
         arrow.textContent = '↗';
         button.append(num, dot, name, arrow);
-        on(button, 'click', () => openViewer(index, button));
+        on(button, 'click', () => dome?.openViewer(index));
         item.append(button);
         listGrid.append(item);
       });
       cleanup.push(() => listGrid.replaceChildren());
     }
-    on(window, 'keydown', event => {
-      const key = (event as KeyboardEvent).key;
-      if (key === 'Escape') closeViewer();
-      if (key === 'Tab' && viewer.classList.contains('on')) {
-        event.preventDefault(); closeButton.focus();
-      }
-    });
-
-    let rotationY = -8, rotationX = -4, velocityX = 0, velocityY = 0;
-    let dragging = false, moved = 0, lastX = 0, lastY = 0, idleTime = 0;
-    on(domeWrap, 'pointerdown', event => {
-      const pointer = event as PointerEvent;
-      dragging = true; moved = 0; lastX = pointer.clientX; lastY = pointer.clientY;
-      domeWrap.classList.add('drag');
-      domeWrap.setPointerCapture(pointer.pointerId);
-    });
-    on(domeWrap, 'pointermove', event => {
-      if (!dragging) return;
-      const pointer = event as PointerEvent, dx = pointer.clientX - lastX, dy = pointer.clientY - lastY;
-      lastX = pointer.clientX; lastY = pointer.clientY; moved += Math.abs(dx) + Math.abs(dy);
-      rotationY -= dx * .2; rotationX = Math.max(-16, Math.min(16, rotationX + dy * .12));
-      velocityX = -dx * .2; velocityY = dy * .12; idleTime = 0;
-    });
-    on(domeWrap, 'pointerup', event => {
-      dragging = false; domeWrap.classList.remove('drag');
-      if (moved >= 6) return;
-      const pointer = event as PointerEvent;
-      const tile = document.elementFromPoint(pointer.clientX, pointer.clientY)?.closest<HTMLButtonElement>('.media-partner-redesign .tile');
-      const selected = tiles.find(item => item.element === tile);
-      if (selected) openViewer(selected.partner, selected.element);
-    });
-    on(domeWrap, 'pointercancel', () => { dragging = false; domeWrap.classList.remove('drag'); });
 
     const panel = one<HTMLElement>('#kp'), tabs = all<HTMLButtonElement>('#kt button');
     const setCategory = (index: number) => {
@@ -267,10 +200,10 @@ export function MediaPartnerRedesign() {
     const hero = one<HTMLElement>('#hero'), heading = one<HTMLElement>('#h1');
     const blobs = all<HTMLElement>('.hero .hb'), aurora = all<HTMLElement>('#aurora i');
     let mouseX = innerWidth / 2, mouseY = innerHeight / 2, smoothX = mouseX, smoothY = mouseY;
-    let lastDirection = scrollY, previousTime = 0, counted = 0, frameId = 0;
+    let lastDirection = scrollY, frameId = 0;
     on(window, 'pointermove', event => { mouseX = (event as PointerEvent).clientX; mouseY = (event as PointerEvent).clientY; });
     const frame = (now: number) => {
-      const y = scrollY, vh = innerHeight, delta = Math.min(50, now - previousTime || 16); previousTime = now;
+      const y = scrollY, vh = innerHeight;
       smoothX = lerp(smoothX, mouseX, .14); smoothY = lerp(smoothY, mouseY, .14);
       progress?.style.setProperty('transform', `scaleX(${clamp(y / Math.max(1, document.documentElement.scrollHeight - vh))})`);
       if (y > lastDirection + 6 && y > 140) nav?.classList.add('hide');
@@ -283,22 +216,7 @@ export function MediaPartnerRedesign() {
         aurora.forEach((glow, index) => { glow.style.transform = `translate(${nx * (80 + index * 30)}px,${ny * (60 + index * 20) + Math.sin(now / 2600 + index) * 30}px)`; });
         if (heading) heading.style.transform = `translate(${nx * -14}px,${y * -.06}px)`;
       }
-      const domeBox = dome.getBoundingClientRect();
-      if (domeBox.bottom > 0 && domeBox.top < vh) {
-        if (!dragging && !reduced) {
-          rotationY += velocityX; rotationX += velocityY;
-          velocityX *= .94; velocityY *= .9;
-          if (Math.abs(velocityX) < .02 && Math.abs(velocityY) < .02) {
-            idleTime += delta; if (idleTime > 600) rotationY += delta * .004;
-          }
-          rotationX = lerp(rotationX, Math.max(-12, Math.min(12, rotationX)), .1);
-        }
-        sphere.style.transform = `translateZ(860px) rotateX(${rotationX}deg) rotateY(${rotationY}deg)`;
-        if (counted < 1 && domeBox.top < vh * .7) {
-          counted = Math.min(1, counted + delta / 1400);
-          if (count) count.textContent = String(Math.round(partners.length * (1 - (1 - counted) ** 3)));
-        }
-      }
+      dome?.frame(now);
       frameId = requestAnimationFrame(frame);
     };
     frameId = requestAnimationFrame(frame);

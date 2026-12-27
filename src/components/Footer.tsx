@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { REDESIGN_ROUTES } from './Navbar';
 
@@ -17,7 +16,7 @@ export const Footer = () => {
       <div className="pointer-events-none absolute -top-16 -left-20 h-56 w-56 rounded-full bg-[#E5477A]/8 blur-3xl" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-4">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {/* Kolom 1: Identitas */}
           <div className="md:col-span-2">
             <div className="flex items-center">
@@ -40,47 +39,7 @@ export const Footer = () => {
             </div>
           </div>
 
-          {/* Kolom 2: Halaman Navigasi */}
-          <div>
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-[#0F1533]">Navigasi</h2>
-            <ul className="mt-3 space-y-2 text-xs text-[#504E72]">
-              <li>
-                <Link href="/" className="hover:text-[#58428B] transition-colors">Beranda</Link>
-              </li>
-              <li>
-                <Link href="/tentang" className="hover:text-[#58428B] transition-colors">Tentang Artphoria</Link>
-              </li>
-              <li>
-                <Link href="/kegiatan" className="hover:text-[#58428B] transition-colors">Kegiatan &amp; Main Event</Link>
-              </li>
-              <li>
-                <Link href="/timeline" className="hover:text-[#58428B] transition-colors">Peta &amp; Timeline</Link>
-              </li>
-              <li>
-                <Link href="/pendaftaran" className="hover:text-[#58428B] transition-colors">Pendaftaran</Link>
-              </li>
-              <li>
-                <Link href="/partnership" className="hover:text-[#58428B] transition-colors">Partnership</Link>
-              </li>
-              <li className="pl-3">
-                <Link href="/partnership/sponsorship" className="hover:text-[#E5477A] transition-colors">↳ Laman Sponsorship</Link>
-              </li>
-              <li className="pl-3">
-                <Link href="/partnership/media-partner" className="hover:text-[#3B9E9C] transition-colors">↳ Laman Media Partner</Link>
-              </li>
-              <li>
-                <Link href="/galeri" className="hover:text-[#58428B] transition-colors">Galeri &amp; Dokumentasi</Link>
-              </li>
-              <li>
-                <Link href="/rekap-2025" className="hover:text-[#58428B] transition-colors">Acara Sebelumnya</Link>
-              </li>
-              <li>
-                <Link href="/kontak" className="hover:text-[#58428B] transition-colors">Kontak &amp; FAQ</Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Kolom 3: Kanal Resmi */}
+          {/* Kolom 2: Kanal Resmi */}
           <div>
             <h2 className="text-xs font-semibold uppercase tracking-wider text-[#0F1533]">Kanal Informasi</h2>
             <p className="mt-3 text-xs text-[#504E72] leading-relaxed">

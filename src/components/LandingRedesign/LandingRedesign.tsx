@@ -5,6 +5,7 @@ import { LandingPreloader } from '@/components/LandingPreloader/LandingPreloader
 import { mountThemeToggle } from '@/lib/public-theme';
 import { mountPartnershipDropdown } from '@/lib/partnership-dropdown';
 import { mountWordReveal } from '@/lib/reveal-words';
+import { mountHeroAlpaca } from './heroAlpaca';
 import { landingMarkup } from './markup';
 import { assembleLogo, paintSplash } from './paint';
 import './LandingRedesign.css';
@@ -13,6 +14,7 @@ const clamp = (value: number) => Math.max(0, Math.min(1, value));
 
 export function LandingRedesign() {
   const rootRef = useRef<HTMLDivElement>(null);
+  const openingRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -21,6 +23,8 @@ export function LandingRedesign() {
     const all = <T extends Element>(selector: string) => [...root.querySelectorAll<T>(selector)];
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cleanup: Array<() => void> = [];
+    const alpaca = one<HTMLElement>('#hero .hero-alpaca');
+    if (alpaca) cleanup.push(mountHeroAlpaca(alpaca, openingRef.current));
 
     all<HTMLElement>('.hero .ln').forEach((line) => line.classList.add('in'));
     const revealObserver = new IntersectionObserver((entries) => {
@@ -233,7 +237,7 @@ export function LandingRedesign() {
           button.removeEventListener('pointerleave', reset);
         });
       });
-      all<HTMLElement>('.tilt, #catalog').forEach((card) => {
+      all<HTMLElement>('.tilt').forEach((card) => {
         const move = (event: PointerEvent) => {
           const rect = card.getBoundingClientRect();
           const x = (event.clientX - rect.left) / rect.width - 0.5;
@@ -293,5 +297,5 @@ export function LandingRedesign() {
     return () => cleanup.forEach((remove) => remove());
   }, []);
 
-  return <><LandingPreloader /><div ref={rootRef} className="landing-redesign" dangerouslySetInnerHTML={{ __html: landingMarkup }} /></>;
+  return <><LandingPreloader dialogRef={openingRef} /><div ref={rootRef} className="landing-redesign" dangerouslySetInnerHTML={{ __html: landingMarkup }} /></>;
 }
