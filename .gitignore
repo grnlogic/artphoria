@@ -43,3 +43,6 @@ next-env.d.ts
 
 # graphify generated cache/output
 graphify-out/
+
+# local 3D / Blender source artifacts (too large for GitHub)
+/artifacts/

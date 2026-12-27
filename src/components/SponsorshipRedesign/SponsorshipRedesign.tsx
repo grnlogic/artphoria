@@ -4,8 +4,11 @@ import { useEffect, useRef } from 'react';
 import { mountThemeToggle } from '@/lib/public-theme';
 import { mountPartnershipDropdown } from '@/lib/partnership-dropdown';
 import { mountPartnershipForm } from '@/lib/partnership-form-mount';
+import { mountLogoDome } from '../LogoDome/LogoDome';
+import { sponsors } from './sponsors';
 import { sponsorshipMarkup } from './markup';
 import '../LandingRedesign/LandingRedesign.css';
+import '../LogoDome/LogoDome.css';
 import './SponsorshipRedesign.css';
 
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
@@ -105,6 +108,9 @@ export function SponsorshipRedesign() {
     on(one('#totop'), 'click', () => scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' }));
 
     // Section 01: Interactive Skema Showcase synced to Form radios
+    const dome = mountLogoDome(root, sponsors, reduced);
+    if (dome) cleanup.push(dome.dispose);
+
     const skemaStage = one<HTMLElement>('#skema-stage');
     const skemaTabs = all<HTMLButtonElement>('#skema-tabs .skema-tab');
     const renderSkema = (index: number) => {
@@ -264,7 +270,8 @@ export function SponsorshipRedesign() {
     let lastY = scrollY;
     let frameId = 0;
 
-    const frame = () => {
+    const frame = (now: number) => {
+      dome?.frame(now);
       const y = scrollY;
       const vh = innerHeight;
       progress?.style.setProperty(

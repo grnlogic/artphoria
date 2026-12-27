@@ -1,0 +1,69 @@
+/* Shared curved wall and logo viewer for both partnership pages. */
+.logo-dome{position:relative;background:#120f1c;color:#f4effc;padding:110px 0 70px;overflow:hidden;isolation:isolate;--domebg:#120f1c}
+.logo-dome .dhead{text-align:center;position:relative;z-index:6;pointer-events:none}
+.logo-dome .dhead h2{font-size:clamp(46px,6.4vw,104px);margin:16px 0 8px}
+.logo-dome .dcount{display:flex;align-items:baseline;justify-content:center;gap:14px;color:#c4bbdb}
+.logo-dome .dcount b{font-family:var(--disp);font-weight:400;font-size:clamp(70px,8vw,130px);line-height:.9;color:var(--yellow);min-width:.8em;text-align:right}
+.logo-dome .dcount span{font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.logo-dome .domewrap{position:relative;height:min(78vh,760px);margin-top:26px;perspective:1450px;perspective-origin:50% 48%;cursor:grab;touch-action:none;overflow:hidden;user-select:none}
+.logo-dome .domewrap.drag{cursor:grabbing}
+.logo-dome .sphere{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.logo-dome .tile{position:absolute;left:-98px;top:-98px;width:196px;height:196px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-style:preserve-3d}
+.logo-dome .tc{width:100%;height:100%;border-radius:26px;background:linear-gradient(160deg,#fff,#f4eefb);color:#1d1530;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center;box-shadow:0 18px 40px -16px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.4);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;cursor:pointer;position:relative;overflow:hidden}
+.logo-dome .tc b{font-size:10.5px;letter-spacing:.07em;line-height:1.25;font-weight:700;text-transform:uppercase;color:#3a2d58;max-width:15ch}
+.logo-dome .tile:hover .tc,.logo-dome .tile:focus-visible .tc{transform:scale(1.1);box-shadow:0 0 58px 12px color-mix(in srgb,var(--c) 38%,transparent),0 30px 60px -16px rgba(0,0,0,.55)}
+.logo-dome .dvig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 62% 66% at 50% 50%,transparent 52%,var(--domebg) 100%),linear-gradient(var(--domebg),transparent 14%,transparent 86%,var(--domebg))}
+.logo-dome .dhead .eyebrow { color: var(--yellow); justify-content: center; }
+.logo-dome .dhead .serif { text-transform: none; color: var(--yellow); font-size: .8em; }
+.logo-dome .tile:focus-visible .tc { outline: 3px solid var(--yellow); outline-offset: 4px; }
+.logo-dome .tc img { width: 80%; height: 62%; object-fit: contain; mix-blend-mode: multiply; }
+.logo-dome img.white-logo { filter: brightness(0); }
+
+.logo-dome .viewer {
+  margin: auto;
+  border: 0;
+  background: transparent;
+  border-radius: 34px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - 36px);
+  box-shadow: 0 60px 120px -30px #000;
+}
+.logo-dome .viewer::backdrop { background: rgba(10,6,20,.72); backdrop-filter: blur(8px); }
+.logo-dome .vcard {
+  position: relative;
+  width: min(86vw,400px);
+  padding: 36px 30px 32px;
+  background: linear-gradient(160deg,#fff,#f4eefb);
+  color: #1d1530;
+  text-align: center;
+}
+.logo-dome .vmono { width: 130px; height: 130px; margin: 6px auto 22px; }
+.logo-dome .vmono img { width: 100%; height: 100%; object-fit: contain; }
+.logo-dome .vcard h3 { font-size: 22px; line-height: 1.2; letter-spacing: -.01em; text-transform: uppercase; }
+.logo-dome .vx { position: absolute; right: 16px; top: 20px; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid rgba(29,21,48,.2); font-size: 14px; }
+.logo-dome .vx:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+.media-partner-redesign .vmono img { border-radius: 50%; }
+
+/* Alternate the two logo treatments while a single brand fills the wall. */
+.logo-dome.single-logo .tc { gap: 4px; }
+.logo-dome.single-logo .tc b { font-size: 13px; letter-spacing: .1em; }
+.logo-dome.single-logo .tile:nth-child(even) .tc:has(.white-logo) { background: #211c2f; }
+.logo-dome.single-logo .tile:nth-child(even) .white-logo { filter: none; mix-blend-mode: normal; }
+.logo-dome.single-logo .tile:nth-child(even) .white-logo + b { color: #eee9fc; }
+.logo-dome.single-logo .vmono { width: 184px; height: 184px; margin-bottom: 8px; }
+
+@media (max-width: 980px) {
+  .logo-dome .domewrap { height: 520px; }
+}
+@media (max-width: 760px) {
+  .logo-dome { padding-block: 68px; }
+  .logo-dome .dhead { padding-inline: var(--pad); }
+  .logo-dome .dhead h2 { font-size: clamp(36px,11vw,60px); }
+  .logo-dome .dcount { flex-direction: column; align-items: center; gap: 6px; }
+  .logo-dome .dcount b { text-align: center; }
+  .logo-dome .dcount span { font-size: 12px; letter-spacing: .1em; }
+  .logo-dome .domewrap { height: clamp(310px,56svh,440px); touch-action: pan-y pinch-zoom; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-dome .tc { transition: none; }
+}

@@ -1,13 +1,12 @@
 'use client';
 
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, type RefObject } from 'react';
 import { gsap } from 'gsap';
 import './LandingPreloader.css';
 
-const SESSION_KEY = 'artphoria-video-opening-seen';
+const SESSION_KEY = 'artphoria-video-opening-seen-v2';
 
-export function LandingPreloader() {
-  const dialogRef = useRef<HTMLDialogElement>(null);
+export function LandingPreloader({ dialogRef }: { dialogRef: RefObject<HTMLDialogElement | null> }) {
   const curtainRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const exitRef = useRef<gsap.core.Timeline | null>(null);
@@ -72,6 +71,7 @@ export function LandingPreloader() {
     });
 
     return () => {
+      finished = true;
       clearTimeout(timeout);
       motion.removeEventListener('change', finish);
       exitRef.current?.kill();
@@ -83,7 +83,7 @@ export function LandingPreloader() {
       document.documentElement.style.overflow = previousOverflow;
       finishRef.current = () => {};
     };
-  }, []);
+  }, [dialogRef]);
 
   return (
     <dialog
@@ -96,27 +96,25 @@ export function LandingPreloader() {
         finishRef.current();
       }}
     >
-      <div ref={curtainRef} className="artphoria-preloader-curtain" aria-hidden="true" />
-      <video
-        ref={videoRef}
-        className="artphoria-preloader-video"
-        playsInline
-        preload="auto"
-        aria-hidden="true"
-        onEnded={() => {
-          const video = videoRef.current;
-          const curtain = curtainRef.current;
-          if (video && curtain) {
-            exitRef.current = gsap.timeline({ onComplete: () => finishRef.current() })
-              .to(video, { opacity: 0, duration: 0.18, ease: 'none' })
-              .to(curtain, { '--opening-radius': '75vmax', duration: 0.8, ease: 'power3.inOut' });
-          }
-        }}
-        onError={() => finishRef.current()}
-      >
-        <source src="/artphoria-opening-transparent.webm" type="video/webm" />
-        <source src="/artphoria-opening-fallback.mp4" type="video/mp4" />
-      </video>
+      <div ref={curtainRef} className="artphoria-preloader-curtain" aria-hidden="true">
+        <video
+          ref={videoRef}
+          className="artphoria-preloader-video"
+          src="/artphoria-opening.mp4"
+          playsInline
+          preload="none"
+          onEnded={() => {
+            const video = videoRef.current;
+            const curtain = curtainRef.current;
+            if (video && curtain) {
+              exitRef.current = gsap.timeline({ onComplete: () => finishRef.current() })
+                .to(video, { opacity: 0, duration: 0.18, ease: 'none' })
+                .to(curtain, { '--opening-radius': '75vmax', duration: 0.8, ease: 'power3.inOut' });
+            }
+          }}
+          onError={() => finishRef.current()}
+        />
+      </div>
     </dialog>
   );
 }

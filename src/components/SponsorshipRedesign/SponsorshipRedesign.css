@@ -2,6 +2,7 @@
 .public-site:has(.sponsorship-redesign) > main > div > div { max-width: none; padding: 0; }
 .sponsorship-redesign { min-height: 100vh; }
 .sponsorship-redesign nav.top.hide { transform: translate(-50%,-140%); }
+.sponsorship-redesign #sponsor { scroll-margin-top: 0; }
 .sponsorship-redesign #skema,
 .sponsorship-redesign #eksposur,
 .sponsorship-redesign #alur,
@@ -13,7 +14,7 @@
   padding: 132px 0 88px;
   border-bottom: 1px solid var(--line);
 }
-.sponsorship-redesign .sp-copy { max-width: 900px; }
+.sponsorship-redesign .sp-copy { max-width: 980px; }
 .sponsorship-redesign .crumb {
   display: flex;
   gap: 10px;
@@ -104,6 +105,23 @@
     transform: translateY(-2px);
   }
   .sponsorship-redesign .qlinks a:hover b { transform: scale(1.08); }
+}
+
+/* Keep the heading and three curved rows visible together on laptops. */
+.sponsorship-redesign .logo-dome {
+  padding-block: clamp(96px, 12svh, 140px) 28px;
+}
+.sponsorship-redesign .logo-dome .domewrap { margin-top: 16px; height: clamp(340px, 57svh, 760px); }
+.sponsorship-redesign .logo-dome .sphere { scale: .72; }
+@media (min-width: 761px) {
+  .sponsorship-redesign .dhead h2 { font-size: clamp(46px, 7.5svh, 104px); }
+  .sponsorship-redesign .dcount b { font-size: clamp(62px, 8.5svh, 130px); }
+}
+@media (max-height: 800px) {
+  .sponsorship-redesign .logo-dome .sphere { scale: .6; }
+}
+@media (min-height: 1050px) {
+  .sponsorship-redesign .logo-dome .sphere { scale: .92; }
 }
 
 /* ===== Shared Section Primitives ===== */

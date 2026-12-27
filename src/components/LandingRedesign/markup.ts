@@ -1,3 +1,4 @@
+import { sponsors } from '../SponsorshipRedesign/sponsors';
 import { logoPieces } from './paint';
 
 export const landingMarkup = `
@@ -17,18 +18,25 @@ export const landingMarkup = `
 
 <div id="top">
 <!-- HERO -->
-<section class="hero" id="hero">
+<section class="hero home-hero" id="hero">
   <div class="aurora" id="aurora"><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="hb" data-d="0.35" style="left:63%;top:10%;width:min(19vw,300px)"><img style="--t:11s;--r0:-8deg;--r1:6deg" data-i="pink" src="/landing-redesign/pink.webp" alt=""></div>
-  <div class="hb" data-d="0.6" style="left:50%;top:6%;width:min(8vw,120px)"><img style="--t:8s;--d:-2s" data-i="purple" src="/landing-redesign/purple.webp" alt=""></div>
+  <div class="hb" data-d="0.35" style="left:63%;top:var(--splash-top,10%);width:min(19vw,300px)"><img style="--t:11s;--r0:-8deg;--r1:6deg" data-i="pink" src="/landing-redesign/pink.webp" alt=""></div>
+  <div class="hb" data-d="0.6" style="left:50%;top:var(--splash-top,6%);width:min(8vw,120px)"><img style="--t:8s;--d:-2s" data-i="purple" src="/landing-redesign/purple.webp" alt=""></div>
   <div class="hb hide-m" data-d="-0.4" style="left:-2%;top:50%;width:min(9vw,140px)"><img style="--t:10s;--d:-4s" data-i="teal" src="/landing-redesign/teal.webp" alt=""></div>
-  <div class="hb hide-m" data-d="0.8" style="left:41%;top:78%;width:min(7vw,110px)"><img style="--t:7s" data-i="yellow" src="/landing-redesign/yellow.webp" alt=""></div>
-  <div class="hb" data-d="-0.7" style="left:88%;top:64%;width:min(6.5vw,100px)"><img style="--t:9s;--d:-3s" data-i="blue" src="/landing-redesign/blue.webp" alt=""></div>
-  <div class="hb hide-m" data-d="0.5" style="left:30%;top:88%;width:min(4.5vw,70px)"><img style="--t:6s;--d:-1s" data-i="orange" src="/landing-redesign/orange.webp" alt=""></div>
+  <div class="hb hide-m" data-d="0.8" style="left:45%;top:58%;width:min(5vw,92px)"><img style="--t:7s" data-i="yellow" src="/landing-redesign/yellow.webp" alt=""></div>
+  <div class="hb" data-d="-0.7" style="left:94%;top:45%;width:min(6.5vw,100px)"><img style="--t:9s;--d:-3s" data-i="blue" src="/landing-redesign/blue.webp" alt=""></div>
+  <div class="hb hide-m" data-d="0.5" style="left:52%;top:88%;width:min(4.5vw,70px)"><img style="--t:6s;--d:-1s" data-i="orange" src="/landing-redesign/orange.webp" alt=""></div>
   <div class="hb" data-d="-0.25" style="left:93%;top:22%;width:min(3.6vw,56px)"><img style="--t:7s" data-i="green" src="/landing-redesign/green.webp" alt=""></div>
-  <div class="hb" data-d="1.0" style="left:57%;top:52%;width:min(2.8vw,42px)"><img style="--t:5s;--d:-2s" data-i="pinkM" src="/landing-redesign/pinkM.webp" alt=""></div>
+  <div class="hb" data-d="1.0" style="left:53%;top:36%;width:min(2.8vw,42px)"><img style="--t:5s;--d:-2s" data-i="pinkM" src="/landing-redesign/pinkM.webp" alt=""></div>
+  <div class="hero-alpaca" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="eyebrow" style="margin-bottom:26px"><i></i>Festival Psikologi &amp; Seni · KemapsiBaraya × Kabaretungu Unisba</div>
+    <div class="hero-byline">
+      <div class="eyebrow"><i></i>Festival Psikologi &amp; Seni · KemapsiBaraya × Kabaretungu Unisba</div>
+      <a class="sponsor-badge" href="/partnership/sponsorship#sponsor">
+        Didukung oleh
+        <img class="white-logo" src="${sponsors[0].src}" alt="${sponsors[0].name}" width="36" height="36">
+      </a>
+    </div>
     <div class="grid">
       <div>
         <h1 class="disp" id="h1">
@@ -41,16 +49,6 @@ export const landingMarkup = `
         <div class="cta reveal" data-delay="800">
           <a class="btn solid" href="#kegiatan" data-cursor data-mag>Jelajahi rangkaian kegiatan <span class="arrow">↗</span></a>
           <a class="ulink" href="/partnership" data-cursor>Peluang kerja sama <span class="arrow">↗</span></a>
-        </div>
-      </div>
-      <div class="card3d reveal" data-delay="950">
-        <div class="catalog" id="catalog">
-          <header><img data-i="mark" src="/landing-redesign/mark.webp" alt=""><div><b>Katalog Festival 2026</b><span>Artphoria — Echoes of the Mind</span></div></header>
-          <dl>
-            <div><dt>Fokus Utama</dt><dd>Psikologi, Seni &amp; Edukasi</dd></div>
-            <div><dt>Jadwal &amp; Lokasi</dt><dd>Menunggu konfirmasi panitia</dd></div>
-            <div><dt>Formulir Peserta</dt><dd><a class="ulink" href="/f" data-cursor>Masuk dengan kode 4 digit <span class="arrow">→</span></a></dd></div>
-          </dl>
         </div>
       </div>
     </div>
@@ -189,7 +187,6 @@ export const landingMarkup = `
         <p class="desc">Sebuah festival psikologi yang memadukan edukasi, seni, hiburan, dan interaksi. Kolaborasi antara KemapsiBaraya (Fakultas Psikologi Unisba) dan Kabaretungu Unisba (KBU).</p>
         <div class="dots"><i style="--c:var(--purple)"></i><i style="--c:var(--magenta)"></i><i style="--c:var(--teal)"></i><i style="--c:var(--yellow)"></i><i style="--c:var(--orange)"></i><i style="--c:var(--green)"></i></div>
       </div>
-      <div><h4>Navigasi</h4><ul><li><a class="ulink" href="#top">Beranda</a></li><li><a class="ulink" href="#tentang">Tentang Artphoria</a></li><li><a class="ulink" href="#kegiatan">Kegiatan &amp; Main Event</a></li><li><a class="ulink" href="#timeline">Peta &amp; Timeline</a></li><li><a class="ulink" href="#kemitraan">Partnership</a><ul><li>↳ <a href="/partnership/sponsorship">Laman Sponsorship</a></li><li>↳ <a href="/partnership/media-partner">Laman Media Partner</a></li></ul></li><li><a class="ulink" href="/galeri">Galeri &amp; Dokumentasi</a></li><li><a class="ulink" href="/kontak">Kontak &amp; FAQ</a></li></ul></div>
       <div><h4>Kanal Informasi</h4><p class="desc" style="margin-bottom:14px">Ikuti publikasi resmi untuk pembaruan jadwal, pendaftaran kompetisi, dan pengumuman acara.</p><ul><li><a class="ulink" href="https://www.instagram.com/artphoria_vol.01/" target="_blank" rel="noopener noreferrer" data-cursor>Instagram Resmi ↗</a></li><li><a class="ulink" href="https://www.tiktok.com/@artphoria_vol01?_r=1&amp;_t=ZS-9C0UgX4E23F" target="_blank" rel="noopener noreferrer" data-cursor>TikTok Resmi ↗</a></li></ul></div>
     </div>
     <div class="base"><span>© 2026 Artphoria · Festival Psikologi &amp; Seni.</span><span>Tema: Echoes of the Mind</span></div>

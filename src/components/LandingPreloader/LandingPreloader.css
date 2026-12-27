@@ -10,13 +10,13 @@
   border: 0;
   overflow: hidden;
   z-index: 2147483647;
-  background: #fafaf7;
+  background: transparent;
 }
 
-.artphoria-preloader::backdrop { background: #fafaf7; }
+.artphoria-preloader::backdrop { background: transparent; }
 
 .artphoria-preloader-curtain {
-  --opening-radius: 0vmax;
+  --opening-radius: -1px;
   position: absolute;
   inset: 0;
   background: #fafaf7;
@@ -25,16 +25,16 @@
 
 .artphoria-preloader-video {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  background: #fafaf7;
+  top: 50%;
+  left: 50%;
+  /* The artwork is centred at (274, 480) in the 576 × 1024 portrait video. */
+  width: min(100%, 108dvh, 864px);
+  height: auto;
+  aspect-ratio: 9 / 16;
+  transform: translate(-47.5%, -46.875%);
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
   pointer-events: none;
-}
-
-@media (max-aspect-ratio: 4/3) {
-  .artphoria-preloader-video { object-fit: contain; }
 }
 
 @media (prefers-reduced-motion: reduce) {

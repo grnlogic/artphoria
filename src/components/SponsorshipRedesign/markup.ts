@@ -1,3 +1,5 @@
+import { logoDomeMarkup } from '../LogoDome/LogoDome';
+
 export const sponsorshipMarkup = `
 <div class="progress" id="prog"></div>
 <nav class="top" id="nav" aria-label="Navigasi utama">
@@ -27,14 +29,17 @@ export const sponsorshipMarkup = `
         <span class="status-pill"><i aria-hidden="true"></i>Status: Paket dan rincian sponsorship sedang disusun oleh tim panitia</span>
       </div>
       <div class="qlinks reveal" data-delay="400">
-        <a href="#skema" style="--c:var(--magenta)"><b>01</b><span>Bentuk Dukungan</span></a>
-        <a href="#eksposur" style="--c:var(--purple)"><b>02</b><span>Hak Eksposur</span></a>
-        <a href="#alur" style="--c:var(--orange)"><b>03</b><span>Alur &amp; Proposal</span></a>
-        <a href="#form" style="--c:var(--teal)"><b>04</b><span>Formulir Minat</span></a>
+        <a href="#sponsor" style="--c:var(--purple)"><b>01</b><span>Galeri Sponsor</span></a>
+        <a href="#skema" style="--c:var(--magenta)"><b>02</b><span>Bentuk Dukungan</span></a>
+        <a href="#eksposur" style="--c:var(--purple)"><b>03</b><span>Hak Eksposur</span></a>
+        <a href="#alur" style="--c:var(--orange)"><b>04</b><span>Alur &amp; Proposal</span></a>
+        <a href="#form" style="--c:var(--teal)"><b>05</b><span>Formulir Minat</span></a>
       </div>
     </div>
   </div>
 </section>
+
+${logoDomeMarkup('sponsor', 'Mitra Pendukung Resmi', 'Sponsor')}
 
 <section class="sp-sec" id="skema">
   <div class="wrap">
@@ -286,7 +291,6 @@ export const sponsorshipMarkup = `
         <p class="desc">Sebuah festival psikologi yang memadukan edukasi, seni, hiburan, dan interaksi. Kolaborasi antara KemapsiBaraya (Fakultas Psikologi Unisba) dan Kabaretungu Unisba (KBU).</p>
         <div class="dots"><i style="--c:var(--purple)"></i><i style="--c:var(--magenta)"></i><i style="--c:var(--teal)"></i><i style="--c:var(--yellow)"></i><i style="--c:var(--orange)"></i><i style="--c:var(--green)"></i></div>
       </div>
-      <div><h4>Navigasi</h4><ul><li><a class="ulink" href="/">Beranda</a></li><li><a class="ulink" href="/tentang">Tentang Artphoria</a></li><li><a class="ulink" href="/kegiatan">Kegiatan &amp; Main Event</a></li><li><a class="ulink" href="/timeline">Peta &amp; Timeline</a></li><li><a class="ulink" href="/partnership">Partnership</a><ul><li>↳ <a href="/partnership/sponsorship">Laman Sponsorship</a></li><li>↳ <a href="/partnership/media-partner">Laman Media Partner</a></li></ul></li><li><a class="ulink" href="/galeri">Galeri &amp; Dokumentasi</a></li><li><a class="ulink" href="/kontak">Kontak &amp; FAQ</a></li></ul></div>
       <div><h4>Kanal Informasi</h4><p class="desc" style="margin-bottom:14px">Ikuti publikasi resmi untuk pembaruan jadwal, pendaftaran kompetisi, dan pengumuman acara.</p><ul><li><a class="ulink" href="https://www.instagram.com/artphoria_vol.01/" target="_blank" rel="noopener noreferrer">Instagram Resmi ↗</a></li><li><a class="ulink" href="https://www.tiktok.com/@artphoria_vol01?_r=1&amp;_t=ZS-9C0UgX4E23F" target="_blank" rel="noopener noreferrer">TikTok Resmi ↗</a></li></ul></div>
     </div>
     <div class="base"><span>© 2026 Artphoria · Festival Psikologi &amp; Seni.</span><span>Tema: Echoes of the Mind</span></div>
